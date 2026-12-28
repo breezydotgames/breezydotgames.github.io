@@ -1,0 +1,18 @@
+@font-face{font-family:Familjen;src:url(familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f4eee2;color:#17130f;font:18px/1.55 Familjen,-apple-system,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #2d4d9c;outline-offset:4px}
+.logo{display:inline-block}.logo img{display:block;width:176px;height:auto}
+header,footer,.text{max-width:1120px;margin:auto;padding:32px 24px}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px}footer a{padding:10px 0}
+.text{max-width:668px;padding-top:24px;padding-bottom:48px}
+.text h1{font-size:40px;line-height:1.05;letter-spacing:-.035em;margin:0 0 20px}
+.text h2{font-size:21px;margin:32px 0 4px}.text p{margin:0 0 12px}
+.game{background:#2d4d9c;color:#fff;overflow:hidden}
+.in{max-width:1120px;margin:auto;padding:64px 24px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.game h1{font-size:clamp(52px,14vw,92px);line-height:.94;letter-spacing:-.05em;margin:0 0 24px;text-wrap:balance}
+.game p{font-size:21px;line-height:1.45;margin:0 0 20px;max-width:27em;text-wrap:pretty}.game .soon{font-weight:700}
+.phones{display:flex;justify-content:center;gap:20px;height:clamp(230px,76vw,520px)}
+.phones img{width:min(calc(50% - 10px),290px);height:auto;align-self:flex-start}.phones img+img{margin-top:44px}
+@media(min-width:860px){.in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:0;align-items:center}.phones{height:580px;padding-top:64px}.phones img{width:270px}}
