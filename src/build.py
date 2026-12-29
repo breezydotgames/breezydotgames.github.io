@@ -26,14 +26,14 @@ G=[
   alt='Red and white lighthouses on small coloured islands at dusk',
   a=('A board of coloured islands with five lighthouses built','The home screen, with lighthouses on a tilted board'),
   f=[('Three rules','They sit above the board as pictures, so there is nothing to memorise.'),('Levels that keep coming','Each one is a little further out to sea.'),('A daily puzzle','Solve it on the day to keep your streak.'),('Lighthouses to collect','New towers to build with as you go.')]),
- dict(id='quiet',d='quietafterten',n='Quiet After Ten',ph=('img/qat-play','img/qat-home'),ink='#F6EDDA',sky='#17303D',
+ dict(id='quiet',d='quietafterten',n='Quiet After Ten',ph=('img/qat-play','img/qat-home'),ink='#F6EDDA',sky='#35495D',
   one='You run the night desk. The bear snores. The rabbit is a light sleeper.',
   lead='You run the night desk of a hotel full of animals. The bear snores. The rabbit wakes at anything. Give everyone a room, turn out the lights and see who makes it to morning.',
   alt='A small hotel on an island at night, with its windows lit',
   a=('A night at The Grand, with animals in their beds','The title screen, with the guests looking over the front desk'),
   f=[('400 nights in eight hotels','Every night has exactly one answer.'),('20 animals','Each one makes its own kind of trouble.'),('A new guest list each night','One puzzle for everyone, once a day.'),('The Long Night','Keep going until three guests complain.')]),
 ]
-SKIP={'quiet'}  # Quiet After Ten is being redesigned. Take it out of this list to put it back.
+SKIP=set()  # ids listed here are left off the site
 G=[g for g in G if g['id'] not in SKIP]
 e=html.escape
 def head(t,desc,up='',og='img/share.jpg',extra=''):
@@ -42,7 +42,7 @@ def head(t,desc,up='',og='img/share.jpg',extra=''):
 panels=''.join(f'''<a class="panel" href="{g['d']}/" data-w="{g['id']}" style="--ink:{g['ink']};--sky:{g['sky']};view-transition-name:w-{g['id']}"><img src="img/world-{g['id']}.webp" width="1600" height="1000" alt="{e(g['alt'])}"><span class="say"><h2>{g['n']}</h2><span class="one">{e(g['one'])}</span></span></a>
 ''' for g in G)
 priv=''.join(f'<li><a href="{g["d"]}/privacy.html">{g["n"]}</a></li>' for g in G)
-open(R+'index.html','w').write(head('Breezydot: games for iPhone and iPad','Four small games from Breezydot: Dots and Boxes, Minesweeper, Spanworks and Lights Apart. Coming soon to iPhone and iPad.')+f'''<body class="home">
+open(R+'index.html','w').write(head('Breezydot: games for iPhone and iPad','Five small games from Breezydot: Dots and Boxes, Minesweeper, Spanworks, Lights Apart and Quiet After Ten. Coming soon to iPhone and iPad.')+f'''<body class="home">
 <header class="bar"><a class="logo" href="./"><img src="logo.svg" width="176" height="38" alt="Breezydot"></a><h1>Games for iPhone and iPad, coming soon</h1></header>
 <main class="show"><canvas aria-hidden="true"></canvas>
 {panels}</main>
@@ -94,8 +94,8 @@ open(R+'site.css','w').write(css[:k]+'''/* showcase */
 .show.live .panel:not(.go){background:none}.show.live .panel:not(.go)>img{visibility:hidden}
 .panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:var(--ink);background:var(--sky);text-decoration:none;transition:flex-grow .6s cubic-bezier(.3,.8,.3,1)}
 .panel>img,.hero .still,.next>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.say{position:absolute;z-index:2;left:28px;top:32px;width:320px;max-width:calc(100% - 44px)}
-.say h2{font-size:clamp(28px,2.55vw,44px);line-height:.98;letter-spacing:-.04em;margin:0 0 14px;max-width:5.6em}
+.say{position:absolute;z-index:2;left:22px;top:32px;width:320px;max-width:calc(100% - 44px)}
+.say h2{text-wrap:balance;font-size:clamp(24px,2.2vw,42px);line-height:.98;letter-spacing:-.04em;margin:0 0 14px;max-width:5.6em}
 .one{display:block;font-size:19px;line-height:1.4;font-weight:500;width:290px}
 @media(min-width:861px) and (hover:hover){
  .one{opacity:0;transition:opacity .2s}
@@ -119,7 +119,7 @@ open(R+'site.css','w').write(css[:k]+'''/* showcase */
 .about dl{margin:0;display:grid;gap:30px}.about dt{font-size:27px;line-height:1.15;letter-spacing:-.025em;font-weight:700}.about dd{margin:6px 0 0;max-width:24em}
 .next{position:relative;display:block;height:300px;overflow:hidden;color:var(--ink);background:var(--sky);text-decoration:none}
 .next>img{object-position:50% 34%}
-.next span{position:absolute;left:32px;top:50%;transform:translateY(-50%);font-size:19px;font-weight:500}.next b{display:block;font-size:clamp(36px,5vw,68px);line-height:1;letter-spacing:-.045em;margin-top:6px}
+.next span{position:absolute;left:32px;top:28px;font-size:19px;font-weight:500}.next b{display:block;font-size:clamp(36px,5vw,68px);line-height:1;letter-spacing:-.045em;margin-top:6px}
 .next:hover b,.next:focus-visible b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 .next:focus-visible{outline:4px solid var(--ink);outline-offset:-8px}
 @media(max-width:860px){
@@ -130,7 +130,7 @@ open(R+'site.css','w').write(css[:k]+'''/* showcase */
  .hero{height:auto;min-height:0;aspect-ratio:auto;padding:84px 20px 0;display:flow-root;height:max(100svh,760px)}
  .back{left:20px;top:18px}.title{position:relative;left:0;top:0;width:auto;color:var(--ink)}.hero:after{content:none}.title h1{font-size:clamp(48px,15vw,72px);margin-bottom:18px}.title p{font-size:19px;margin-bottom:12px}
  .about{padding:88px 20px 72px}.wrap{grid-template-columns:minmax(0,1fr);gap:56px}.phones{gap:14px}.phones img{width:calc(50% - 7px)}.phones img+img{margin-top:36px}
- .next{height:240px}.next>img{object-position:26% 34%}.next span{left:20px}
+ .next{height:240px}.next>img{object-position:26% 34%}.next span{left:20px;top:18px}
 }
 @media(prefers-reduced-motion:reduce){.panel,.one{transition:none!important}@view-transition{navigation:none}}
 ''')

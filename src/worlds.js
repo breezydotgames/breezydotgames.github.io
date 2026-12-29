@@ -1,6 +1,6 @@
 // The breezydot worlds: one low poly sea at five times of day, with a game on each island.
 // Build: npx esbuild src/worlds.js --bundle --minify --format=esm --outfile=worlds.js
-import { Scene, PerspectiveCamera, WebGLRenderer, Mesh, Group, BufferGeometry, Float32BufferAttribute, MeshLambertMaterial, MeshBasicMaterial, DirectionalLight, HemisphereLight, PointLight, BoxGeometry, CylinderGeometry, IcosahedronGeometry, SphereGeometry, ConeGeometry, PlaneGeometry, CanvasTexture, Color, DoubleSide, PCFSoftShadowMap, SRGBColorSpace, AdditiveBlending } from 'three';
+import { Scene, PerspectiveCamera, WebGLRenderer, Mesh, Group, BufferGeometry, Float32BufferAttribute, MeshLambertMaterial, MeshBasicMaterial, DirectionalLight, HemisphereLight, PointLight, BoxGeometry, CylinderGeometry, IcosahedronGeometry, SphereGeometry, ConeGeometry, PlaneGeometry, CanvasTexture, Color, DoubleSide, PCFSoftShadowMap, TextureLoader, SRGBColorSpace, AdditiveBlending } from 'three';
 import './kit.js';
 import './cast.js';
 const W = window.W, hash = W.hash, TAU = Math.PI * 2;
@@ -46,7 +46,7 @@ export const LOOK = {
   mines: { sky: ['#63B3CF', '#A2D3D3', '#E3EBD0'], sea: ['#43A3B4', '#318B9F'], hill: '#7DB08E', sun: '#FFFFFF', at: [-3, 10, 5], amb: ['#E4F3F5', '#B5A67A', 1.7], pow: 2.4, grass: '#E2C98D', ink: C.ink },
   span: { sky: ['#86B9C2', '#E3D2A4', '#F3BE7A'], sea: ['#4A93A6', '#39798D'], hill: '#7E9A72', sun: '#FFDCA0', at: [6, 6.5, 6], amb: ['#EBDDC4', '#8B7A55', 1.6], pow: 2.5, grass: '#8D9E46', ink: C.ink },
   lights: { sky: ['#2C325C', '#623B69', '#DB8062'], sea: ['#5C7299', '#465F88'], hill: '#5B4E74', sun: '#FF9E6B', at: [7, 4, 3], amb: ['#B3A3C9', '#6A6786', 2.1], pow: 1.9, grass: '#7D8A55', ink: C.cream },
-  quiet: { sky: ['#101C2E', '#17303D', '#2D545C'], sea: ['#2B5663', '#22495A'], hill: '#1C3A40', sun: '#B9D2E8', at: [5, 8, 4], amb: ['#86A6BC', '#3C5560', 1.7], pow: 1.5, grass: '#3C5F47', ink: C.cream },
+  quiet: { sky: ['#1E2F47', '#35495D', '#5F7C7D'], sea: ['#3F6672', '#2F5162'], hill: '#45665F', sun: '#B9D2E8', at: [5, 8, 4], amb: ['#86A6BC', '#3C5560', 1.7], pow: 1.5, grass: '#5B7547', ink: C.cream },
 };
 const MAKE = {
   dots(root, L) {
@@ -93,15 +93,15 @@ const MAKE = {
     return h => { tw.forEach((o, i) => o.glow.color.copy(off).lerp(on, i === 2 ? .25 + .75 * seg(h, 0, .3) : seg(h, .25 + i * .12, .4 + i * .12))); beams.forEach(b => (b.children[0].material.opacity = .24 * seg(h, .05, .4))); head.rotation.y = -.55 + h * 1.1; lamp.intensity = 26 * seg(h, 0, .5); };
   },
   quiet(root, L, lamp) {
-    const g = grp(), w = 3.5, win = [], room = 1; g.add(box(w, 2.9, 1.7, '#7A3B45', 0, 1.45, 0), box(w + .3, .16, 2, '#4F2630', 0, 2.95, 0), box(w + .2, .2, 1.9, '#3C2A33', 0, .1, 0));
-    const roof = mesh(new CylinderGeometry(1.55, 2.62, .85, 4, 1), '#5A2935', 0, 3.42, 0); roof.rotation.y = Math.PI / 4; roof.scale.z = .62; g.add(roof, box(.36, .9, .36, '#8A4A48', -1.05, 3.8, -.1));
+    const g = grp(), w = 3.5, win = [], room = 1, art = new TextureLoader().load(new URL('./img/guests-mini.webp', import.meta.url).href, () => dispatchEvent(new Event('scroll'))); art.colorSpace = SRGBColorSpace; g.add(box(w, 2.9, 1.7, '#8C4744', 0, 1.45, 0), box(w + .3, .16, 2, '#5B2E30', 0, 2.95, 0), box(w + .2, .2, 1.9, '#3C2A33', 0, .1, 0));
+    const roof = mesh(new CylinderGeometry(1.55, 2.62, .85, 4, 1), '#A8473A', 0, 3.42, 0); roof.rotation.y = Math.PI / 4; roof.scale.z = .62; g.add(roof, box(.36, .9, .36, '#8A4A48', -1.05, 3.8, -.1));
     for (let r = 0; r < 2; r++) for (let i = 0; i < 3; i++) { const m = new MeshBasicMaterial({ color: '#FFC861' }), x = (i - 1) * 1.08, y = 1.02 + r * 1.12; if (!r && i === 1) { g.add(box(.62, 1.1, .1, '#3A2230', 0, .62, .86), mesh(new IcosahedronGeometry(.05, 0), C.accent, .2, .62, .93)); continue; }
-      g.add(box(.76 * room, .8, .06, '#F1DFB8', x, y, .86)); const o = mesh(new PlaneGeometry(.62, .66), m, x, y, .9); o.castShadow = o.receiveShadow = false; g.add(o, box(.05, .66, .03, '#F1DFB8', x, y, .92), box(.62, .05, .03, '#F1DFB8', x, y, .92)); win.push(m); }
+      g.add(box(.76 * room, .8, .06, '#F1DFB8', x, y, .86)); const o = mesh(new PlaneGeometry(.62, .66), m, x, y, .9); o.castShadow = o.receiveShadow = false; g.add(o, box(.84, .1, .14, '#C98B6B', x, y - .42, .92)); const guest = [1, 0].map(row => { const t = new PlaneGeometry(.84, .84), uv = t.attributes.uv, k = win.length; for (let j = 0; j < uv.count; j++) uv.setXY(j, (k + uv.getX(j)) / 5, (row + uv.getY(j)) / 2); const q = new Mesh(t, new MeshBasicMaterial({ map: art, transparent: true })); q.position.set(x, y + .07, .915); g.add(q); return q; }); m.guest = guest; win.push(m); }
     g.position.set(0, .56, -.3); g.rotation.y = -.34;
-    const moon = new Mesh(rough(new IcosahedronGeometry(.85, 1), .08, 3), new MeshBasicMaterial({ color: '#F3E3B4' })); moon.position.set(2.7, 7.5, -14); root.add(moon);
+    const moon = new Mesh(rough(new IcosahedronGeometry(.85, 1), .08, 3), new MeshBasicMaterial({ color: '#F3E3B4' })); moon.position.set(2.7, 7.5, -14); moon.name = 'moon'; root.add(moon);
     root.add(island(3.2, 2.6, .55, L.grass, '#5A4038', 11, 6), g, tree(-2.55, -.6, 1.25, '#25493F'), tree(2.6, -.9, 1.45, '#1F4038'), tree(2.35, .8, .8, '#2B5245'), rock(-2.1, .58, 1.3, .28, '#56646A'));
     lamp.color.set('#FFB650'); lamp.position.set(.6, 1.9, 2.6); lamp.distance = 8; const lit = new Color('#FFC861'), dark = new Color('#26313F'), order = [3, 0, 4, 1, 2];
-    return h => { let n = 0; win.forEach((m, i) => { const k = 1 - seg(h, .08 + order[i] * .16, .13 + order[i] * .16); m.color.copy(dark).lerp(lit, k); n += k; }); lamp.intensity = 2.6 * n; g.rotation.y = -.34 + h * .22; };
+    return h => { let n = 0; win.forEach((m, i) => { const k = 1 - seg(h, .08 + order[i] * .16, .13 + order[i] * .16); m.color.copy(dark).lerp(lit, k); m.guest[0].visible = k > .5; m.guest[1].visible = k <= .5; n += k; }); lamp.intensity = 2.6 * n; g.rotation.y = -.34 + h * .22; };
   },
 };
 function world(id) {
@@ -136,7 +136,8 @@ export function start(canvas, els, { hover = true } = {}) {
       if (still.matches) { i.h = i.to; i.turn = 0; } else { i.h += Math.sign(i.to - i.h) * Math.min(Math.abs(i.to - i.h), dt / slow); i.turn += (i.aim - i.turn) * Math.min(1, dt * 5); i.t += dt * (i.to || i.h ? 1 : 0); }
       if (Math.abs(i.to - i.h) > .001 || Math.abs(i.aim - i.turn) > .001 || (i.to && !still.matches) || Math.abs(b.width - (i.w || 0)) > .5) busy = true; i.w = b.width;
       if (b.bottom < -innerHeight * .6 || b.top > innerHeight * 1.6 || b.width < 2) continue;
-      i.W.pose(i.h, i.t, i.turn); frame(cam, b.width, b.height, innerWidth > 860 ? i.shift : 0, i.wide, i.low); r.shadowMap.needsUpdate = true; r.setViewport(x, H0 - y - b.height, b.width, b.height); r.setScissor(x, H0 - y - b.height, b.width, b.height); r.render(i.W.S, cam);
+      i.W.pose(i.h, i.t, i.turn); if (i.shift) { const m = i.W.root.getObjectByName('moon'); if (m) m.visible = innerWidth > 860; } // it would sit behind the title on a phone
+      frame(cam, b.width, b.height, innerWidth > 860 ? i.shift : 0, i.wide, i.low); r.shadowMap.needsUpdate = true; r.setViewport(x, H0 - y - b.height, b.width, b.height); r.setScissor(x, H0 - y - b.height, b.width, b.height); r.render(i.W.S, cam);
     }
     if (busy) wake();
   }
