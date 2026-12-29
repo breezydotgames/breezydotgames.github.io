@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lights Apart by Breezydot</title><meta name="description" content="Build one lighthouse on every island, and one in every row and column. No two can touch."><meta property="og:title" content="Lights Apart by Breezydot"><meta property="og:description" content="Build one lighthouse on every island, and one in every row and column. No two can touch."><meta property="og:image" content="https://breezydotgames.github.io/img/world-lights.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="preload" href="../familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site.css"></head><body class="page" style="--ink:#F6EDDA;--sky:#74456F">
+<main>
+<section class="hero" style="view-transition-name:w-lights"><img class="still" src="../img/world-lights.webp" width="1600" height="1000" alt="Red and white lighthouses on small coloured islands at dusk"><canvas aria-hidden="true"></canvas>
+<a class="back" href="../">All games</a>
+<div class="title"><h1>Lights Apart</h1><p>Build one lighthouse on every island, and one in every row and column. No two can touch.</p><p class="soon">Coming soon to iPhone and iPad</p></div></section>
+<section class="about"><div class="wrap"><div class="phones"><img src="../img/lights-play.webp" width="640" height="1284" alt="A board of coloured islands with five lighthouses built"><img src="../img/lights-home.webp" width="640" height="1284" alt="The home screen, with lighthouses on a tilted board"></div><dl><div><dt>Three rules</dt><dd>They sit above the board as pictures, so there is nothing to memorise.</dd></div><div><dt>Levels that keep coming</dt><dd>Each one is a little further out to sea.</dd></div><div><dt>A daily puzzle</dt><dd>Solve it on the day to keep your streak.</dd></div><div><dt>Lighthouses to collect</dt><dd>New towers to build with as you go.</dd></div></dl></div></section>
+<a class="next" href="../dotsandboxes/" style="--ink:#2B2130;--sky:#C4DCCB"><img src="../img/world-dots.webp" width="1600" height="1000" alt="" loading="lazy"><span>Next game<b>Dots and Boxes</b></span></a>
+</main>
+<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="Lights Apart"><a href="privacy.html">Privacy policy</a><a href="mailto:breezydotgames@gmail.com?subject=Lights%20Apart">Support</a><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
+<script type="module">
+const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
+const {start}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{el,id:'lights',shift:.23,low:3.05}]);
+if(w){el.classList.add('live');let on=1;setTimeout(()=>w.play(0,on),500);el.addEventListener('click',e=>{if(!e.target.closest('a'))w.play(0,on=on?0:1)});}
+</script>
+</body></html>

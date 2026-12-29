@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Minesweeper by Breezydot</title><meta name="description" content="The one you remember, with one thing fixed. Every board can be solved without guessing."><meta property="og:title" content="Minesweeper by Breezydot"><meta property="og:description" content="The one you remember, with one thing fixed. Every board can be solved without guessing."><meta property="og:image" content="https://breezydotgames.github.io/img/world-mines.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="preload" href="../familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site.css"></head><body class="page" style="--ink:#2B2130;--sky:#A2D3D3">
+<main>
+<section class="hero" style="view-transition-name:w-mines"><img class="still" src="../img/world-mines.webp" width="1600" height="1000" alt="A Minesweeper board with a red flag on a sandy island at midday"><canvas aria-hidden="true"></canvas>
+<a class="back" href="../">All games</a>
+<div class="title"><h1>Minesweeper</h1><p>The one you remember, with one thing fixed. Every board can be solved without guessing.</p><p class="soon">Coming soon to iPhone and iPad</p></div></section>
+<section class="about"><div class="wrap"><div class="phones"><img src="../img/mines-play.webp" width="640" height="1284" alt="A board opened from the middle, with numbers around the edge"><img src="../img/mines-home.webp" width="640" height="1284" alt="The home screen, with a tilted board playing itself"></div><dl><div><dt>Never a coin flip</dt><dd>The game checks every board can be solved by thinking before you see it.</dd></div><div><dt>Hints that explain</dt><dd>A hint shows you why a square is safe, so you spot it yourself next time.</dd></div><div><dt>Five sizes, or your own</dt><dd>From a quick 9 by 9 to boards you set up yourself.</dd></div><div><dt>A daily board</dt><dd>One new board every day.</dd></div></dl></div></section>
+<a class="next" href="../spanworks/" style="--ink:#2B2130;--sky:#E3D2A4"><img src="../img/world-span.webp" width="1600" height="1000" alt="" loading="lazy"><span>Next game<b>Spanworks</b></span></a>
+</main>
+<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="Minesweeper"><a href="privacy.html">Privacy policy</a><a href="mailto:breezydotgames@gmail.com?subject=Minesweeper">Support</a><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
+<script type="module">
+const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
+const {start}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{el,id:'mines',shift:.23,low:3.05}]);
+if(w){el.classList.add('live');let on=1;setTimeout(()=>w.play(0,on),500);el.addEventListener('click',e=>{if(!e.target.closest('a'))w.play(0,on=on?0:1)});}
+</script>
+</body></html>

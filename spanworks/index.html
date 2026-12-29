@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Spanworks by Breezydot</title><meta name="description" content="Papo is a beaver with a truck and a towel. Titi Carmen needs the towel. There is a river. Build bridges that hold, and try not to overspend."><meta property="og:title" content="Spanworks by Breezydot"><meta property="og:description" content="Papo is a beaver with a truck and a towel. Titi Carmen needs the towel. There is a river. Build bridges that hold, and try not to overspend."><meta property="og:image" content="https://breezydotgames.github.io/img/world-span.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="preload" href="../familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site.css"></head><body class="page" style="--ink:#2B2130;--sky:#E3D2A4">
+<main>
+<section class="hero" style="view-transition-name:w-span"><img class="still" src="../img/world-span.webp" width="1600" height="1000" alt="Papo the beaver driving his truck onto a small steel bridge in the late afternoon"><canvas aria-hidden="true"></canvas>
+<a class="back" href="../">All games</a>
+<div class="title"><h1>Spanworks</h1><p>Papo is a beaver with a truck and a towel. Titi Carmen needs the towel. There is a river. Build bridges that hold, and try not to overspend.</p><p class="soon">Coming soon to iPhone and iPad</p></div></section>
+<section class="about"><div class="wrap"><div class="phones"><img src="../img/span-play.webp" width="640" height="1284" alt="Papo’s truck crossing a steel bridge"><img src="../img/span-home.webp" width="640" height="1284" alt="The home screen, with Papo on one bank and Titi Carmen on the other"></div><dl><div><dt>113 crossings</dt><dd>They start with a single plank and end with the Big Order.</dd></div><div><dt>Six materials</dt><dd>Road, timber, rope, steel, concrete and balloons. Each one breaks in its own way.</dd></div><div><dt>Watch it hold, or not</dt><dd>Every piece carries real load, so you can see which one gave up.</dd></div><div><dt>Endless</dt><dd>Three lives and a new river each time.</dd></div></dl></div></section>
+<a class="next" href="../lightsapart/" style="--ink:#F6EDDA;--sky:#74456F"><img src="../img/world-lights.webp" width="1600" height="1000" alt="" loading="lazy"><span>Next game<b>Lights Apart</b></span></a>
+</main>
+<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="Spanworks"><a href="privacy.html">Privacy policy</a><a href="mailto:breezydotgames@gmail.com?subject=Spanworks">Support</a><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
+<script type="module">
+const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
+const {start}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{el,id:'span',shift:.23,low:3.05}]);
+if(w){el.classList.add('live');let on=1;setTimeout(()=>w.play(0,on),500);el.addEventListener('click',e=>{if(!e.target.closest('a'))w.play(0,on=on?0:1)});}
+</script>
+</body></html>

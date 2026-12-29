@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dots and Boxes by Breezydot</title><meta name="description" content="The pen and paper classic. Draw one line at a time. Close a box and you win it, then go again."><meta property="og:title" content="Dots and Boxes by Breezydot"><meta property="og:description" content="The pen and paper classic. Draw one line at a time. Close a box and you win it, then go again."><meta property="og:image" content="https://breezydotgames.github.io/img/world-dots.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="preload" href="../familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site.css"></head><body class="page" style="--ink:#2B2130;--sky:#C4DCCB">
+<main>
+<section class="hero" style="view-transition-name:w-dots"><img class="still" src="../img/world-dots.webp" width="1600" height="1000" alt="A tilted board of dots and boxes on a small grassy island, in the morning"><canvas aria-hidden="true"></canvas>
+<a class="back" href="../">All games</a>
+<div class="title"><h1>Dots and Boxes</h1><p>The pen and paper classic. Draw one line at a time. Close a box and you win it, then go again.</p><p class="soon">Coming soon to iPhone and iPad</p></div></section>
+<section class="about"><div class="wrap"><div class="phones"><img src="../play.webp" width="640" height="1284" alt="A game in progress, with blue ahead of red by 6 boxes to 4"><img src="../home.webp" width="640" height="1284" alt="The home screen, with a tilted board above the Play button"></div><dl><div><dt>Play the computer</dt><dd>Four levels, from a gentle start to one that plans ahead.</dd></div><div><dt>Pass one phone around</dt><dd>Two to four players on the same device.</dd></div><div><dt>Solve puzzles</dt><dd>120 to work through, and a new one every day.</dd></div><div><dt>Play anywhere</dt><dd>It works without a connection.</dd></div></dl></div></section>
+<a class="next" href="../minesweeper/" style="--ink:#2B2130;--sky:#A2D3D3"><img src="../img/world-mines.webp" width="1600" height="1000" alt="" loading="lazy"><span>Next game<b>Minesweeper</b></span></a>
+</main>
+<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="Dots and Boxes"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
+<script type="module">
+const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
+const {start}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{el,id:'dots',shift:.23,low:3.05}]);
+if(w){el.classList.add('live');let on=1;setTimeout(()=>w.play(0,on),500);el.addEventListener('click',e=>{if(!e.target.closest('a'))w.play(0,on=on?0:1)});}
+</script>
+</body></html>
