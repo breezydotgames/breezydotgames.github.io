@@ -1,10 +1,11 @@
-// The breezydot worlds: one low poly sea at five times of day, with a game on each island.
+// The breezydot worlds: one low poly sea at six times of day, with a game on each island.
 // Build: npx esbuild src/worlds.js --bundle --minify --format=esm --outfile=worlds.js
 import { Scene, PerspectiveCamera, WebGLRenderer, Mesh, Group, BufferGeometry, Float32BufferAttribute, MeshLambertMaterial, MeshBasicMaterial, DirectionalLight, HemisphereLight, PointLight, BoxGeometry, CylinderGeometry, IcosahedronGeometry, SphereGeometry, ConeGeometry, PlaneGeometry, CanvasTexture, Color, DoubleSide, PCFSoftShadowMap, TextureLoader, SRGBColorSpace, AdditiveBlending } from 'three';
 import './kit.js';
 import './cast.js';
+import './birds.js';
 const W = window.W, hash = W.hash, TAU = Math.PI * 2;
-const C = { ink: '#2B2130', cream: '#F6EDDA', main: '#8A5433', furd: '#5E3A28', tan: '#CF9E70', accent: '#E8A62E', second: '#2B2130', titi: '#A9714A', robe: '#D9859B', cap: '#86C3DA', coral: '#CF5B45', wood: '#B98548', dirt: '#96693F', leaf: '#4F7B45', metal: '#8E98A3', grass: '#84A04A', foam: '#D9EEF0' };
+const C = { ink: '#2B2130', cream: '#F6EDDA', main: '#8A5433', furd: '#5E3A28', tan: '#CF9E70', accent: '#E8A62E', second: '#2B2130', titi: '#A9714A', robe: '#D9859B', cap: '#86C3DA', coral: '#CF5B45', wood: '#B98548', dirt: '#96693F', leaf: '#4F7B45', metal: '#8E98A3', grass: '#84A04A', foam: '#D9EEF0', ...window.W.birdPal };
 const lerp = (a, b, k) => a + (b - a) * k, cl = x => Math.max(0, Math.min(1, x)), seg = (x, a, b) => cl((x - a) / (b - a)), ease = x => x * x * (3 - 2 * x);
 const mat = (c, o) => new MeshLambertMaterial({ color: c, flatShading: true, ...o });
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new Mesh(g, typeof m === 'string' ? mat(m) : m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
@@ -39,11 +40,12 @@ function sheet(w, d, nx, nz, colorAt, jitter, basic) {
 }
 const mix = (c, stops, k) => { const x = cl(k) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)); return c.set(stops[i]).lerp(new Color(stops[i + 1]), x - i); };
 
-/* ---------- the five worlds ---------- */
+/* ---------- the six worlds ---------- */
 // sky runs top to horizon, sun is where the light stands
 export const LOOK = {
   dots: { sky: ['#8CC4CC', '#C4DCCB', '#F4E3BC'], sea: ['#4F9DAE', '#3E8799'], hill: '#7FAA8C', sun: '#FFE9BF', at: [-6, 7, 6], amb: ['#D8EDF0', '#8A9A6A', 1.75], pow: 2.3, grass: '#8FAA50', ink: C.ink },
   mines: { sky: ['#63B3CF', '#A2D3D3', '#E3EBD0'], sea: ['#43A3B4', '#318B9F'], hill: '#7DB08E', sun: '#FFFFFF', at: [-3, 10, 5], amb: ['#E4F3F5', '#B5A67A', 1.7], pow: 2.4, grass: '#E2C98D', ink: C.ink },
+  birds: { sky: ['#8FC3D0', '#C9DDC0', '#F3E2B4'], sea: ['#4BA0A8', '#378797'], hill: '#7FA878', sun: '#FFEFC6', at: [4, 8.5, 6], amb: ['#E6EEE2', '#8E9660', 1.7], pow: 2.4, grass: '#84A04A', ink: C.ink },
   span: { sky: ['#86B9C2', '#E3D2A4', '#F3BE7A'], sea: ['#4A93A6', '#39798D'], hill: '#7E9A72', sun: '#FFDCA0', at: [6, 6.5, 6], amb: ['#EBDDC4', '#8B7A55', 1.6], pow: 2.5, grass: '#8D9E46', ink: C.ink },
   lights: { sky: ['#2C325C', '#623B69', '#DB8062'], sea: ['#5C7299', '#465F88'], hill: '#5B4E74', sun: '#FF9E6B', at: [7, 4, 3], amb: ['#B3A3C9', '#6A6786', 2.1], pow: 1.9, grass: '#7D8A55', ink: C.cream },
   quiet: { sky: ['#1E2F47', '#35495D', '#5F7C7D'], sea: ['#3F6672', '#2F5162'], hill: '#45665F', sun: '#B9D2E8', at: [5, 8, 4], amb: ['#86A6BC', '#3C5560', 1.7], pow: 1.5, grass: '#5B7547', ink: C.cream },
@@ -72,6 +74,18 @@ const MAKE = {
     const palm = (x, z, k) => { const o = grp(); for (let i = 0; i < 5; i++) o.add(cyl(.1, .13, .46, 5, i % 2 ? '#A77A4B' : '#96693F', i * i * .035, .2 + i * .42, 0)); for (let i = 0; i < 6; i++) { const l = mesh(new ConeGeometry(.2, 1.25, 3), '#4F8A4C'); l.scale.z = .3; l.position.set(.56, 2.15, 0); const a = grp(l); l.position.set(0, -.12, .55); l.rotation.x = Math.PI / 2 + .5; a.position.set(.56, 2.2, 0); a.rotation.y = i / 6 * TAU; o.add(a); } o.position.set(x, .45, z); o.scale.setScalar(k); return o; };
     root.add(island(3.1, 2.7, .5, L.grass, '#CDAE72', 12, 5), g, box(.5, 1.3, .5, '#C2A36A', 0, .7, -.5), palm(-2.5, -1, 1.05), palm(2.1, -1.5, .85), rock(-2.2, .5, 1.2, .3, '#B9AE98'));
     return (h, t) => { const a = ease(seg(h, .15, .6)), b = Math.sin(seg(h, .45, .95) * Math.PI * 2) * .25 * (1 - seg(h, .45, .95)); f2.visible = a > .01; f2.scale.setScalar(Math.max(.001, a)); f2.position.y = .28 + (1 - a) * 1.6; f2.rotation.z = b; g.rotation.y = -.62 + h * .22; void t; void pick; };
+  },
+  birds(root, L) {
+    const X = 2.45, top = 2.7, wire = [], N = 14, cable = mat(C.ink), post = x => { const g = grp(cyl(.15, .2, 2.9, 4, '#A5723D', 0, 1.45, 0), cyl(0, .17, .2, 4, '#B98548', 0, 3, 0), cyl(.21, .21, .13, 4, C.metal, 0, 2.4, 0)); g.position.set(x, .5, 0); return g; };
+    for (let i = 0; i < N; i++) { const o = mesh(new BoxGeometry(1, .075, .075), cable); wire.push(o); root.add(o); }
+    // where the wire is, given how far it hangs
+    const Y = (x, s) => top - s * (1 - (x / X) ** 2), flock = [['Blue jay', -1.42, .6], ['Duck', -.2, .82], ['Robin', 1.02, .58], ['Canary', 1.72, .4]].map(([n, x, k]) => { const o = cast(W.BIRDS[n](1)); o.scale.setScalar(k); root.add(o); return { o, x, k }; });
+    const late = cast(W.BIRDS.Pigeon(1)); late.scale.setScalar(.66); root.add(late);
+    root.add(island(3.5, 2.6, .55, L.grass, '#96693F', 12, 4), post(-X - .1), post(X + .1), tree(-2.5, -1.3, .95, '#5E8A4C'), tree(2.75, -1.2, 1.15, '#4F7B45'), tree(1.5, -1.6, .8, '#5C7F42'), rock(-.9, .6, 1.4, .26, '#A9A08C'));
+    return (h, t) => { const fall = seg(h, .1, .55), hit = seg(h, .55, 1), bob = Math.sin(hit * Math.PI * 3) * (1 - hit), s = .85 + (hit > 0 ? .3 * ease(cl(hit * 3)) + bob * .16 : 0);
+      for (let i = 0; i < N; i++) { const a = -X + i / N * X * 2, b = a + X * 2 / N, p = Y(a, s), q = Y(b, s), o = wire[i]; o.position.set((a + b) / 2, (p + q) / 2, 0); o.scale.x = Math.hypot(b - a, q - p) + .03; o.rotation.z = Math.atan2(q - p, b - a); }
+      const push = ease(cl(hit * 3)) * .1; for (const f of flock) { const x = f.x + (f.x > .3 ? push : -push); f.o.position.set(x, Y(x, s) + f.k * .98 + Math.sin(t * 2 + f.x * 3) * .012, 0); f.o.rotation.z = -(x / X) * s * .42; f.o.rotation.y = -f.x * .12; }
+      late.visible = fall > .01; late.position.set(.42, lerp(7.6, Y(.42, s) + 1.62, fall * fall), .1); late.rotation.z = (1 - fall) * .5 + bob * .12; };
   },
   span(root, L) {
     const bank = (x, s) => { const g = island(2.5, 3, 1.5, L.grass, '#96693F', 9, s); g.position.set(x, 0, -.3); return g; }, steel = '#4A4652', y = 1.62, H = 1.95;

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Too Many Birds by Breezydot</title><meta name="description" content="Throw birds onto a wire. Two of the same bird make a bigger bird. The wire bends, everyone slides, and nobody apologizes. One bird falls off and it is over."><meta property="og:title" content="Too Many Birds by Breezydot"><meta property="og:description" content="Throw birds onto a wire. Two of the same bird make a bigger bird. The wire bends, everyone slides, and nobody apologizes. One bird falls off and it is over."><meta property="og:image" content="https://breezydotgames.github.io/img/world-birds.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="preload" href="../familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site.css"></head><body class="page" style="--ink:#2B2130;--sky:#C9DDC0">
+<main>
+<section class="hero" style="view-transition-name:w-birds"><img class="still" src="../img/world-birds.webp" width="1600" height="1000" alt="Four round birds sitting on a sagging wire between two poles, on a grassy island in the afternoon"><canvas aria-hidden="true"></canvas>
+<a class="back" href="../">All games</a>
+<div class="title"><h1>Too Many Birds</h1><p>Throw birds onto a wire. Two of the same bird make a bigger bird. The wire bends, everyone slides, and nobody apologizes. One bird falls off and it is over.</p><p class="soon">Coming soon to iPhone and iPad</p></div></section>
+<section class="about"><div class="wrap"><div class="phones"><img src="../img/birds-play.webp" width="640" height="1284" alt="A crowded wire, with a robin about to be thrown"><img src="../img/birds-home.webp" width="640" height="1284" alt="The home screen, with four birds sharing a wire"></div><dl><div><dt>Endless</dt><dd>No levels and no tutorial. Just your best score.</dd></div><div><dt>Twelve birds, one line</dt><dd>From a hummingbird up to a pterodactyl, with eighteen more to swap in.</dd></div><div><dt>Heavy birds bend the wire</dt><dd>Everyone slides toward them. You can use that.</dd></div><div><dt>Three goals a day</dt><dd>New ones every morning.</dd></div></dl></div></section>
+<a class="next" href="../almostacross/" style="--ink:#2B2130;--sky:#E3D2A4"><img src="../img/world-span.webp" width="1600" height="1000" alt="" loading="lazy"><span>Next game<b>Almost Across</b></span></a>
+</main>
+<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="Too Many Birds"><a href="privacy.html">Privacy policy</a><a href="mailto:breezydotgames@gmail.com?subject=Too%20Many%20Birds">Support</a><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
+<script type="module">
+const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
+const {start}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{el,id:'birds',shift:.23,low:3.6}]);
+if(w){el.classList.add('live');let on=1;setTimeout(()=>w.play(0,on),500);el.addEventListener('click',e=>{if(!e.target.closest('a'))w.play(0,on=on?0:1)});}
+</script>
+</body></html>

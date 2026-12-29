@@ -14,7 +14,13 @@ G=[
   alt='A Minesweeper board with a red flag on a sandy island at midday',
   a=('A board opened from the middle, with numbers around the edge','The home screen, with a tilted board playing itself'),
   f=[('Never a coin flip','The game checks every board can be solved by thinking before you see it.'),('Hints that explain','A hint shows you why a square is safe, so you spot it yourself next time.'),('Five sizes, or your own','From a quick 9 by 9 to boards you set up yourself.'),('A daily board','One new board every day.')]),
- dict(id='span',d='spanworks',n='Spanworks',ph=('img/span-play','img/span-home'),ink='#2B2130',sky='#E3D2A4',
+ dict(id='birds',d='toomanybirds',n='Too Many Birds',ph=('img/birds-play','img/birds-home'),ink='#2B2130',sky='#C9DDC0',
+  one='Two of the same bird make a bigger bird. The wire is not getting any bigger.',
+  lead='Throw birds onto a wire. Two of the same bird make a bigger bird. The wire bends, everyone slides, and nobody apologizes. One bird falls off and it is over.',
+  alt='Four round birds sitting on a sagging wire between two poles, on a grassy island in the afternoon',
+  a=('A crowded wire, with a robin about to be thrown','The home screen, with four birds sharing a wire'),
+  f=[('Endless','No levels and no tutorial. Just your best score.'),('Twelve birds, one line','From a hummingbird up to a pterodactyl, with eighteen more to swap in.'),('Heavy birds bend the wire','Everyone slides toward them. You can use that.'),('Three goals a day','New ones every morning.')]),
+ dict(id='span',d='almostacross',n='Almost Across',ph=('img/span-play','img/span-home'),ink='#2B2130',sky='#E3D2A4',
   one='Papo has a towel. Titi Carmen is across the river. Build a bridge.',
   lead='Papo is a beaver with a truck and a towel. Titi Carmen needs the towel. There is a river. Build bridges that hold, and try not to overspend.',
   alt='Papo the beaver driving his truck onto a small steel bridge in the late afternoon',
@@ -42,7 +48,7 @@ def head(t,desc,up='',og='img/share.jpg',extra=''):
 panels=''.join(f'''<a class="panel" href="{g['d']}/" data-w="{g['id']}" style="--ink:{g['ink']};--sky:{g['sky']};view-transition-name:w-{g['id']}"><img src="img/world-{g['id']}.webp" width="1600" height="1000" alt="{e(g['alt'])}"><span class="say"><h2>{g['n']}</h2><span class="one">{e(g['one'])}</span></span></a>
 ''' for g in G)
 priv=''.join(f'<li><a href="{g["d"]}/privacy.html">{g["n"]}</a></li>' for g in G)
-open(R+'index.html','w').write(head('Breezydot: games for iPhone and iPad','Five small games from Breezydot: Dots and Boxes, Minesweeper, Spanworks, Lights Apart and Quiet After Ten. Coming soon to iPhone and iPad.')+f'''<body class="home">
+open(R+'index.html','w').write(head('Breezydot: games for iPhone and iPad','Six small games from Breezydot: Dots and Boxes, Minesweeper, Too Many Birds, Almost Across, Lights Apart and Quiet After Ten. Coming soon to iPhone and iPad.')+f'''<body class="home">
 <header class="bar"><a class="logo" href="./"><img src="logo.svg" width="176" height="38" alt="Breezydot"></a><h1>Games for iPhone and iPad, coming soon</h1></header>
 <main class="show"><canvas aria-hidden="true"></canvas>
 {panels}</main>
@@ -59,6 +65,10 @@ if(w){{show.classList.add('live');
 </script>
 </body></html>
 ''')
+# Almost Across used to be called Spanworks. Old links still arrive in the right place.
+os.makedirs(R+'spanworks',exist_ok=True)
+for f,to in (('index.html','../almostacross/'),('privacy.html','../almostacross/privacy.html')):
+    open(R+'spanworks/'+f,'w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Almost Across</title><meta http-equiv="refresh" content="0;url={to}"><link rel="canonical" href="https://breezydotgames.github.io/{to[3:]}"></head><body><p>This game is now called <a href="{to}">Almost Across</a>.</p></body></html>')
 for i,g in enumerate(G):
     nx=G[(i+1)%len(G)]; im=lambda k:f'../{g["ph"][k]}.webp'
     facts=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in g['f'])
@@ -75,7 +85,7 @@ for i,g in enumerate(G):
 <footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="{g['n']}"><a href="privacy.html">Privacy policy</a>{sup}<a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
 <script type="module">
 const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
-const {{start}}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{{el,id:'{g['id']}',shift:.23,low:{'3.35' if g['id']=='quiet' else '3.05'}}}]);
+const {{start}}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{{el,id:'{g['id']}',shift:.23,low:{dict(quiet='3.35',birds='3.6').get(g['id'],'3.05')}}}]);
 if(w){{el.classList.add('live');let on={'0' if g['id']=='quiet' else '1'};setTimeout(()=>w.play(0,on),500);el.addEventListener('click',e=>{{if(!e.target.closest('a'))w.play(0,on=on?0:1)}});{"el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')w.play(0,on=1)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')w.play(0,on=0)});" if g['id']=='quiet' else ''}}}
 </script>
 </body></html>
