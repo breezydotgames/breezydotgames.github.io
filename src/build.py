@@ -45,6 +45,11 @@ e=html.escape
 def head(t,desc,up='',og='img/share.jpg',extra=''):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(t)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://breezydotgames.github.io/{og}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{up}icon.svg"><link rel="apple-touch-icon" href="{up}icon-180.png"><link rel="preload" href="{up}familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}site.css">{extra}</head>'''
+def join(up,page,line):
+    return f'''<section class="signup" data-join="{e(page)}"><div><h2>{line}</h2><p>Leave your email and we will write when it comes out. Nothing else.</p></div>
+<form class="join" novalidate><label for="em">Email address</label><div class="ask"><input id="em" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="200" required><button type="submit">Tell me</button></div><input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="fine">Under 16? Ask a parent first. <a href="{up}privacy.html">How we use your email</a></p><p role="status"></p></form></section>
+<script type="module" src="{up}waitlist.js"></script>
+'''
 panels=''.join(f'''<a class="panel" href="{g['d']}/" data-w="{g['id']}" style="--ink:{g['ink']};--sky:{g['sky']};view-transition-name:w-{g['id']}"><img src="img/world-{g['id']}.webp" width="1600" height="1000" alt="{e(g['alt'])}"><span class="say"><h2>{g['n']}</h2><span class="one">{e(g['one'])}</span></span></a>
 ''' for g in G)
 priv=''.join(f'<li><a href="{g["d"]}/privacy.html">{g["n"]}</a></li>' for g in G)
@@ -52,7 +57,7 @@ open(R+'index.html','w').write(head('Breezydot: games for iPhone and iPad','Six 
 <header class="bar"><a class="logo" href="./"><img src="logo.svg" width="176" height="38" alt="Breezydot"></a><h1>Games for iPhone and iPad, coming soon</h1></header>
 <main class="show"><canvas aria-hidden="true"></canvas>
 {panels}</main>
-<footer class="foot"><div><h2>Privacy policies</h2><ul>{priv}</ul></div><div><h2>Say hello</h2><p><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></p></div></footer>
+{join('','Home page','Want to know when they are ready?')}<footer class="foot"><div><h2>Privacy policies</h2><ul>{priv}<li><a href="privacy.html">Website and waitlist</a></li></ul></div><div><h2>Say hello</h2><p><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></p></div></footer>
 <script type="module">
 const show=document.querySelector('.show'),P=[...show.querySelectorAll('.panel')],touch=matchMedia('(max-width:860px), (hover:none)');
 await document.fonts?.load?.('700 20px Familjen');
@@ -82,7 +87,7 @@ for i,g in enumerate(G):
 <section class="about"><div class="wrap"><div class="phones"><img src="{im(0)}" width="640" height="1284" alt="{e(g['a'][0])}"><img src="{im(1)}" width="640" height="1284" alt="{e(g['a'][1])}"></div><dl>{facts}</dl></div></section>
 <a class="next" href="../{nx['d']}/" style="--ink:{nx['ink']};--sky:{nx['sky']}"><img src="../img/world-{nx['id']}.webp" width="1600" height="1000" alt="" loading="lazy"><span>Next game<b>{nx['n']}</b></span></a>
 </main>
-<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="{g['n']}"><a href="privacy.html">Privacy policy</a>{sup}<a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
+{join('../',g['n'],'Want to know when it is ready?')}<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="{g['n']}"><a href="privacy.html">Privacy policy</a>{sup}<a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
 <script type="module">
 const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
 const {{start}}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{{el,id:'{g['id']}',shift:.23,low:{dict(quiet='3.35',birds='3.6').get(g['id'],'3.05')}}}]);
@@ -142,5 +147,14 @@ open(R+'site.css','w').write(css[:k]+'''/* showcase */
  .about{padding:88px 20px 72px}.wrap{grid-template-columns:minmax(0,1fr);gap:56px}.phones{gap:14px}.phones img{width:calc(50% - 7px)}.phones img+img{margin-top:36px}
  .next{height:240px}.next>img{object-position:26% 34%}.next span{left:20px;top:18px}
 }
+.signup{background:#17130f;color:#f4eee2;padding:64px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:center}
+.signup h2{font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.045em;margin:0 0 12px;text-wrap:balance}.signup p{margin:0;max-width:28em}
+.join label{display:block;font-weight:700;margin:0 0 6px}.ask{display:flex;gap:8px}.ask input{flex:1;min-width:0;font:500 18px/1.2 Familjen,system-ui,sans-serif;color:#17130f;background:#fffdf7;border:2px solid #17130f;border-radius:0;padding:14px;min-height:54px}
+.ask button{font:700 18px/1 Familjen,system-ui,sans-serif;color:#17130f;background:#E8A62E;border:0;border-radius:0;padding:0 24px;min-height:54px;cursor:pointer}.ask button:disabled{opacity:.6}
+.ask input:focus-visible,.ask button:focus-visible,.pop .no:focus-visible{outline:3px solid #CF5B45;outline-offset:2px}
+.join .fine{font-size:15px;margin:10px 0 0}.join [role=status]{font-weight:700;min-height:1.55em;margin:8px 0 0}.trap{position:absolute;left:-9999px;width:1px;height:1px}.join.sent>:not([role=status]){display:none}
+.pop{border:0;margin:auto 0 0;width:100%;max-width:none;padding:34px 20px max(20px,env(safe-area-inset-bottom));background:#f4eee2;color:#17130f;clip-path:polygon(0 14px,31% 3px,67% 12px,100% 0,100% 100%,0 100%)}.pop::backdrop{background:rgba(23,19,15,.6)}
+.pop h2{font-size:34px;line-height:1;letter-spacing:-.04em;margin:0 0 8px}.pop>p{margin:0 0 16px}.pop .no{display:block;width:100%;min-height:48px;font:700 18px/1 Familjen,system-ui,sans-serif;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:860px){.signup{grid-template-columns:minmax(0,1fr);padding:48px 20px}}
 @media(prefers-reduced-motion:reduce){.panel,.one{transition:none!important}@view-transition{navigation:none}}
 ''')

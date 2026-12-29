@@ -60,4 +60,13 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px}footer a{padding:10px 0}
  .about{padding:88px 20px 72px}.wrap{grid-template-columns:minmax(0,1fr);gap:56px}.phones{gap:14px}.phones img{width:calc(50% - 7px)}.phones img+img{margin-top:36px}
  .next{height:240px}.next>img{object-position:26% 34%}.next span{left:20px;top:18px}
 }
+.signup{background:#17130f;color:#f4eee2;padding:64px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:center}
+.signup h2{font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.045em;margin:0 0 12px;text-wrap:balance}.signup p{margin:0;max-width:28em}
+.join label{display:block;font-weight:700;margin:0 0 6px}.ask{display:flex;gap:8px}.ask input{flex:1;min-width:0;font:500 18px/1.2 Familjen,system-ui,sans-serif;color:#17130f;background:#fffdf7;border:2px solid #17130f;border-radius:0;padding:14px;min-height:54px}
+.ask button{font:700 18px/1 Familjen,system-ui,sans-serif;color:#17130f;background:#E8A62E;border:0;border-radius:0;padding:0 24px;min-height:54px;cursor:pointer}.ask button:disabled{opacity:.6}
+.ask input:focus-visible,.ask button:focus-visible,.pop .no:focus-visible{outline:3px solid #CF5B45;outline-offset:2px}
+.join .fine{font-size:15px;margin:10px 0 0}.join [role=status]{font-weight:700;min-height:1.55em;margin:8px 0 0}.trap{position:absolute;left:-9999px;width:1px;height:1px}.join.sent>:not([role=status]){display:none}
+.pop{border:0;margin:auto 0 0;width:100%;max-width:none;padding:34px 20px max(20px,env(safe-area-inset-bottom));background:#f4eee2;color:#17130f;clip-path:polygon(0 14px,31% 3px,67% 12px,100% 0,100% 100%,0 100%)}.pop::backdrop{background:rgba(23,19,15,.6)}
+.pop h2{font-size:34px;line-height:1;letter-spacing:-.04em;margin:0 0 8px}.pop>p{margin:0 0 16px}.pop .no{display:block;width:100%;min-height:48px;font:700 18px/1 Familjen,system-ui,sans-serif;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:860px){.signup{grid-template-columns:minmax(0,1fr);padding:48px 20px}}
 @media(prefers-reduced-motion:reduce){.panel,.one{transition:none!important}@view-transition{navigation:none}}
