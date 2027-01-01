@@ -1114,7 +1114,7 @@ function frame(t){raf=0;let slide=false;if(drag&&zoom>1.05&&!drag.erase&&Math.hy
  const mv=draw(t);if(live||mv||slide||mode==='build'&&first()&&!B().length&&!calm)raf=requestAnimationFrame(frame);else last=0}
 function kick(){if(!raf)raf=requestAnimationFrame(frame)}
 function size(){W=$('app').clientWidth;Hh=$('app').clientHeight;dpr=Math.min(2.500,devicePixelRatio||1);cv.width=W*dpr;cv.height=Hh*dpr;cam=null;sky=null;ui()}
-new ResizeObserver(size).observe($('app'));document.fonts?.ready.then(()=>ui());
+new ResizeObserver(size).observe($('app'));{const heal=()=>{ART=null;sky=null;delete $('art').dataset.k;ui();kick()};for(const c of[cv,$('art')])c.addEventListener('contextrestored',()=>{heal();setTimeout(heal,500)})}document.fonts?.ready.then(()=>ui());
 const start=d=>{if(d?.save?.builds){save={...save,...d.save};lv=LEVELS[save.lv]?save.lv:0}size();if(d?.mode&&d.mode!=='home'&&d.mode!=='map')openBuild(true)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 window.__sw={get end(){return end},get mode(){return mode},get lv(){return lv},get cam(){return cam},get S(){return S},B,save:()=>save};

@@ -64,6 +64,23 @@ dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2p
 .wide #row{left:auto;right:0;top:calc(84px + var(--st));bottom:0;width:calc(80px + env(safe-area-inset-right));height:auto;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;padding:8px calc(8px + env(safe-area-inset-right)) 28px 8px}.wide #row button{touch-action:pan-y}
 .wide #tip{left:max(22px,env(safe-area-inset-left));right:auto;top:auto;bottom:28px;width:min(210px,24vw);text-align:left;font-size:23px}
 @media(max-height:620px){.b.go{min-height:62px;font-size:34px}.b{min-height:48px;font-size:22px}}
+/* a phone or tablet on its side: all twelve birds in two columns, so nothing scrolls */
+.wide:not(.desk) #row{width:calc(116px + env(safe-area-inset-right));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:2px;padding:6px calc(6px + env(safe-area-inset-right)) 10px 6px;overflow:hidden;max-height:480px;bottom:auto;height:calc(100% - 84px - var(--st))}
+.wide:not(.desk) #row button{width:100%;height:100%}.wide:not(.desk) #row canvas{width:auto;height:112%;max-height:72px;margin:0}
+/* a computer or tablet on its side: score and next bird on the left, birds and goals on the right, everything in view */
+#goals{display:none}
+.desk #hud{inset:26px auto auto 30px;width:var(--side);flex-direction:column;gap:22px}
+.desk .sc{gap:12px}.desk #score{font-size:clamp(64px,11vh,104px)}.desk #best{font-size:25px;margin-top:8px}.desk #mul{font-size:40px;padding:2px 12px}
+.desk #nx{margin:0;padding:12px 16px 14px;width:172px;background:var(--cream);color:var(--ink);font-weight:900;font-size:26px;text-align:left;clip-path:polygon(0 3%,97% 0,100% 97%,2% 100%);transition:transform .12s}.desk #nx:hover{transform:translateY(-3px)}.desk #nx canvas{width:112px;height:112px;margin:2px auto 0}.desk #nx::after{content:'Click to swap';display:block;font-weight:400;font-size:19px;text-align:center}
+.desk #home{position:fixed;right:30px;top:26px;width:54px;height:54px;transition:transform .12s}.desk #home:hover{transform:translateY(-3px)}
+.desk #row{top:100px;right:30px;bottom:auto;width:var(--side);height:auto;max-height:calc(100% - 124px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:14px 14px 12px;background:var(--cream);overflow:visible;clip-path:polygon(0 1%,99% 0,100% 99%,1% 100%)}
+.desk #row::before{content:attr(data-n);grid-column:1/-1;font-weight:900;font-size:26px;line-height:1.1;padding:0 2px 4px}
+.desk #row button{width:100%;height:auto;aspect-ratio:1;transition:transform .12s}.desk #row button:hover{transform:scale(1.12)}.desk #row canvas{width:112%;margin:-6%}
+.desk #row .star::after{top:2px;right:2px}
+.desk #tip{left:30px;bottom:30px;width:var(--side);font-size:28px;line-height:1.12}
+.roomy #goals{position:absolute;display:block;right:30px;bottom:26px;width:var(--side);padding:14px 16px 16px;background:var(--cream);clip-path:polygon(1% 0,100% 1%,99% 100%,0 99%);font-size:19px;line-height:1.15;pointer-events:none;transition:opacity .35s}.cut #goals,#app:has(#row[hidden]) #goals{opacity:0}
+#goals h2{font-weight:900;font-size:26px;line-height:1.1;margin:0 0 8px}#goals div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:8px}#goals b{font-weight:400}#goals span{font-weight:900;white-space:nowrap}#goals i{grid-column:1/-1;height:7px;background:#D9CCAE}#goals u{display:block;height:100%;background:var(--coral)}#goals .done u{background:#4F7B45}
+@media(min-aspect-ratio:11/10) and (min-width:900px) and (min-height:470px){dialog{margin:auto;max-height:min(92%,780px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="native.js"></script>
@@ -75,6 +92,7 @@ dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2p
 <div id="hud" hidden><div><div class="sc"><div id="score">0</div><div id="mul"></div></div><div id="best"></div></div><button id="nx" aria-label="Swap with the next bird">Next<canvas id="nxc" width="108" height="108"></canvas></button>
 <button id="home" aria-label="Pause"><svg viewBox="0 0 24 24" fill="#2B2130"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button></div>
 <div id="row" hidden aria-label="All the birds"></div>
+<div id="goals" aria-label="Today’s goals"></div>
 <p id="tip" hidden>Slide to aim. Let go to drop.</p>
 <section id="menu"><h1>Too Many Birds</h1><p id="mb"></p>
 <div class="btns"><button class="b go" id="play">Play</button><button class="b" id="td">Today<small id="tdn"></small></button><button class="b" id="sc">Scenes<small><svg class="pl" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 3C11 3 5 8 5 15l-2 6 2 .5L7 17c8 0 13-5 13-14z" fill="#CF5B45"/></svg><span id="purse"></span></small></button><button class="b" id="birds">Birds</button><button class="b" id="sett">Settings</button></div></section>
@@ -82,10 +100,10 @@ dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2p
 <dialog id="dlg" tabindex="-1"></dialog>
 <script src="models.js"></script>
 <script src="birds.js"></script>
-<script src="scenes.js"></script>
+<script src="scenes.js?v=2"></script>
 <script src="shared.js"></script>
 <script src="voice.js"></script>
 <script src="audio.js"></script>
-<script>Native.restore("fatbird2").then(()=>{const s=document.createElement("script");s.src="game.js";document.body.append(s)})</script>
+<script>Native.restore("fatbird2").then(()=>{const s=document.createElement("script");s.src="game.js?v=2";document.body.append(s)})</script>
 </body>
 </html>

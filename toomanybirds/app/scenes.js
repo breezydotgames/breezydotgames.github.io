@@ -134,7 +134,7 @@ W.PLACES=[
 ];
 Object.assign(W.pal,{lamp:'#FFD98A',lit:'#FFD67A',ice:'#F4F8FA',stone:'#D9C9A8',roof:'#6B5A8E',gold:'#E0A232',red:'#B4432F',pink:'#F3B3C6',purp:'#8D6BB8',rock:'#7C8570',moss:'#6FA257',whale:'#3E7FA8',drag:'#5FA58B',tA:'#3A3560',tB:'#2C2A50',tC:'#544775',sand:'#E3B27C'});
 // How a place is drawn onto any canvas. fy is where the horizon sits, foc the lens.
-const dress=(p,f)=>{const o={...W.pal};Object.assign(W.pal,p.pal);try{return f()}finally{for(const k in W.pal)delete W.pal[k];Object.assign(W.pal,o)}},SP={};
+const dress=(p,f)=>{const o={...W.pal};Object.assign(W.pal,p.pal);try{return f()}finally{for(const k in W.pal)delete W.pal[k];Object.assign(W.pal,o)}},SP={};W.forget=()=>{for(const k in SP)delete SP[k]};
 W.place=(i,w,h,cy,fov)=>{const p=W.PLACES[i],foc=w/2/Math.tan(fov*PI/360),v={w,h,y:cy*h,t:4.2,pr:(x,y,z)=>{const k=foc/(30-z);return[w/2+x*k,cy*h-(y+5)*k,k]},sprite:(key,ps,r,n)=>{const q=Math.max(8,Math.ceil(n/16)*16),id=i+key+q;return SP[id]??=(()=>{const c=document.createElement('canvas');c.width=c.height=q;dress(p,()=>W.draw(c.getContext('2d'),{W:q,H:q},W.group([0,0,0],ps()),{p:[0,.8,40],t:[0,0,0],fov:2*Math.atan(r/40)*180/PI,clear:1}));return c})()}},f={W:w,H:h},cam={p:[0,-5,30],t:[0,-5,0],fov,cy};
  const mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};let sky,front;
  dress(p,()=>{sky=mk();const s=sky.getContext('2d');W.draw(s,f,[],cam);p.back?.(s,v);front=p.under?mk():sky;W.draw(front.getContext('2d'),f,p.build(),{...cam,clear:1})});

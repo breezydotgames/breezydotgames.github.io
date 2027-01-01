@@ -24,7 +24,7 @@ settle();
 const metN=()=>save.met.reduce((a,b)=>a+b,0),met=i=>!!save.met[i],finals=()=>save.finals,I=k=>save.line[k],N=k=>B[I(k)][0],seen=k=>met(LINE[k][0]),newPhone=!metN(),cloud={soon(){},wipe(){}};
 const store=()=>{const s=JSON.stringify(save);try{localStorage.setItem(KEY,s)}catch(e){}Native.keep(KEY,s);cloud.soon()};
 let mode='menu',birds=[],wire=Array.from({length:NN},()=>({y:0,v:0})),score=0,cur=0,next=0,aim=0,wait=0,queued=null,bits=[],pops=[],fade=[],now=0,t0=0,acc=0,id=0,demoT=0,chain=0,chainT=0,zoomT=-9,news=null,streak=0,merged=false,slow=0,slowBy=1,shake=0,rings=[],toasts=[],shown=0,danger=0,beat=0,swapped=false,over=0,pull=null,safe=0,cut=null,launch=0;
-let inset=0,clock=4.2,look=null;let wide=false,mx=0,flying=[],full=false,early=null,bull=0,yell=null;let w=0,h=0,d=1,u=30,ay=600,ground=700,bg,cache={},pressed=false;
+let inset=0,clock=4.2,look=null;let wide=false,big=false,mx=0,flying=[],full=false,early=null,bull=0,yell=null;let w=0,h=0,d=1,u=30,ay=600,ground=700,bg,cache={},pressed=false;
 const size=k=>SZ[Math.max(0,Math.min(WIN-1,k))],TOP=WIN-1;
 // One time in three the next bird goes with the one before it: the same again, or one size up.
 const pick=p=>{if(p!==undefined&&R()<.34)return Math.min(4,p+(R()<.4));const r=R();return (r<.2?0:r<.42?1:r<.65?2:r<.85?3:4)};
@@ -198,10 +198,11 @@ let rowKey='';
 function rail(){const el=$('row'),st=star(),key=save.line.join()+save.met.join('')+'_'+st;if(key!==rowKey){rowKey=key;if(!el.children.length)el.innerHTML=LINE.map((_,i)=>`<button data-b="${i}"><canvas width="96" height="96"></canvas></button>`).join('');
   [...el.children].forEach((q,i)=>{const c=q.firstChild,x=c.getContext('2d'),m=I(i)+(seen(i)?'y':'n');if(c.dataset.m!==m){c.dataset.m=m;x.clearRect(0,0,96,96);x.drawImage(seen(i)?W.sprite(I(i),28,1):shade(I(i)),0,0,96,96)}q.className=i===st?'star':'';q.setAttribute('aria-label',seen(i)?N(i):'A bird you have not made')})}
  [...el.children].forEach((q,i)=>q.classList.toggle('lure',!seen(i)&&i>0&&birds.some(b=>b.k===i-1)))}
-function hud(){if(mode==='play'){rail();}if(score>shown)kick('score');else $('score').textContent=score.toLocaleString();$('mul').textContent=mult()>1?'x'+mult():'';$('best').textContent='Best '+Math.max(save.best,score).toLocaleString();const c=$('nxc').getContext('2d');c.clearRect(0,0,108,108);if(mode==='play'){const f=.75+.25*(size(next)/SZ[4]);c.drawImage(spr(next,0),54-60*f,54-60*f,120*f,120*f)}}
+function plan(){const D=day();$('goals').innerHTML='<h2>Today</h2>'+D.g.map(g=>`<div class="${g.v>=g.n?'done':''}"><b>${g.s}</b><span>${g.v>=g.n?'Done':g.v.toLocaleString()+' of '+g.n.toLocaleString()}</span><i><u style="width:${g.v/g.n*100}%"></u></i></div>`).join('')}
+function hud(){if(mode==='play'){rail();if(big){const n=LINE.filter((_,i)=>seen(i)).length;$('row').dataset.n='Birds, '+n+' of '+WIN;plan()}}if(score>shown)kick('score');else $('score').textContent=score.toLocaleString();$('mul').textContent=mult()>1?'x'+mult():'';$('best').textContent='Best '+Math.max(save.best,score).toLocaleString();const c=$('nxc').getContext('2d');c.clearRect(0,0,108,108);if(mode==='play'){const f=.75+.25*(size(next)/SZ[4]);c.drawImage(spr(next,0),54-60*f,54-60*f,120*f,120*f)}}
 
 // ---------- drawing
-function lay(){const a=$('app');w=a.clientWidth;h=a.clientHeight;if(!w||!h)return;inset=parseFloat(getComputedStyle(a).getPropertyValue('--st'))||0;d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const m=mode==='menu';wide=w>h*1.1;a.classList.toggle('wide',wide);
+function lay(){const a=$('app');w=a.clientWidth;h=a.clientHeight;if(!w||!h)return;inset=parseFloat(getComputedStyle(a).getPropertyValue('--st'))||0;d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const m=mode==='menu';wide=w>h*1.1;a.classList.toggle('wide',wide);{const half=(HW+PW+.35)*(h-34)/(T+5.4),side=Math.min(330,w/2-half-44);big=wide&&h>=470&&side>=196;a.classList.toggle('desk',big);a.classList.toggle('roomy',big&&h>=600);a.style.setProperty('--side',side+'px')}
  // Upright, the board fills the width with the birds in a row underneath. Sideways, it fills the height, the row stands at the
  // right, and on the home screen the board sits left of the buttons.
  const low=wide?m?30:24:m?Math.min(300,h*.42):98,head=inset+(wide?m?Math.min(130,h*.33):10:m?120:92);mx=wide&&m?w*.27:w/2;
@@ -217,7 +218,7 @@ function pole(s){const a=s*HW,b=s*(HW+PW),tp=mode==='menu'?T*.6:T,L=Math.min(a,b
  tri('#7F8894',[L-.05,tp-1.1],[H+.05,tp-1.16],[H+.05,tp-1.42],[L-.05,tp-1.36]);
  tri('#86C3DA',[a-s*.02,.28],[a-s*.3,.2],[a-s*.3,-.2],[a-s*.02,-.28]);tri('#5F93A8',[a-s*.02,0],[a-s*.3,0],[a-s*.3,-.2],[a-s*.02,-.28])}
 function draw(e){paint(e);if(yell&&mode==='play'&&!cut)yellDraw();if(cut)cutDraw()}
-function paint(e){X.setTransform(1,0,0,1,0,0);bg(X,calm?4.2:clock);X.globalAlpha=1;X.setTransform(d,0,0,d,0,0);const sk=shake>.004?shake*u*d:0;if(sk)X.setTransform(d,0,0,d,Math.sin(now*91)*sk,Math.cos(now*77)*sk);const fear=!calm&&danger>.5&&mode==='play'?Math.sin(now*46)*.05:0;ay+=fear*u;pole(-1);ay-=2*fear*u;pole(1);ay+=fear*u;const live=mode==='play',near=new Set();
+function paint(e){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.fillStyle='#A9D3CF';X.fillRect(0,0,cv.width,cv.height);bg(X,calm?4.2:clock);X.globalAlpha=1;X.setTransform(d,0,0,d,0,0);const sk=shake>.004?shake*u*d:0;if(sk)X.setTransform(d,0,0,d,Math.sin(now*91)*sk,Math.cos(now*77)*sk);const fear=!calm&&danger>.5&&mode==='play'?Math.sin(now*46)*.05:0;ay+=fear*u;pole(-1);ay-=2*fear*u;pole(1);ay+=fear*u;const live=mode==='play',near=new Set();
  for(let i=0;i<birds.length;i++)for(let j=i+1;j<birds.length;j++){const a=birds[i],b=birds[j];if(a.k===b.k&&Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+.7){near.add(a);near.add(b)}}
  X.lineJoin='round';X.lineCap='round';for(const[c,lw,o]of[['#2B2130',.2,0],['#5A4A60',.06,.045]]){X.strokeStyle=c;X.lineWidth=lw*u;X.beginPath();for(let i=0;i<NN;i++)X[i?'lineTo':'moveTo'](...P(nx(i),wire[i].y-.06+o));X.stroke()}
  for(const b of [...birds].sort((a,b)=>b.y-a.y)){const o=now-(b.pop??-9),z=calm||o>.42?1:1+.26*Math.exp(-o*9)*Math.cos(o*26),sg=(b.sag||0)+.03,q=sg*.7,j=calm?0:b.j||0,br=(now+b.bl)%4.3<.13;bird(b.k,b.x,b.y-sg*b.r*.6,b.r,b.a,(1+q)*z,(1-q)*z,b.hit&&(b.y>T-.3||danger>.5&&b.y>T*.5)||cut||near.has(b)?2:br?1:0,1,j,b.ax||0);if(o<.16)bird(b.k,b.x,b.y,b.r,b.a,(1+q)*z,(1-q)*z,3,1-o/.16,j,b.ax||0)}
@@ -311,7 +312,10 @@ const press=(i,f)=>$(i).onclick=()=>{Sound.wake();Sound.play('tap');Sound.buzz('
 const dawn=()=>{if(!document.hidden&&save.day&&save.day.t!==today()){if(mode==='menu'){if(!dlg.open)menu()}else{day();hud()}}};setInterval(dawn,20000);document.addEventListener('visibilitychange',dawn);
 press('play',()=>start());$('row').onclick=e=>{const q=e.target.closest('button');if(!q)return;const i=+q.dataset.b;Sound.wake();q.blur();if(seen(i)){Sound.play('call',I(i));Sound.buzz('tap');if(!toasts.length)toast(i,N(i),'Bird '+(i+1)+' of '+WIN,'')}};
 press('birds',book);press('td',goals);press('sc',scenes);press('sett',settings);$('nx').onclick=()=>{if(mode!=='play'||dlg.open)return;Sound.wake();[cur,next]=[next,cur];swapped=true;Sound.play('tap');Sound.buzz('tap');hud();$('nx').blur()};press('home',()=>{keep();settings()});
-new ResizeObserver(lay).observe($('app'));document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});addEventListener('pagehide',keep);
+new ResizeObserver(lay).observe($('app'));
+// When the graphics card resets, the browser wipes every stored picture. Draw them all again.
+function heal(){W.forget();cache={};for(const o of[sh,THUMB])for(const k in o)delete o[k];rowKey='';for(const q of $('row').children)delete q.firstChild.dataset.m;lay.k='';lay();hud()}
+cv.addEventListener('contextrestored',()=>{heal();setTimeout(heal,500)});document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});addEventListener('pagehide',keep);
 Sound.set(save);menu();requestAnimationFrame(frame);document.fonts?.load('900 20px Londrina').catch(()=>{});
 window.FB={shove,arc,get yell(){return yell},shout,get pops(){return pops.map(p=>p.s)},set cur(k){cur=k},set next(k){next=k},get ready(){return wait<=now&&!cut},get now(){return now},tame,purse,dawn,get cut(){return cut},heap,get launch(){return launch},cutStep,toast,day,bump,earn,get toasts(){return toasts},set safe(v){safe=v},get over(){return over},flight,spawnY,step,drop,start,menu,mk,W:WIN,get birds(){return birds},set birds(v){birds=v},get score(){return score},get base(){return 0},get cur(){return cur},get wire(){return wire},get save(){return save},set aim(v){aim=v},set wait(v){wait=v},size};
 }

@@ -459,7 +459,7 @@ function paint(c, T, x, y, w, hh, k, n, pop = 1) {
 class BoardView {
   constructor(canvas, { theme, onTap, onHold, settings, onZoomIn }) {
     Object.assign(this, { canvas, theme, onTap, onHold, settings, onZoomIn, g: null, s: 30, x: 0, y: 0, W: 0, H: 0, frame: 0, press: -1, sel: -1, marks: null, pops: new Map(), waves: new Map(), ptr: new Map(), mode: null, quiet: 0 });
-    this.c = canvas.getContext('2d', { alpha: false }); this.ro = new ResizeObserver(() => this.size()); this.ro.observe(canvas);
+    this.c = canvas.getContext('2d', { alpha: false }); this.ro = new ResizeObserver(() => this.size()); this.ro.observe(canvas); canvas.addEventListener('contextrestored', () => this.draw());
     for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'wheel', 'contextmenu', 'keydown', 'blur']) canvas.addEventListener(t, this, { passive: false });
   }
   destroy() { this.ro.disconnect(); cancelAnimationFrame(this.frame); clearTimeout(this.hold); this.dead = true; }
@@ -591,7 +591,7 @@ const demo = {
     const tick = () => { const d = Mines.hint(g); let wait = 1100; if (d) { if (d.safe.length) open(d.safe[0]); else g.state[d.mines[0]] = 2; } else { fresh(); open(g.start); turn += 90; spin.style.setProperty('--turn', turn + 'deg'); wait = 1900; } this.draw(); if (!Mines.hint(g)) wait = 2600; timer = setTimeout(tick, wait); };
     fresh(); open(g.start); for (let k = 0; k < 9; k++) { const d = Mines.hint(g); if (!d) break; d.safe.length ? open(d.safe[0]) : d.mines.forEach(i => (g.state[i] = 2)); }
     this.draw(); const go = () => { clearTimeout(timer); if (!document.hidden && set().motion && !matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setTimeout(tick, 1200); };
-    const ro = new ResizeObserver(() => this.draw()); ro.observe(canvas); go(); document.addEventListener('visibilitychange', go);
+    const ro = new ResizeObserver(() => this.draw()); ro.observe(canvas); canvas.addEventListener('contextrestored', () => this.draw?.()); go(); document.addEventListener('visibilitychange', go);
     return () => { clearTimeout(timer); ro.disconnect(); document.removeEventListener('visibilitychange', go); this.draw = null; };
   },
 };
