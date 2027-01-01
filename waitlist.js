@@ -19,7 +19,7 @@ function wire(form, done) {
 document.querySelectorAll('form.join').forEach(f => wire(f));
 if (phone.matches && !store.get() && document.querySelector('form.join')) {
   const d = document.createElement('dialog'); d.className = 'pop'; d.setAttribute('aria-labelledby', 'popT');
-  d.innerHTML = `<h2 id="popT">Nothing to play yet</h2><p>Leave your email and we will write when a game comes out.</p>`;
+  d.innerHTML = `<h2 id="popT">Want the apps too?</h2><p>You can play everything here. Leave your email and we will write when a game comes out on iPhone.</p>`;
   const f = document.querySelector('form.join').cloneNode(true); f.querySelectorAll('[id]').forEach(e => (e.id += '2')); f.querySelectorAll('[for]').forEach(e => (e.htmlFor += '2')); d.append(f);
   const no = document.createElement('button'); no.type = 'button'; no.className = 'no'; no.textContent = 'No thanks'; no.onclick = () => d.close(); d.append(no);
   wire(f, () => { no.textContent = 'Close'; });

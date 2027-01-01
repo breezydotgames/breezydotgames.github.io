@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Breezy Dot Minesweeper</title>
+<meta name="claude:search" content="Classic Minesweeper by Breezy Dot, with a tilted beige board playing itself on the home screen. Dig, flag and zoom on boards from 9 by 9 up to custom sizes, all solvable without guessing. Has daily boards, statistics, seven short lessons, explained hints, themes and autosave. A calm, retro logic puzzle, also called Mines.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4eee2">
+<style>
+@font-face{font-family:Familjen;src:url(data:font/woff2;base64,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) format("woff2");font-weight:400 700;font-display:swap}
+:root{--safe-b:env(safe-area-inset-bottom,0px);--bg:#f4eee2;--ink:#17130f;--soft:#645a4b;--fill:#e9e0cf;--line:#d8ccb6;--main:#17130f;--mainink:#f4eee2;--accent:#dfa038;--good:#2f7a5f;--warn:#a5281a;--lcd:#221d17;--lcdon:#f2c268;--lcdoff:#38312800}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Familjen,"Avenir Next",system-ui,sans-serif;overflow-x:clip;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol,ul,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h1{font-weight:700;line-height:1.05;letter-spacing:-.02em}h2{font-size:19px;font-weight:650}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}textarea,input{-webkit-user-select:text;user-select:text}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:disabled{opacity:.32;cursor:default}[tabindex="-1"]:focus{outline:none}
+.hush{position:fixed;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg{display:block}.icon{display:inline-grid;width:22px;height:22px;flex:none}.icon svg{width:100%;height:100%}
+#app{min-height:100%;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.main,.quiet{min-height:52px;padding:10px 18px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.main{background:var(--main);color:var(--mainink)}.quiet{background:var(--fill)}.big{width:100%;min-height:58px;font-size:19px}.main:active,.quiet:active,.rows button:active{opacity:.7}
+.pair{display:flex;gap:8px}.pair>*{flex:1 1 0}
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:56px;text-align:center;margin-inline:-12px}.top h1{font-size:19px;letter-spacing:0}
+/* Home */
+.home{height:100dvh;min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.maker{width:112px;margin:10px auto 2px}.maker svg{width:100%;height:auto;overflow:visible}
+.corner{position:absolute;z-index:2;right:12px;top:calc(8px + env(safe-area-inset-top,0px))}
+.hero{position:relative;overflow:hidden;container-type:size}
+.stand{--s:min(61cqw,68cqh,480px);position:absolute;left:50%;top:53%;width:var(--s);aspect-ratio:1;transform:translate(-50%,-50%);perspective:calc(var(--s)*4.2)}
+.spin{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(50deg) rotateZ(var(--turn,-34deg));transition:transform .9s cubic-bezier(.3,0,.2,1)}
+.spin i{position:absolute;inset:-5%;border-radius:5%;background:var(--edge)}.spin i:last-of-type{background:var(--slab)}
+.spin canvas{position:absolute;inset:0;width:100%;height:100%}
+.menu{padding:0 24px calc(14px + var(--safe-b));width:100%;max-width:560px;margin:auto}.menu h1{font-size:clamp(38px,11.8vw,54px);letter-spacing:-.045em;line-height:.95;margin-bottom:12px}
+.setup{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;color:var(--soft);text-align:left;gap:12px}.setup u{text-underline-offset:4px;color:var(--ink)}
+.menu .big{margin-bottom:8px}
+.rows li{border-top:1px solid var(--line)}.rows li:first-child{border:0}.rows button{width:100%;min-height:50px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}.rows b{font-weight:500;font-size:19px}.rows span{color:var(--soft)}
+/* Pages */
+.page{max-width:620px;margin:auto;padding:0 24px calc(28px + var(--safe-b));display:grid;gap:18px;align-content:start}.lead,.dim{color:var(--soft)}
+.page .rows button,.tall button{min-height:62px}.rows small{display:block;font-size:15px;color:var(--soft);font-weight:400}.rows .icon{color:var(--good)}
+.month{display:flex;justify-content:space-between;align-items:center;margin-inline:-10px}.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.week{font-size:14px;color:var(--soft)}
+.days button{aspect-ratio:1;border-radius:9px;background:var(--fill);font-weight:500;box-shadow:inset 0 -3px 0 var(--line)}.days button:disabled{box-shadow:none;background:none}.days .won{background:var(--good);color:var(--bg);box-shadow:none;font-weight:650}.days .late{background:none;box-shadow:inset 0 0 0 2px var(--good)}.days .today{outline:2px solid var(--ink);outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.nums b{display:block;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.nums span{font-size:15px;color:var(--soft)}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:3px;border:0;margin:0}.seg label{flex:1 1 auto;position:relative;cursor:pointer}.seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:42px;border-radius:8px;font-size:15px;padding:0 4px;text-align:center}.seg input:checked+span{background:var(--main);color:var(--mainink)}.seg input:focus-visible+span{outline:3px solid var(--accent)}
+.runs{display:flex;align-items:flex-end;gap:4px;height:96px;border-bottom:1px solid var(--line)}.runs i{flex:1 1 0;max-width:26px;border-radius:3px 3px 0 0;background:var(--good);min-height:4px}.runs .l{background:none;box-shadow:inset 0 0 0 2px var(--line)}.runs .b{background:var(--accent)}
+/* Game */
+#app:has(.game){height:100%}.game{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.game .top{margin:0;padding:0 6px;min-height:56px;grid-template-columns:44px auto minmax(0,1fr) auto 44px;gap:4px}.game .top h1{font-size:17px;font-weight:600}
+.lcd{background:var(--lcd);border-radius:7px;padding:6px 8px;display:flex;align-items:center;gap:8px;color:var(--lcdon)}.lcd .icon{width:18px;height:18px}.lcd svg.seg7{height:24px;width:auto}
+.stage{position:relative;overflow:hidden;background:var(--well);border-block:1px solid var(--line)}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-3px}
+.under{padding:10px 16px calc(10px + var(--safe-b));display:grid;gap:8px;max-width:620px;width:100%;margin:auto;height:calc(208px + var(--safe-b));grid-template-rows:minmax(0,1fr) auto auto}
+.note{line-height:1.3;color:var(--soft);font-size:16px;text-wrap:pretty;align-self:center}.note strong{color:var(--ink);font-weight:650}.done strong{font-size:28px;letter-spacing:-.02em;line-height:1.1;display:block;font-weight:700}
+.tools{display:flex;gap:4px;align-items:center}.tools .gap{flex:1}.tools button{min-width:46px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px}.tools button:active{background:var(--fill)}
+.keys{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}.keys button{min-height:64px;border-radius:12px;background:var(--tile);color:var(--tileink);font-weight:650;font-size:19px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:inset 0 2px 0 var(--hi),inset 0 -5px 0 var(--lo)}
+.keys button[aria-pressed=true],.keys.aim button:active{background:var(--main);color:var(--mainink);box-shadow:none}.left .keys{direction:rtl}.left .keys button{direction:ltr}.left .tools{flex-direction:row-reverse}
+/* Sheets */
+.sheet{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,520px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0;overscroll-behavior:contain}.sheet::backdrop{background:#17130f99}.sheet-in{padding:10px 24px calc(22px + var(--safe-b))}.sheet header{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-right:-10px}.body{display:grid;gap:14px}.body p{font-size:16px;color:var(--soft)}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:46px;cursor:pointer}.switch b{font-weight:500}.switch small{display:block;font-size:14px;color:var(--soft);line-height:1.3}.switch input{appearance:none;flex:none;width:52px;height:32px;border-radius:16px;background:var(--off);position:relative;margin:0;cursor:pointer}.switch input::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .15s}.switch input:checked{background:var(--good)}.switch input:checked::after{transform:translateX(20px)}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.looks label{position:relative;cursor:pointer;font-size:15px;text-align:center}.looks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.looks canvas{display:block;width:100%;aspect-ratio:3/2;border-radius:9px;margin-bottom:4px;border:1px solid var(--line)}.looks input:checked+canvas{outline:3px solid var(--ink);outline-offset:2px}.looks input:focus-visible+canvas{outline:3px solid var(--accent);outline-offset:2px}
+.slide{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}.slide output{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}.slide input{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--main)}
+.sub{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}.sub h3{margin:0;font-size:16px;font-weight:600}.stack{display:grid;gap:14px}.links{border-top:1px solid var(--line);padding-top:4px}.links li{border:0}.links b{font-size:17px}.links .icon{color:var(--soft)}.sheet h3{margin:6px 0 0;font-size:17px;font-weight:600}.field{display:grid;gap:4px;font-size:15px}.field input{width:100%;min-height:48px;border:1px solid var(--soft);border-radius:10px;background:none;padding:0 12px;font-size:16px}.erase{border-top:1px solid var(--line);min-height:54px;padding-top:8px;text-align:left}.sheet header:has(.back){justify-content:flex-start;gap:4px;margin-left:-12px}.sheet header:has(.back) .round:last-child{margin-left:auto}.warn{color:var(--warn)}
+#toasts{position:fixed;inset:calc(110px + env(safe-area-inset-top,0px)) 16px auto;display:grid;justify-items:center;pointer-events:none;z-index:20}.toast{background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:9px;max-width:420px;font-size:16px;line-height:1.3}
+@media(min-width:700px) and (min-height:640px){.menu h1{font-size:68px;margin-bottom:18px}.rows button{min-height:58px}.menu{padding-bottom:34px}.page{gap:24px}.sheet{margin:auto;border-radius:16px}.nums b{font-size:44px}}
+@media(max-height:600px) and (max-aspect-ratio:11/10){.menu h1{font-size:34px}.rows button{min-height:44px}.under{height:186px}.keys button{min-height:52px}.note{font-size:15px;line-height:1.25}}
+/* Sideways */
+@media(min-aspect-ratio:11/10){.home{min-height:0;grid-template:minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr);align-items:center}.hero{height:100%}.menu{margin:0;padding:56px max(24px,5vw) 12px 12px;max-height:100dvh;overflow-y:auto}.menu h1{font-size:clamp(32px,5.4vw,68px)}
+.game{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(270px,340px)}.game.left{grid-template-columns:minmax(270px,340px) minmax(0,1fr)}.stage{grid-area:1/1/3/2;border-block:0}.game .top{grid-area:1/2}.under{grid-area:2/2;height:auto;max-height:100%}.left .stage{grid-area:1/2/3/3}.left .top{grid-area:1/1}.left .under{grid-area:2/1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}[data-still] *{animation:none!important;transition:none!important}
+.sheet .mycode{font-size:15px;margin-top:-8px}.mycode b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}#code{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div id="app"><main class="page"><h1 style="padding-top:40vh;font-size:40px">Minesweeper</h1></main></div>
+<div id="toasts"></div><div id="live" class="hush" aria-live="polite"></div>
+<template id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -50 936 194"  role="img" aria-label="breezydot"><path d="M11.8 -46.0L9.6 -45.8L7.4 -45.1L5.5 -44.1L3.7 -42.7L2.3 -41.1L1.2 -39.1L0.4 -37.2L0.0 -34.9L0.0 88.0L0.1 89.2L0.3 90.6L0.6 91.8L1.0 92.9L1.8 94.4L2.8 95.7L4.0 96.9L5.3 97.9L6.6 98.7L8.2 99.4L9.9 99.8L11.5 100.0L57.0 100.0L60.4 99.9L63.9 99.5L68.4 98.6L72.8 97.3L76.1 95.9L79.1 94.5L81.1 93.3L85.0 90.8L88.6 87.8L91.8 84.6L94.7 81.0L97.3 77.2L99.5 73.1L101.3 68.8L102.3 65.6L102.8 63.3L103.6 58.7L104.0 54.2L104.0 45.8L103.6 41.2L102.9 36.7L101.6 32.2L99.9 27.9L97.9 23.9L96.1 20.9L94.1 18.1L91.8 15.4L89.4 12.9L86.0 10.0L83.1 7.9L80.2 6.1L77.1 4.5L74.0 3.2L70.7 2.0L68.4 1.4L63.9 0.5L60.5 0.1L58.1 0.0L50.3 -0.1L49.3 -0.3L48.4 -0.7L47.8 -1.1L47.1 -1.8L46.4 -3.1L46.2 -3.8L46.0 -4.8L46.0 -34.0L45.9 -35.5L45.4 -37.8L44.5 -39.9L43.2 -41.7L41.7 -43.2L40.2 -44.3L38.6 -45.1L36.9 -45.6L35.1 -45.9ZM72.0 50.2L71.7 52.6L71.0 54.8L69.9 56.8L68.3 58.6L66.5 60.1L64.4 61.2L62.1 61.8L59.8 62.0L57.4 61.7L55.2 61.0L53.2 59.9L51.4 58.3L49.9 56.5L48.8 54.4L48.2 52.1L48.0 49.8L48.3 47.4L49.0 45.2L50.1 43.2L51.7 41.4L53.5 39.9L55.6 38.8L57.9 38.2L60.2 38.0L62.6 38.3L64.8 39.0L66.8 40.1L68.6 41.7L70.1 43.5L71.2 45.6L71.8 47.9ZM124.0 0.0L121.9 0.2L119.7 0.8L117.8 1.7L116.1 2.9L114.6 4.6L113.4 6.4L112.6 8.3L112.1 10.5L112.0 12.0L112.0 88.0L112.1 89.5L112.4 90.9L112.8 92.4L113.6 93.9L114.4 95.2L115.5 96.5L116.8 97.6L118.1 98.4L119.6 99.2L121.1 99.7L122.5 99.9L123.8 100.0L146.0 100.0L147.5 99.9L148.9 99.6L150.5 99.1L152.0 98.4L153.4 97.5L154.7 96.3L155.8 94.9L156.7 93.4L157.3 92.0L157.8 90.3L158.0 88.0L158.0 53.0L158.2 51.8L158.6 50.6L159.1 49.8L160.0 49.0L161.1 48.4L162.0 48.1L163.0 48.0L170.0 48.0L172.1 47.9L174.8 47.5L177.4 46.7L179.5 45.9L181.8 44.6L183.9 43.0L185.9 41.2L187.7 39.1L189.4 36.4L190.7 33.5L191.5 30.8L191.8 29.2L192.0 27.1L192.0 22.0L191.8 19.3L191.3 16.7L190.5 14.0L189.1 11.2L187.4 8.5L185.5 6.4L183.1 4.4L180.8 2.9L178.0 1.5L175.3 0.7L172.7 0.2L170.5 0.0ZM255.0 0.0L244.7 0.1L241.3 0.4L236.7 1.1L233.4 2.0L231.1 2.8L228.0 4.0L225.9 5.0L223.8 6.1L220.9 7.9L217.2 10.7L214.6 12.9L213.0 14.6L209.9 18.1L207.9 20.9L206.7 22.8L204.5 26.9L202.7 31.2L201.7 34.4L201.1 36.7L200.4 41.2L200.0 45.8L200.0 54.2L200.2 57.6L200.5 59.9L201.4 64.4L202.4 67.7L203.1 69.9L205.0 74.2L206.7 77.1L207.9 79.1L210.7 82.8L213.8 86.3L215.5 87.8L218.1 90.0L221.8 92.7L225.8 95.0L230.1 96.9L234.5 98.3L239.0 99.3L243.5 99.9L247.0 100.0L256.2 100.0L259.6 99.8L261.9 99.5L265.3 98.9L268.6 98.0L270.9 97.2L274.1 96.0L277.1 94.5L279.2 93.3L282.0 91.4L284.8 89.3L287.4 87.1L289.1 85.4L291.3 82.8L293.4 80.0L295.3 77.1L297.0 74.1L298.6 70.7L298.7 70.1L298.6 69.5L298.4 69.0L297.9 68.4L297.4 68.2L296.8 68.0L255.0 68.0L253.9 67.9L252.8 67.5L251.7 66.8L250.9 65.8L250.3 64.7L250.0 63.5L250.0 61.5L250.3 60.4L250.8 59.3L251.6 58.4L252.6 57.6L253.6 57.2L254.8 57.0L300.0 57.0L300.6 56.9L301.2 56.6L301.6 56.2L301.8 55.7L302.0 55.1L302.0 45.8L301.8 42.4L301.5 40.1L300.6 35.6L299.2 31.1L297.5 26.9L295.3 22.8L292.7 19.0L289.8 15.4L286.5 12.2L283.0 9.2L279.2 6.7L275.1 4.5L270.9 2.8L266.4 1.4L261.9 0.5L258.4 0.1ZM261.0 33.0L260.8 34.9L260.3 36.8L259.3 38.5L258.1 40.0L256.6 41.3L254.9 42.2L253.0 42.8L251.0 43.0L249.1 42.8L247.2 42.3L245.5 41.3L244.0 40.1L242.7 38.6L241.8 36.9L241.2 35.0L241.0 33.0L241.2 31.1L241.7 29.2L242.7 27.5L243.9 26.0L245.4 24.7L247.1 23.8L249.0 23.2L251.0 23.0L252.9 23.2L254.8 23.7L256.5 24.7L258.0 25.9L259.3 27.4L260.2 29.1L260.8 31.0ZM365.0 0.0L354.7 0.1L351.3 0.4L346.7 1.1L343.4 2.0L341.1 2.8L338.0 4.0L335.9 5.0L333.8 6.1L330.9 7.9L327.2 10.7L324.6 12.9L323.0 14.6L319.9 18.1L317.9 20.9L316.7 22.8L314.5 26.9L312.7 31.2L311.7 34.4L311.1 36.7L310.4 41.2L310.0 45.8L310.0 54.2L310.2 57.6L310.5 59.9L311.4 64.4L312.4 67.7L313.1 69.9L315.0 74.2L316.7 77.1L317.9 79.1L320.7 82.8L323.8 86.3L325.5 87.8L328.1 90.0L331.8 92.7L335.8 95.0L340.1 96.9L344.5 98.3L349.0 99.3L353.5 99.9L357.0 100.0L366.2 100.0L369.6 99.8L371.9 99.5L375.3 98.9L378.6 98.0L380.9 97.2L384.1 96.0L387.1 94.5L389.2 93.3L392.0 91.4L394.8 89.3L397.4 87.1L399.1 85.4L401.3 82.8L403.4 80.0L405.3 77.1L407.0 74.1L408.6 70.7L408.7 70.1L408.6 69.5L408.4 69.0L407.9 68.4L407.4 68.2L406.8 68.0L365.0 68.0L363.9 67.9L362.8 67.5L361.7 66.8L360.9 65.8L360.3 64.7L360.0 63.5L360.0 61.5L360.3 60.4L360.8 59.3L361.6 58.4L362.6 57.6L363.6 57.2L364.8 57.0L410.0 57.0L410.6 56.9L411.2 56.6L411.6 56.2L411.8 55.7L412.0 55.1L412.0 45.8L411.8 42.4L411.5 40.1L410.6 35.6L409.2 31.1L407.5 26.9L405.3 22.8L402.7 19.0L399.8 15.4L396.5 12.2L393.0 9.2L389.2 6.7L385.1 4.5L380.9 2.8L376.4 1.4L371.9 0.5L368.4 0.1ZM371.0 33.0L370.8 34.9L370.3 36.8L369.3 38.5L368.1 40.0L366.6 41.3L364.9 42.2L363.0 42.8L361.0 43.0L359.1 42.8L357.2 42.3L355.5 41.3L354.0 40.1L352.7 38.6L351.8 36.9L351.2 35.0L351.0 33.0L351.2 31.1L351.7 29.2L352.7 27.5L353.9 26.0L355.4 24.7L357.1 23.8L359.0 23.2L361.0 23.0L362.9 23.2L364.8 23.7L366.5 24.7L368.0 25.9L369.3 27.4L370.2 29.1L370.8 31.0ZM421.1 70.1L420.2 73.9L420.0 75.8L420.0 88.3L420.1 89.8L420.4 91.2L420.9 92.6L421.6 94.0L422.5 95.3L423.5 96.5L424.6 97.5L425.8 98.3L427.1 99.0L428.6 99.5L430.3 99.9L432.0 100.0L500.3 100.0L502.1 99.8L504.0 99.3L505.7 98.6L507.2 97.6L508.9 96.0L510.3 94.2L511.3 92.0L511.9 89.7L512.0 88.0L512.0 75.4L511.7 73.1L511.0 71.1L509.8 69.1L508.3 67.3L506.6 66.0L504.6 64.9L503.2 64.4L501.5 64.1L500.2 64.0L494.2 64.0L493.3 63.8L492.3 63.4L491.3 62.7L490.4 61.5L489.9 60.1L489.7 58.9L490.0 57.5L490.6 56.1L510.4 30.8L510.8 30.0L511.1 28.6L511.7 26.6L512.0 24.6L512.0 11.4L511.8 9.6L511.3 7.9L510.6 6.3L509.6 4.8L508.7 3.7L507.7 2.8L506.6 2.0L505.4 1.3L504.3 0.8L502.9 0.4L501.7 0.1L500.3 0.0L431.7 0.0L429.7 0.2L428.0 0.7L426.4 1.4L424.8 2.4L423.1 4.0L421.7 5.8L420.7 8.0L420.1 10.3L420.0 12.0L420.0 24.6L420.3 26.9L421.0 28.9L422.2 30.9L423.7 32.7L425.4 34.0L427.4 35.1L429.1 35.6L430.9 35.9L438.0 36.1L439.0 36.3L439.9 36.7L440.8 37.5L441.7 38.7L442.1 39.9L442.3 41.3L441.9 42.8L441.2 44.1L421.5 69.4ZM531.4 0.0L529.6 0.2L527.7 0.8L525.8 1.7L524.1 2.9L522.7 4.4L521.5 6.1L520.7 8.0L520.2 9.9L520.0 12.0L520.0 61.9L520.3 64.9L520.8 67.8L521.2 69.7L522.0 72.6L523.0 75.3L524.3 78.0L525.7 80.5L527.3 83.0L529.1 85.4L530.4 86.9L532.4 89.0L534.6 90.9L536.9 92.7L539.4 94.3L542.0 95.7L544.7 97.0L545.2 97.5L545.5 98.2L545.5 98.7L545.5 99.2L545.3 99.6L545.0 100.0L542.5 101.6L541.0 102.8L539.5 104.2L538.0 106.1L536.9 107.7L536.1 109.0L535.3 110.8L534.7 112.6L534.3 114.6L534.1 116.6L534.0 120.0L534.1 122.0L534.5 124.4L535.0 126.3L535.7 128.1L536.6 129.9L537.9 131.9L539.5 133.8L541.3 135.4L543.3 136.9L545.4 138.1L547.3 138.8L549.6 139.5L552.0 139.9L554.0 140.0L601.0 140.0L603.0 139.8L605.4 139.3L607.7 138.5L609.9 137.4L611.9 136.0L613.8 134.5L615.5 132.7L616.9 130.7L618.1 128.5L619.0 126.3L619.6 123.9L619.9 121.4L620.0 11.7L619.9 10.3L619.6 8.8L619.1 7.4L618.4 6.1L617.7 4.9L616.7 3.7L615.6 2.7L614.6 2.0L613.4 1.3L612.3 0.8L610.9 0.4L609.5 0.1L608.0 0.0L587.0 0.0L584.4 0.2L581.0 0.0L576.5 0.0L575.8 0.1L575.2 0.5L574.7 1.1L574.5 2.0L574.5 33.3L574.7 33.9L574.9 34.3L576.2 35.5L576.9 36.3L577.6 37.2L578.2 38.3L578.6 39.4L578.9 40.6L579.0 41.8L578.9 43.1L578.6 44.6L577.9 46.3L576.9 47.7L575.7 48.9L574.4 49.8L572.8 50.6L571.1 50.9L569.4 51.0L567.8 50.7L566.3 50.2L565.0 49.5L563.7 48.4L562.6 47.2L561.8 45.8L561.3 44.4L561.0 42.7L561.0 41.5L561.1 40.4L561.4 39.2L561.9 38.1L562.4 37.2L563.2 36.1L565.1 34.3L565.4 33.8L565.5 33.3L565.5 2.0L565.4 1.4L565.1 0.8L564.4 0.2L563.5 0.0L559.0 0.0L555.6 0.2L553.0 0.0ZM686.0 -5.0L685.8 -3.5L685.5 -2.9L685.0 -2.0L684.5 -1.5L683.8 -0.8L682.5 -0.2L681.2 -0.0L672.6 0.1L669.3 0.3L666.9 0.7L663.6 1.4L660.2 2.4L657.0 3.6L653.9 5.0L649.8 7.3L647.0 9.2L645.1 10.7L642.6 12.9L641.0 14.6L638.7 17.1L637.3 19.0L635.9 20.9L634.1 23.8L632.5 26.9L631.6 29.1L630.4 32.2L629.4 35.5L628.9 37.9L628.4 41.2L628.1 43.6L628.0 47.0L628.0 54.1L628.2 57.6L628.5 59.9L629.1 63.3L630.0 66.6L630.8 68.9L632.0 72.0L633.0 74.1L634.1 76.2L635.9 79.1L638.7 82.9L640.2 84.6L642.6 87.0L646.1 90.1L648.8 92.1L650.8 93.3L652.9 94.5L655.9 95.9L660.3 97.6L663.6 98.6L667.0 99.3L670.4 99.8L673.8 100.0L720.2 100.0L722.3 99.8L724.1 99.3L725.9 98.5L727.3 97.5L728.7 96.3L729.8 94.9L730.7 93.4L731.4 91.8L731.8 90.1L732.0 88.3L732.0 -34.3L731.8 -36.3L731.2 -38.3L730.3 -40.2L729.1 -41.8L728.3 -42.7L727.3 -43.5L726.2 -44.3L725.1 -44.8L724.0 -45.3L722.9 -45.7L721.5 -45.9L720.3 -46.0L696.8 -45.9L695.1 -45.6L693.4 -45.1L691.6 -44.2L690.2 -43.1L688.6 -41.4L687.4 -39.6L686.5 -37.5L686.1 -35.2L686.0 -34.0ZM684.0 50.2L683.7 52.6L683.0 54.8L681.9 56.8L680.3 58.6L678.5 60.1L676.4 61.2L674.1 61.8L671.8 62.0L669.4 61.7L667.2 61.0L665.2 59.9L663.4 58.3L661.9 56.5L660.8 54.4L660.2 52.1L660.0 49.8L660.3 47.4L661.0 45.2L662.1 43.2L663.7 41.4L665.5 39.9L667.6 38.8L669.9 38.2L672.2 38.0L674.6 38.3L676.8 39.0L678.8 40.1L680.6 41.7L682.1 43.5L683.2 45.6L683.8 47.9ZM864.0 -5.0L863.9 -4.0L863.5 -2.8L862.9 -1.8L862.0 -1.0L861.4 -0.6L860.5 -0.2L856.8 0.4L855.4 0.9L854.0 1.6L852.7 2.5L851.5 3.5L850.4 4.9L849.4 6.3L848.9 7.4L848.5 8.6L848.2 9.7L848.0 11.1L848.0 24.2L848.3 26.6L849.0 28.8L850.2 30.9L851.5 32.5L853.3 34.0L855.4 35.1L857.4 35.7L860.3 36.1L861.6 36.7L862.4 37.3L863.0 38.0L863.5 38.8L863.9 39.8L864.0 41.0L864.0 88.3L864.1 89.8L864.4 91.2L864.9 92.6L865.6 93.9L866.4 95.2L867.3 96.3L868.4 97.3L869.6 98.1L870.9 98.9L872.2 99.4L873.7 99.8L875.2 100.0L913.0 100.0L915.4 99.7L917.8 99.2L919.7 98.5L921.8 97.4L923.2 96.6L924.6 95.5L926.9 93.4L928.0 92.0L928.9 90.7L929.7 89.4L930.5 87.7L931.4 84.8L931.8 83.0L931.9 81.5L932.0 77.0L931.6 74.1L931.2 72.2L930.7 70.8L930.1 69.4L929.2 67.8L927.4 65.3L926.2 63.9L925.1 62.9L922.7 61.1L921.4 60.3L919.7 59.5L917.3 58.7L915.9 58.4L913.9 58.1L912.8 57.7L911.6 56.8L910.8 55.9L910.2 54.6L910.0 53.4L910.0 40.5L910.3 39.3L910.8 38.2L911.6 37.3L912.6 36.6L913.5 36.2L914.5 36.0L920.9 36.0L922.6 35.7L924.1 35.3L925.9 34.4L927.6 33.3L929.1 31.8L930.3 30.2L931.1 28.6L931.6 27.2L931.9 25.7L932.0 24.0L931.9 10.9L931.8 9.7L931.5 8.5L931.0 7.2L930.4 6.1L929.3 4.4L928.0 3.1L926.4 1.9L924.6 0.9L922.9 0.4L921.2 0.1L915.0 0.0L914.0 -0.1L913.3 -0.3L912.4 -0.7L911.6 -1.3L911.0 -2.0L910.3 -3.3L910.0 -4.8L910.0 -22.3L909.8 -24.3L909.3 -26.0L908.7 -27.4L907.9 -28.7L906.9 -30.0L905.8 -31.1L904.5 -32.1L903.1 -32.9L901.5 -33.5L900.0 -33.8L898.0 -34.0L875.1 -34.0L873.3 -33.7L871.5 -33.1L869.8 -32.3L868.4 -31.3L866.9 -29.8L865.7 -28.1L864.7 -26.1L864.2 -24.0L864.0 -22.0Z" fill="var(--ink)" fill-rule="evenodd"></path><circle cx="790.0" cy="28.0" r="50" fill="var(--dot,#dfa038)"></circle></svg></template>
+<noscript>Minesweeper needs JavaScript to run.</noscript>
+<script data-game="Minesweeper" data-version="1.0" data-url="https://script.google.com/macros/s/AKfycbxlB9jVepMy61F93aCY6yXSj6T6vWUcJ5dFgEASbfflu6K3TxTB6r2UubEfLgEcrSyaRw/exec">
+// Anonymous play data for the breezydot tracking sheet. Does nothing at all until data-url is filled in on its script tag.
+(() => {
+  const tag = document.currentScript, D = tag?.dataset || {}, URL_ = /claude/.test(location.hostname) ? '' : D.url || '', none = () => {};
+  if (!URL_) { window.Track = { on: false, agreed: false, agree: none, start: none, win: none, fail: none, hint: none, share: none, join: none }; return; }
+  const KEY = 'breezydot-track:' + D.game, HALF = 30 * 60e3, rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+  const day = t => { const d = new Date(t); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+  const app = !!window.Capacitor?.isNativePlatform?.() || location.protocol === 'capacitor:';
+  let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* unknown */ }
+  const ask = /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Asia\/Nicosia|Asia\/Famagusta)/.test(zone); // there, off until the player turns it on
+  let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* first time, or storage is blocked */ }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* counted for this visit only */ } };
+  if (!Array.isArray(S.wait)) S.wait = []; if (S.yes === undefined) S.yes = !ask;
+  let V, seen = Date.now(), lastSent = '';
+  const clean = s => String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  function from() {
+    if (app) return 'App';
+    const q = clean(new URLSearchParams(location.search).get('from')); if (q) return q;
+    let r = ''; try { r = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch { /* typed in or opened from an app */ }
+    return r && r !== location.hostname ? r.slice(0, 40) : 'Direct';
+  }
+  function visit() {
+    const now = Date.now(); if (!S.yes) { V = { visit: '', at: now, last: now, day: 0, ms: 0, hints: 0, shares: 0, errors: 0, error: '', stop: '', levels: {} }; return; } if (!S.id) S.id = rid(); if (!S.first) S.first = now; if (!S.from) S.from = from();
+    if (S.v && now - S.v.last < HALF) { V = S.v; return; }
+    if (S.v) queue(S.v);
+    V = S.v = { visit: rid(), at: now, last: now, day: Math.max(0, day(now) - day(S.first)), ms: 0, hints: 0, shares: 0, errors: 0, error: '', stop: '', levels: {} }; keep();
+  }
+  // Time counts while someone is really playing: a gap longer than a minute without a touch adds one minute at most.
+  function touch() { const now = Date.now(); if (now - V.last >= HALF) visit(); const add = Math.min(6e4, Math.max(0, now - seen)); if (!document.hidden) { V.ms += add; const l = V.levels[V.now]; if (l?.open) l.ms += add; } seen = V.last = now; }
+  const min = ms => Math.round(ms / 6e3) / 10;
+  function pack(v) {
+    const L = Object.entries(v.levels);
+    return { game: D.game, where: app ? 'App' : 'Website', player: S.id, visit: v.visit, at: v.at, day: v.day, from: S.from, version: D.version || '', language: (navigator.language || '').slice(0, 10),
+      device: /iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : /iPhone|Android|Mobi/i.test(navigator.userAgent) ? 'Phone' : 'Computer', minutes: min(v.ms), hints: v.hints, shares: v.shares, errors: v.errors, error: v.error, stop: v.stop,
+      levels: L.slice(-60).map(([name, l]) => ({ name, order: l.order, tries: l.tries, won: l.won, fails: l.fails, hints: l.hints, minutes: min(l.ms), stars: l.stars })) };
+  }
+  function queue(v) { S.wait = S.wait.filter(x => x.visit !== v.visit).concat(pack(v)).slice(-20); }
+  let busy = false;
+  async function send() {
+    if (!S.yes || busy) return; touch(); const now = JSON.stringify(pack(V)); if (now !== lastSent) queue(V); keep(); if (!S.wait.length || navigator.onLine === false) return;
+    busy = true; const batch = S.wait.slice(), body = JSON.stringify({ v: 1, visits: batch });
+    try { await fetch(URL_, { method: 'POST', mode: 'no-cors', keepalive: body.length < 6e4, headers: { 'Content-Type': 'text/plain' }, body }); const ids = new Set(batch.map(x => JSON.stringify(x))); S.wait = S.wait.filter(x => !ids.has(JSON.stringify(x))); lastSent = now; keep(); } catch { /* offline: tried again next time */ }
+    busy = false;
+  }
+  const lev = (name, order) => (V.levels[name] ||= { order: order ?? 999, tries: 0, won: 0, fails: 0, hints: 0, ms: 0, stars: 0, open: 0 });
+  const safe = f => (...a) => { try { if (S.yes) { touch(); f(...a); keep(); } } catch { /* tracking never breaks a game */ } };
+  window.Track = {
+    on: true, get agreed() { return S.yes; },
+    agree(yes) { S.yes = !!yes; if (!yes) { S.wait = []; delete S.v; delete S.id; delete S.first; delete S.from; } visit(); keep(); paint(); if (yes) send(); },
+    start: safe((name, order) => { name = String(name).slice(0, 40); const l = lev(name, order); V.now = name; V.stop = name; if (!l.open) { l.open = 1; l.tries++; } }), // going back to a level you are still on is not a new try
+    win: safe(o => { const l = V.levels[V.now]; if (!l) return; if (!l.open) l.tries++; l.open = 0; l.won = 1; l.stars = Math.max(l.stars, o?.stars || 0); V.stop = ''; }),
+    fail: safe(() => { const l = V.levels[V.now]; if (!l) return; if (!l.open) l.tries++; l.open = 0; l.fails++; V.stop = V.now; }),
+    hint: safe(() => { V.hints++; const l = V.levels[V.now]; if (l) l.hints++; }),
+    share: safe(() => { V.shares++; }),
+    join(email) { return fetch(URL_, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ v: 1, join: { game: D.game, where: app ? 'App' : 'Website', email: String(email).slice(0, 200), from: S.from } }) }); },
+  };
+  function paint() {
+    document.querySelectorAll('[data-track]').forEach(e => (e.hidden = false)); document.querySelectorAll('[data-untrack]').forEach(e => (e.hidden = true));
+    document.querySelectorAll('[data-track-switch]').forEach(b => { b.hidden = false; b.setAttribute('aria-checked', S.yes); b.onclick = () => window.Track.agree(!S.yes); });
+  }
+  const oops = m => { if (!S.yes || !m || /^Script error/.test(m) || /ResizeObserver/.test(m)) return; V.errors++; V.error = String(m).slice(0, 140); keep(); };
+  addEventListener('error', e => { if (e.message) oops(`${e.message} (${String(e.filename || '').split('/').pop().split('?')[0]}:${e.lineno || 0})`); });
+  addEventListener('unhandledrejection', e => { if (e.reason?.name !== 'AbortError') oops(e.reason?.message || e.reason); });
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { if (S.yes) touch(); }, { passive: true, capture: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { const now = Date.now(); if (S.yes) { const add = Math.min(6e4, now - seen); V.ms += add; const l = V.levels[V.now]; if (l?.open) l.ms += add; } seen = now; send(); } else { seen = Date.now(); if (S.yes && seen - V.last >= HALF) visit(); } });
+  addEventListener('pagehide', () => send()); addEventListener('online', () => send()); setInterval(() => { if (!document.hidden) send(); }, 5 * 60e3);
+  visit(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+  setTimeout(send, 4000);
+})();
+</script>
+<script>
+// Mines: board generator, logic solver and hint maker. No page code in here, so it also runs in a worker and in Node.
+// Every board is solved by pure logic before the player sees it. If the solver would have to guess, the board is changed.
+const Mines = (() => {
+  // Seeded random numbers using whole-number maths only, so a daily board is identical on every phone.
+  function rng(text) {
+    let h = 1779033703 ^ text.length;
+    for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    const next = () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; };
+    let a = next(), b = next(), c = next(), d = next();
+    const raw = () => { const t = (((a + b) | 0) + d) | 0; d = (d + 1) | 0; a = b ^ (b >>> 9); b = (c + (c << 3)) | 0; c = (c << 21) | (c >>> 11); c = (c + t) | 0; return t >>> 0; };
+    for (let i = 0; i < 12; i++) raw();
+    return n => raw() % n;
+  }
+  const cache = new Map();
+  function around(w, h) { // neighbours of every square
+    const key = w + 'x' + h; if (cache.has(key)) return cache.get(key);
+    const out = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const l = []; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) if ((dx || dy) && x + dx >= 0 && x + dx < w && y + dy >= 0 && y + dy < h) l.push((y + dy) * w + x + dx);
+      out.push(l);
+    }
+    if (cache.size > 6) cache.clear();
+    cache.set(key, out); return out;
+  }
+  const count = (nb, mines, i) => { let n = 0; for (const j of nb[i]) n += mines[j]; return n; };
+
+  // What can be known from the numbers showing. view: -1 covered, 0-8 open. known: 1 mine, 2 safe.
+  class Logic {
+    constructor(w, h, total) { this.w = w; this.h = h; this.total = total; this.nb = around(w, h); this.view = new Int8Array(w * h).fill(-1); this.known = new Uint8Array(w * h); }
+    open(i, n) { this.view[i] = n; this.known[i] = 0; }
+    left(i) { // mines still to find around a number, and the squares they could be in
+      let r = this.view[i]; const u = [];
+      for (const j of this.nb[i]) if (this.view[j] < 0) { if (this.known[j] === 1) r--; else if (!this.known[j]) u.push(j); }
+      return { r, u };
+    }
+    single(i) {
+      if (this.view[i] < 1) return null;
+      const { r, u } = this.left(i); if (!u.length) return null;
+      if (r === 0) return { tier: 1, safe: u, mines: [], why: [i] };
+      if (r === u.length) return { tier: 1, safe: [], mines: u, why: [i] };
+      return null;
+    }
+    active() { const l = []; for (let i = 0; i < this.view.length; i++) if (this.view[i] > 0) { const o = this.left(i); if (o.u.length) { o.i = i; l.push(o); } } return l; }
+    pair(act) { // two numbers compared with each other
+      const at = new Map(act.map(o => [o.i, o])), { w } = this;
+      for (const a of act) for (let dy = -2; dy < 3; dy++) for (let dx = -2; dx < 3; dx++) {
+        const x = (a.i % w) + dx; if (x < 0 || x >= w || (!dx && !dy)) continue;
+        const b = at.get(a.i + dy * w + dx); if (!b) continue;
+        const onlyB = b.u.filter(c => !a.u.includes(c)); if (onlyB.length === b.u.length || b.r - a.r !== onlyB.length) continue;
+        const onlyA = a.u.filter(c => !b.u.includes(c));
+        if (onlyA.length || onlyB.length) return { tier: 2, safe: onlyA, mines: onlyB, why: [a.i, b.i] };
+      }
+      return null;
+    }
+    cases(act, useTotal, cap = 30000) { // every possible layout along the edge
+      const groupOf = new Map(), groups = [];
+      for (const o of act) { // join numbers that share squares
+        const hit = new Set(o.u.map(c => groupOf.get(c)).filter(Boolean)); let g = hit.values().next().value;
+        if (!g) groups.push(g = { cells: [], nums: [] });
+        for (const k of hit) if (k !== g) { k.cells.forEach(c => groupOf.set(c, g)); g.cells.push(...k.cells); g.nums.push(...k.nums); k.dead = true; }
+        for (const c of o.u) if (!groupOf.has(c)) { groupOf.set(c, g); g.cells.push(c); }
+        g.nums.push(o);
+      }
+      const live = groups.filter(g => !g.dead); let skipped = false;
+      for (const g of live) {
+        // Visit squares in an order that keeps related numbers together, so dead ends show early.
+        const order = [], seen = new Set(), queue = [g.nums[0]], numsAt = new Map();
+        for (const o of g.nums) for (const c of o.u) (numsAt.get(c) || numsAt.set(c, []).get(c)).push(o);
+        const done = new Set(queue);
+        while (queue.length) { const o = queue.shift(); for (const c of o.u) if (!seen.has(c)) { seen.add(c); order.push(c); for (const p of numsAt.get(c)) if (!done.has(p)) { done.add(p); queue.push(p); } } }
+        for (const o of g.nums) { o.need = o.r; o.free = o.u.length; }
+        const n = order.length, val = new Uint8Array(n), asMine = order.map(() => new Set()), asSafe = order.map(() => new Set()); let steps = 0, ok = true;
+        const walk = (k, m) => {
+          if (!ok || ++steps > cap) { ok = false; return; }
+          if (k === n) { for (let q = 0; q < n; q++) (val[q] ? asMine : asSafe)[q].add(m); g.counts.add(m); return; }
+          const list = numsAt.get(order[k]);
+          for (let v = 0; v < 2; v++) {
+            let fine = true; for (const o of list) { o.free--; o.need -= v; if (o.need < 0 || o.need > o.free) fine = false; }
+            if (fine) { val[k] = v; walk(k + 1, m + v); }
+            for (const o of list) { o.free++; o.need += v; }
+          }
+        };
+        g.counts = new Set(); walk(0, 0);
+        if (!ok) { skipped = true; g.skip = true; continue; }
+        g.order = order; g.asMine = asMine; g.asSafe = asSafe;
+        const safe = [], mines = []; order.forEach((c, q) => { if (!asMine[q].size) safe.push(c); else if (!asSafe[q].size) mines.push(c); });
+        if (safe.length || mines.length) return { tier: 3, safe, mines, why: this.trim(g, safe[0] ?? mines[0]) };
+      }
+      if (!useTotal || skipped) return null;
+      // Now use the number of mines left on the whole board.
+      let rest = this.total, far = []; const edge = new Set(live.flatMap(g => g.cells));
+      for (let i = 0; i < this.view.length; i++) if (this.view[i] < 0) { if (this.known[i] === 1) rest--; else if (!this.known[i] && !edge.has(i)) far.push(i); }
+      const sums = list => list.reduce((s, g) => { const o = new Set(); for (const a of s) for (const b of g.counts) o.add(a + b); return o; }, new Set([0]));
+      const safe = [], mines = [];
+      for (const g of live) { const others = sums(live.filter(x => x !== g)), fits = set => { for (const k of set) for (const t of others) { const f = rest - k - t; if (f >= 0 && f <= far.length) return true; } return false; };
+        g.order.forEach((c, q) => { if (!fits(g.asMine[q])) safe.push(c); else if (!fits(g.asSafe[q])) mines.push(c); }); }
+      if (far.length) { let canMine = false, canSafe = false; for (const t of sums(live)) { const f = rest - t; if (f < 0 || f > far.length) continue; if (f > 0) canMine = true; if (f < far.length) canSafe = true; } if (!canMine) safe.push(...far); else if (!canSafe) mines.push(...far); }
+      return safe.length || mines.length ? { tier: 4, safe, mines, why: [], rest } : null;
+    }
+    trim(g, c) { // numbers near the square being explained
+      const { w } = this, near = g.nums.filter(o => Math.max(Math.abs((o.i % w) - (c % w)), Math.abs(((o.i / w) | 0) - ((c / w) | 0))) < 4); return near.map(o => o.i);
+    }
+    covered() { let n = 0; for (let i = 0; i < this.view.length; i++) if (this.view[i] < 0 && !this.known[i]) n++; return n; }
+    apply(d) { for (const c of d.safe) this.known[c] = 2; for (const c of d.mines) this.known[c] = 1; }
+  }
+
+  /** Play a board from its first square using logic only. */
+  function solve(b, start, maxTier) {
+    const { w, h, mines } = b, nb = around(w, h), L = new Logic(w, h, b.m), use = [0, 0, 0, 0, 0]; let opened = 0, dirty = new Set();
+    const open = s => { const st = [s]; while (st.length) { const i = st.pop(); if (L.view[i] >= 0) continue; const n = count(nb, mines, i); L.open(i, n); opened++; dirty.add(i); for (const j of nb[i]) if (L.view[j] > 0) dirty.add(j); else if (!n && L.view[j] < 0) st.push(j); } };
+    const take = d => { use[d.tier]++; L.apply(d); for (const c of d.mines) for (const j of nb[c]) if (L.view[j] > 0) dirty.add(j); for (const c of d.safe) { if (mines[c]) throw new Error('Solver opened a mine'); open(c); } };
+    open(start);
+    const goal = w * h - b.m;
+    while (opened < goal) {
+      if (dirty.size) { const i = dirty.values().next().value; dirty.delete(i); const d = L.single(i); if (d) take(d); continue; }
+      let d = null; const act = L.active();
+      if (maxTier > 1) d = L.pair(act);
+      if (!d && maxTier > 2) d = L.cases(act, false, 4000);
+      if (!d && maxTier > 1 && L.covered() <= 14) d = L.cases(act, true, 4000); // counting the last few mines is fair at any level
+      if (!d) break;
+      take(d);
+    }
+    return { solved: opened === goal, opened, use, L };
+  }
+
+  /** Make a board that never needs a guess. Same input, same board. Returns null only if the limits are impossible. */
+  function gen({ w, h, m, start, seed, tier = 3, tries = 4000 }) {
+    const rand = rng(`${seed}|${w}|${h}|${m}|${start}|${tier}`), nb = around(w, h), N = w * h, clear = new Uint8Array(N); clear[start] = 1; for (const j of nb[start]) clear[j] = 1;
+    const spots = []; for (let i = 0; i < N; i++) if (!clear[i]) spots.push(i);
+    if (m > spots.length) return null;
+    let made = 0;
+    while (made < tries) {
+      const mines = new Uint8Array(N), s = spots.slice();
+      for (let k = 0; k < m; k++) { const q = k + rand(s.length - k); [s[k], s[q]] = [s[q], s[k]]; mines[s[k]] = 1; }
+      const b = { w, h, m, mines }; let best = -1, stale = 0, prev = null;
+      while (made++ < tries && stale < 40) {
+        const r = solve(b, start, tier);
+        if (r.solved) return { w, h, m, start, mines, use: r.use, made };
+        if (r.opened < best) { mines[prev[0]] = 1; mines[prev[1]] = 0; stale++; } else { if (r.opened > best) stale = 0; else stale++; best = r.opened; b.L = r.L; }
+        // Stuck: move one mine away from the place that needs a guess, then check the whole board again.
+        const L = b.L, stuck = []; for (let i = 0; i < N; i++) if (L.view[i] < 0 && !L.known[i] && mines[i]) stuck.push(i);
+        const edge = stuck.filter(i => nb[i].some(j => L.view[j] >= 0)), from = edge.length ? edge : stuck; if (!from.length) break;
+        const a = from[rand(from.length)]; let c = -1;
+        for (let t = 0; t < 60; t++) { const q = spots[rand(spots.length)]; if (!mines[q] && (t > 30 || L.view[q] < 0)) { c = q; break; } }
+        if (c < 0) break;
+        mines[a] = 0; mines[c] = 1; prev = [a, c];
+      }
+    }
+    return null;
+  }
+
+  /** Next thing the player can work out. Flags the player has already placed correctly are skipped. */
+  function hint(g) {
+    const nb = around(g.w, g.h), L = new Logic(g.w, g.h, g.m); let any = false;
+    for (let i = 0; i < g.mines.length; i++) if (g.state[i] === 1) { L.open(i, count(nb, g.mines, i)); any = true; }
+    if (!any) return null;
+    const wrong = []; g.state.forEach((s, i) => { if (s === 2 && !g.mines[i]) wrong.push(i); });
+    if (wrong.length) return { tier: 0, safe: [], mines: [], wrong: [wrong[0]], why: [] };
+    for (let guard = 0; guard < 2000; guard++) {
+      const act = L.active(); let d = null;
+      for (const o of act) if ((d = L.single(o.i))) break;
+      d ||= L.pair(act) || L.cases(act, false) || L.cases(act, true);
+      if (!d) return null;
+      const mines = d.mines.filter(c => g.state[c] !== 2);
+      if (d.safe.length || mines.length) return { ...d, mines: d.safe.length ? [] : mines, also: d.mines };
+      L.apply(d);
+    }
+    return null;
+  }
+  /** Every square that can be proved safe right now. */
+  function safeNow(g) {
+    const nb = around(g.w, g.h), L = new Logic(g.w, g.h, g.m); for (let i = 0; i < g.mines.length; i++) if (g.state[i] === 1) L.open(i, count(nb, g.mines, i));
+    for (;;) { const act = L.active(); let d = null; for (const o of act) if ((d = L.single(o.i))) break; d ||= L.pair(act) || L.cases(act, false) || L.cases(act, true); if (!d) break; L.apply(d); }
+    const out = []; L.known.forEach((k, i) => { if (k === 2) out.push(i); }); return out;
+  }
+  const LEVELS = {
+    easy: { name: 'Easy', w: 9, h: 9, m: 10, tier: 2 }, pocket: { name: 'Pocket', w: 9, h: 15, m: 23, tier: 2 }, medium: { name: 'Medium', w: 16, h: 16, m: 40, tier: 2 },
+    hard: { name: 'Hard', w: 16, h: 30, m: 99, tier: 3 }, huge: { name: 'Huge', w: 24, h: 40, m: 192, tier: 3 },
+  };
+  const LIMIT = { minW: 6, maxW: 30, minH: 6, maxH: 40 };
+  const maxMines = (w, h) => Math.floor(Math.min(w * h * 0.24, w * h - 9)), minMines = (w, h) => Math.max(3, Math.round(w * h * 0.08));
+  const WEEK = [[14, 22, 62, 3], [9, 9, 10, 2], [9, 12, 17, 2], [9, 15, 23, 2], [10, 16, 29, 2], [11, 18, 36, 3], [12, 20, 46, 3]]; // Sunday first
+  function daily(date) { const [y, mo, d] = date.split('-').map(Number), [w, h, m, tier] = WEEK[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()], seed = 'daily ' + date; const r = rng(seed); return { w, h, m, tier, seed, start: (2 + r(h - 4)) * w + 2 + r(w - 4) }; }
+  return { rng, around, count, Logic, solve, gen, hint, safeNow, LEVELS, LIMIT, maxMines, minMines, daily };
+})();
+</script>
+<script>
+// Saving, sound, vibration and small page helpers. Shared in style with the other Breezy Dot games.
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function fill(value, d) { // add anything missing and replace values of the wrong kind
+  if (!isObj(d)) return value === undefined || value === null ? d : d !== null && (typeof value !== typeof d || Array.isArray(value) !== Array.isArray(d)) ? d : value;
+  const out = isObj(value) ? { ...value } : {}; for (const k of Object.keys(d)) out[k] = fill(out[k], structuredClone(d[k])); return out;
+}
+const store = (() => { try { const s = localStorage; s.setItem('__t', '1'); s.removeItem('__t'); return s; } catch { const m = new Map(); return { temporary: true, getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; } })();
+/** Saves after every change and keeps the previous good copy, so an interrupted save can't lose anything. */
+class Save {
+  constructor(key, defaults) { Object.assign(this, { key, defaults, timer: 0, watchers: new Set(), failed: false }); this.data = this.read(); }
+  read() { for (const k of [this.key, this.key + '.bak']) try { const d = JSON.parse(store.getItem(k)); if (isObj(d) && d.v === 1) return fill(d, this.defaults); } catch { /* use the backup copy */ } return fill({ v: 1 }, this.defaults); }
+  touch() { this.data.at = Date.now(); this.timer ||= setTimeout(() => this.flush(), 80); }
+  flush() {
+    clearTimeout(this.timer); this.timer = 0; const next = JSON.stringify(this.data);
+    try { const prev = store.getItem(this.key); if (prev === next) return; if (prev) { let ok = false; try { ok = isObj(JSON.parse(prev)); } catch { /* damaged */ } if (ok) store.setItem(this.key + '.bak', prev); } store.setItem(this.key, next); } catch { this.failed = true; }
+    this.watchers.forEach(f => f(this.data));
+  }
+}
+// Vibration: the phone's own engine inside an app, the vibration motor in Android browsers. iPhone browsers offer none.
+const cap = () => window.Capacitor, native = () => !!cap()?.isNativePlatform?.() && !!cap().nativePromise, call = (p, m, o = {}) => cap().nativePromise(p, m, o).catch(() => null);
+const canBuzz = () => native() || (typeof navigator.vibrate === 'function' && matchMedia('(pointer:coarse)').matches);
+class Feel {
+  constructor(set) { this.set = set; this.ctx = null; this.sleep = 0; }
+  buzz(kind) {
+    if (!this.set().haptics) return;
+    if (native()) { if (kind === 'success' || kind === 'error') call('Haptics', 'notification', { type: kind.toUpperCase() }); else call('Haptics', 'impact', { style: kind.toUpperCase() }); }
+    else if (navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate?.({ light: 9, medium: 18, heavy: 32, success: [14, 60, 14, 60, 30], error: [45, 40, 70] }[kind]); } catch { /* not supported */ }
+  }
+  wake() {
+    if (!this.set().sound) return null;
+    try {
+      if (!this.ctx) { try { navigator.audioSession.type = 'ambient'; } catch { /* older systems */ } // follow the silent switch, never stop music
+        const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)(), n = Math.ceil(c.sampleRate * .06), d = (this.noise = c.createBuffer(1, n, c.sampleRate)).getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.out = c.createGain(); this.out.gain.value = .8; this.out.connect(c.destination); }
+      if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+      clearTimeout(this.sleep); this.sleep = setTimeout(() => this.ctx?.suspend().catch(() => {}), 2500); return this.ctx; // audio hardware rests between taps
+    } catch { return null; }
+  }
+  env(node, at, len, gain) { const t = this.ctx.currentTime + at, g = this.ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .003); g.gain.exponentialRampToValueAtTime(.0008, t + len); node.connect(g).connect(this.out); node.start(t); node.stop(t + len + .01); }
+  tone(f, at, len, gain, to = f, type = 'sine') { const o = this.ctx.createOscillator(), t = this.ctx.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); if (to !== f) o.frequency.exponentialRampToValueAtTime(to, t + len * .7); this.env(o, at, len, gain); }
+  click(f, at, len, gain) { const s = this.ctx.createBufferSource(), q = this.ctx.createBiquadFilter(); s.buffer = this.noise; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = 1.4; s.connect(q); const g = this.ctx.createGain(), t = this.ctx.currentTime + at; g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.0008, t + len); q.connect(g).connect(this.out); s.start(t); s.stop(t + len); }
+  dig(n) { if (this.wake()) { this.click(1500, 0, .035, 1); this.tone(200, 0, .07, .5, 130); for (let i = 1; i < Math.min(7, n / 4); i++) this.click(1500 + i * 180, i * .024, .025, .45); } this.buzz(n > 8 ? 'medium' : 'light'); }
+  flag(on) { if (this.wake()) { this.click(on ? 2500 : 1700, 0, .025, .9); this.tone(on ? 420 : 330, .01, .06, .25, on ? 560 : 240); } this.buzz('medium'); }
+  no() { if (this.wake()) this.tone(170, 0, .08, .3, 150, 'triangle'); this.buzz('light'); }
+  boom() { if (this.wake()) { this.click(300, 0, .06, 1); this.tone(120, 0, .4, .8, 45); } this.buzz('error'); }
+  win() { if (this.wake()) [523, 659, 784, 1047].forEach((f, i) => { this.tone(f, .1 + i * .085, i > 2 ? .8 : .35, .24); this.tone(f * 2, .1 + i * .085, .2, .06); }); this.buzz('success'); }
+  hint() { if (this.wake()) { this.tone(784, 0, .22, .14); this.tone(1047, .07, .26, .12); } this.buzz('light'); }
+}
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) { if (v === false || v == null) continue; if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (k in el && k !== 'list' && typeof v !== 'string') el[k] = v; else el.setAttribute(k, v === true ? '' : v); }
+  el.append(...kids.flat(3).filter(k => k != null && k !== false)); return el;
+}
+const say = text => { const l = document.getElementById('live'); l.textContent = ''; setTimeout(() => (l.textContent = text), 30); };
+let toastTimer; const toast = text => { const b = document.getElementById('toasts'); clearTimeout(toastTimer); b.replaceChildren(h('div', { class: 'toast', role: 'status' }, text)); toastTimer = setTimeout(() => b.replaceChildren(), 3000); };
+function sheet(title, build, onclose) {
+  const d = h('dialog', { class: 'sheet', 'aria-label': title }), close = r => { d.result = r; d.close(); };
+  d.append(h('div', { class: 'sheet-in' }, h('header', {}, h('h2', { tabindex: '-1', autofocus: true }, title), h('button', { class: 'round', 'aria-label': 'Close', onclick: () => close() }, icon('close'))), h('div', { class: 'body' }, build(close))));
+  d.addEventListener('close', () => { d.remove(); onclose?.(d.result); }); d.addEventListener('click', e => { if (e.target === d) close(); });
+  document.body.append(d); d.showModal(); return close;
+}
+/** Six-digit device codes, the same in every Breezy Dot game. The phone's progress is kept online under its own code.
+ *  Storage: the page's own database on claude.ai, or window.BREEZY_CODES (same doc().get/set/delete calls) in an app or on your own site. */
+function deviceCodes(game, pack) {
+  const KEY = 'breezydot.code.' + game; let mine = '', last = '', db = null, job = null; try { mine = localStorage.getItem(KEY) || ''; } catch { /* a new code each visit */ }
+  const inTime = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('offline')), 12000))]);
+  const doc = async c => { db ||= window.BREEZY_CODES || (await inTime(window.claude.use('db'))); if (!db) throw new Error('offline'); return db.doc('codes/' + c); };
+  const read = async c => { const s = await inTime((await doc(c)).get()); if (!s.exists && s.metadata?.fromCache) throw new Error('offline'); return s.exists ? s.data() : null; };
+  const send = async c => { const next = pack(); if (next === last) return; await inTime((await doc(c)).set({ game, save: next, at: Date.now() })); last = next; };
+  const make = async () => {
+    if (mine) { await send(mine); return mine; }
+    for (let k = 0; k < 10; k++) { const c = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000); if (await read(c)) continue; await send(c); mine = c; try { localStorage.setItem(KEY, c); } catch { /* still works this visit */ } return c; }
+    throw new Error('offline');
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden && mine) send(mine).catch(() => {}); });
+  return {
+    ready: () => !!(window.BREEZY_CODES || window.claude?.use),
+    /** Fill the help text under the box with this phone's code. */
+    async help(el) {
+      el.textContent = 'Getting this phone’s code…';
+      try { const c = await (job ||= make().finally(() => (job = null))), b = document.createElement('b'); b.textContent = c.slice(0, 3) + ' ' + c.slice(3); el.replaceChildren('This phone’s code is ', b, '. Enter it on your other phone.'); } catch { el.textContent = 'Connect to the internet to see this phone’s code.'; }
+    },
+    /** Progress saved under a code from another phone. Throws words the player can read. */
+    async take(text) {
+      const c = text.replace(/\D/g, ''); if (c.length !== 6) throw new Error('A code has 6 digits.'); if (c === mine) throw new Error('That is this phone’s own code.');
+      let d; try { d = await read(c); } catch { throw new Error('No connection. Try again in a moment.'); } if (!d || d.game !== game || typeof d.save !== 'string') throw new Error('No progress found for that code.'); return d.save;
+    },
+    async forget() { const c = mine; mine = last = ''; try { localStorage.removeItem(KEY); } catch { /* nothing kept */ } if (c && this.ready()) try { await (await doc(c)).delete(); } catch { /* offline */ } },
+  };
+}
+const ICONS = { close: 'M6 6l12 12M18 6L6 18', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', check: 'M5 12.5l4.5 4.5L19 7.5', hint: 'M9 18h6M10 21h4M8.5 14.5a6 6 0 117 0c-.6.6-1 1.3-1 2.5h-5c0-1.2-.4-1.9-1-2.5z', again: 'M19 12a7 7 0 11-2.2-5.1M19 4v4h-4', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', flag: 'M7 21V4l11 4.5L7 13', dig: 'M12 3v11M7.5 10l4.5 4.5L16.5 10M4 20h16', mine: 'M12 6.5a5.500 5.500 0 100 11 5.500 5.500 0 000-11zM12 3v3M12 18v3M3 12h3M18 12h3', clock: 'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.500l3 1.500' };
+function icon(name) { const s = document.createElement('span'); s.className = 'icon'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<svg viewBox="0 0 24 24" fill="${name === 'flag' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`; return s; }
+</script>
+<script>
+// The board on screen. It is drawn only when something changes, so nothing runs while you think and the phone stays cool.
+const THEMES = {
+  paper: { name: 'Paper', bg: '#f4eee2', ink: '#17130f', soft: '#645a4b', fill: '#e9e0cf', line: '#d8ccb6', main: '#17130f', mainink: '#f4eee2', accent: '#dfa038', good: '#2f7a5f', warn: '#a5281a', off: '#b9ad96', slab: '#fdfaf3', edge: '#cdbd9f', well: '#e6dcc9', lcd: '#221d17', lcdon: '#f2c268', tile: '#d9c9a9', hi: '#efe4cd', lo: '#b7a27b', tileink: '#17130f', open: '#fbf7ee', grid: '#e3d8c4', flag: '#c4452d', mine: '#17130f', n: ['#2d5bb0', '#2f7a4b', '#c4452d', '#4b3a94', '#8a4a12', '#1d7f86', '#17130f', '#77695a'] },
+  night: { name: 'Night', dark: 1, bg: '#1b1814', ink: '#f2e9d8', soft: '#b5a992', fill: '#2c2720', line: '#3f382d', main: '#f2e9d8', mainink: '#17130f', accent: '#dfa038', good: '#6dbb98', warn: '#ff8f85', off: '#5c5446', slab: '#2b2620', edge: '#0d0b09', well: '#13110e', lcd: '#0b0a08', lcdon: '#f2c268', tile: '#4a4236', hi: '#62584a', lo: '#2f2921', tileink: '#f2e9d8', open: '#211d18', grid: '#322c24', flag: '#f0795c', mine: '#f2e9d8', n: ['#8fb0f5', '#86cb92', '#f58a72', '#bfa8ff', '#e6b06a', '#74cfd2', '#f2e9d8', '#b5a992'] },
+  classic: { name: 'Classic', bg: '#d4d4d4', ink: '#111111', soft: '#474747', fill: '#c3c3c3', line: '#a3a3a3', main: '#1c2f7d', mainink: '#ffffff', accent: '#1c2f7d', good: '#0b6b2b', warn: '#a00000', off: '#8d8d8d', slab: '#e2e2e2', edge: '#8a8a8a', well: '#a9a9a9', lcd: '#160000', lcdon: '#ff4033', tile: '#c6c6c6', hi: '#ffffff', lo: '#7f7f7f', tileink: '#111111', open: '#cfcfcf', grid: '#9c9c9c', flag: '#d40000', mine: '#111111', hard: 1, n: ['#0000e0', '#006a00', '#cf0000', '#000078', '#780000', '#006a6a', '#000000', '#555555'] },
+  handheld: { name: 'Handheld', bg: '#c3cf9b', ink: '#1a2b16', soft: '#3d5132', fill: '#b1bf86', line: '#97a86b', main: '#1a2b16', mainink: '#cfdaa6', accent: '#1a2b16', good: '#2f5a2a', warn: '#5a1f10', off: '#8b9b63', slab: '#cfdaa6', edge: '#6f8349', well: '#a9b97c', lcd: '#1a2b16', lcdon: '#cfdaa6', tile: '#7f9458', hi: '#a0b276', lo: '#566b3a', tileink: '#14210f', open: '#cbd7a2', grid: '#b1bf86', flag: '#1a2b16', mine: '#1a2b16', hard: 1, n: Array(8).fill('#1a2b16') },
+  tide: { name: 'Tide', dark: 1, bg: '#12323b', ink: '#eaf4ee', soft: '#a5c6c4', fill: '#1b424c', line: '#2a5560', main: '#f1c86d', mainink: '#12262c', accent: '#f1c86d', good: '#7fd3a8', warn: '#ffa08a', off: '#4a727b', slab: '#1d4853', edge: '#081c22', well: '#0c262d', lcd: '#071a1f', lcdon: '#8fe0d0', tile: '#3a7580', hi: '#57949e', lo: '#24535d', tileink: '#ffffff', open: '#163b45', grid: '#24505b', flag: '#ff8b6b', mine: '#eaf4ee', n: ['#8cc8ff', '#8fe0a8', '#ff9d85', '#cdb8ff', '#f1c86d', '#8fe0d0', '#ffffff', '#a5c6c4'] },
+  contrast: { name: 'High contrast', bg: '#ffffff', ink: '#000000', soft: '#222222', fill: '#eeeeee', line: '#000000', main: '#000000', mainink: '#ffffff', accent: '#0b3bb0', good: '#00573b', warn: '#a00000', off: '#767676', slab: '#ffffff', edge: '#000000', well: '#ffffff', lcd: '#000000', lcdon: '#ffffff', tile: '#8fb4ff', hi: '#cfe0ff', lo: '#1f4fc0', tileink: '#000000', open: '#ffffff', grid: '#8a8a8a', flag: '#a00000', mine: '#000000', n: ['#0b3bb0', '#00573b', '#a00000', '#4b0f8a', '#6b3a00', '#005a66', '#000000', '#444444'] },
+};
+/** Draw one square. k: covered, down, open, flag, mine, hit, wrong. */
+function paint(c, T, x, y, w, hh, k, n, pop = 1) {
+  const s = Math.min(w, hh), u = Math.max(1, Math.round(s * .035)), cover = k === 'covered' || k === 'flag' || k === 'wrong' || k === 'down';
+  c.fillStyle = k === 'hit' ? T.flag : T.open; c.fillRect(x, y, w, hh);
+  if (!cover) { c.fillStyle = T.grid; c.fillRect(x + w - u, y, u, hh); c.fillRect(x, y + hh - u, w, u); }
+  else if (T.hard) { // straight bevels, as on old machines
+    const b = Math.max(2, Math.round(s * .1)); c.fillStyle = T.grid; c.fillRect(x, y, w, hh);
+    if (k !== 'down') { c.fillStyle = T.lo; c.fillRect(x, y, w, hh); c.fillStyle = T.hi; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.lineTo(x + w - b, y + b); c.lineTo(x + b, y + hh - b); c.lineTo(x, y + hh); c.fill(); }
+    c.fillStyle = T.tile; c.fillRect(x + b, y + b, w - 2 * b, hh - 2 * b);
+  } else {
+    const g = u, r = s * .16, lip = k === 'down' ? 0 : Math.max(2, s * .11), R = (yy, h2) => { c.beginPath(); c.roundRect(x + g, yy, w - 2 * g, h2, r); c.fill(); };
+    c.fillStyle = T.grid; c.fillRect(x, y, w, hh); c.fillStyle = T.lo; R(y + g, hh - 2 * g);
+    if (k !== 'down') { c.fillStyle = T.hi; R(y + g, hh - 2 * g - lip); c.fillStyle = T.tile; R(y + g + Math.max(1, s * .05), hh - 2 * g - lip - Math.max(1, s * .05)); }
+  }
+  const cx = x + w / 2, cy = y + hh / 2 - (cover && !T.hard ? s * .05 : 0);
+  if (k === 'open' && n) { c.fillStyle = T.n[n - 1]; c.font = `700 ${s * .7}px Familjen,"Avenir Next",system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(n, cx, cy + s * .245); }
+  if (k === 'flag' || k === 'wrong') { const z = s * pop; c.fillStyle = T.mine === T.flag ? T.tileink : T.mine; if (T.dark) c.fillStyle = T.tileink; c.fillRect(cx - z * .17, cy - z * .3, Math.max(1.5, z * .07), z * .6); c.fillStyle = T.flag; c.beginPath(); c.moveTo(cx - z * .11, cy - z * .31); c.lineTo(cx + z * .27, cy - z * .12); c.lineTo(cx - z * .11, cy + z * .08); c.fill(); }
+  if (k === 'mine' || k === 'hit') { c.strokeStyle = c.fillStyle = k === 'hit' ? T.open : T.mine; c.lineWidth = s * .09; c.lineCap = 'round'; c.beginPath(); for (let a = 0; a < 4; a++) { const q = a * Math.PI / 4, l = s * .33; c.moveTo(cx - Math.cos(q) * l, cy - Math.sin(q) * l); c.lineTo(cx + Math.cos(q) * l, cy + Math.sin(q) * l); } c.stroke(); c.beginPath(); c.arc(cx, cy, s * .23, 0, 7); c.fill(); c.fillStyle = k === 'hit' ? T.flag : T.open; c.beginPath(); c.arc(cx - s * .07, cy - s * .07, s * .05, 0, 7); c.fill(); }
+  if (k === 'wrong') { c.strokeStyle = T.ink; c.lineWidth = s * .09; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx - s * .28, cy - s * .28); c.lineTo(cx + s * .28, cy + s * .28); c.moveTo(cx + s * .28, cy - s * .28); c.lineTo(cx - s * .28, cy + s * .28); c.stroke(); }
+}
+class BoardView {
+  constructor(canvas, { theme, onTap, onHold, settings, onZoomIn }) {
+    Object.assign(this, { canvas, theme, onTap, onHold, settings, onZoomIn, g: null, s: 30, x: 0, y: 0, W: 0, H: 0, frame: 0, press: -1, sel: -1, marks: null, pops: new Map(), waves: new Map(), ptr: new Map(), mode: null, quiet: 0 });
+    this.c = canvas.getContext('2d', { alpha: false }); this.ro = new ResizeObserver(() => this.size()); this.ro.observe(canvas);
+    for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'wheel', 'contextmenu', 'keydown', 'blur']) canvas.addEventListener(t, this, { passive: false });
+  }
+  destroy() { this.ro.disconnect(); cancelAnimationFrame(this.frame); clearTimeout(this.hold); this.dead = true; }
+  show(g) { this.g = g; this.marks = null; this.sel = -1; this.waves.clear(); this.pops.clear(); this.placed = false; this.size(); }
+  size() {
+    const r = this.canvas.getBoundingClientRect(); if (!r.width || !r.height || !this.g) return; const cx = (this.W / 2 - this.x) / this.s, cy = (this.H / 2 - this.y) / this.s, first = !this.placed, fitted = this.placed && Math.abs(this.s - this.fitSize) < .6;
+    this.W = r.width; this.H = r.height; this.d = Math.min(devicePixelRatio || 1, 3); this.canvas.width = Math.round(r.width * this.d); this.canvas.height = Math.round(r.height * this.d);
+    if (first) { this.placed = true; const v = this.g.cam; if (v) this.centre(v[1], v[2], v[0]); else this.home(); } else this.centre(cx, cy, fitted ? this.fitSize : this.s);
+    this.paintNow();
+  }
+  get fitSize() { return Math.min((this.W - 20) / this.g.w, (this.H - 20) / this.g.h, 56); }
+  get near() { return Math.max(this.fitSize, 36); }
+  home() { const st = this.g.start; const f = this.fitSize; if (f >= 27) this.centre(this.g.w / 2, this.g.h / 2, f); else this.centre(st >= 0 ? st % this.g.w + .5 : this.g.w / 2, st >= 0 ? Math.floor(st / this.g.w) + .5 : this.g.h / 2, this.near); }
+  centre(cx, cy, s) { this.s = Math.min(64, Math.max(Math.min(this.fitSize, 64), s)); this.x = this.W / 2 - cx * this.s; this.y = this.H / 2 - cy * this.s; this.clamp(); }
+  clamp() { const f = (p, view, size) => size + 20 <= view ? (view - size) / 2 : Math.min(26, Math.max(view - size - 26, p)); this.x = f(this.x, this.W, this.g.w * this.s); this.y = f(this.y, this.H, this.g.h * this.s); }
+  zoomAt(px, py, s) { s = Math.min(64, Math.max(this.fitSize, s)); const k = s / this.s; this.x = px - (px - this.x) * k; this.y = py - (py - this.y) * k; this.s = s; this.clamp(); this.keep(); this.draw(); }
+  glide(px, py, to) { // short eased zoom
+    to = Math.min(64, Math.max(this.fitSize, to)); if (!this.settings().motion) return this.zoomAt(px, py, to);
+    const from = this.s, t0 = performance.now(); this.tween = t => { const k = Math.min(1, (t - t0) / 170), e = 1 - (1 - k) ** 3; this.zoomAt(px, py, from + (to - from) * e); if (k === 1) this.tween = null; }; this.draw();
+  }
+  step(k) { this.glide(this.W / 2, this.H / 2, this.s * k); }
+  fit() { const f = this.fitSize; if (this.s > f * 1.06) this.glide(this.W / 2, this.H / 2, f); else this.glide(this.W / 2, this.H / 2, Math.max(this.near, f * 1.5)); }
+  reveal(i) { const { w } = this.g, cx = i % w + .5, cy = Math.floor(i / w) + .5, px = this.x + cx * this.s, py = this.y + cy * this.s, m = this.s; if (px < m || py < m || px > this.W - m || py > this.H - m) { this.centre(cx, cy, this.s); this.draw(); } }
+  keep() { if (this.g) this.g.cam = [Math.round(this.s * 10) / 10, +((this.W / 2 - this.x) / this.s).toFixed(2), +((this.H / 2 - this.y) / this.s).toFixed(2)]; }
+  at(px, py) { const cx = Math.floor((px - this.x) / this.s), cy = Math.floor((py - this.y) / this.s); return cx < 0 || cy < 0 || cx >= this.g.w || cy >= this.g.h ? -1 : cy * this.g.w + cx; }
+  draw() { if (!this.frame && !this.dead) this.frame = requestAnimationFrame(t => { this.frame = 0; this.tween?.(t); this.paintNow(t); if (this.tween || this.waves.size || this.pops.size) this.draw(); }); }
+  wave(list, from) { if (!this.settings().motion) return; const now = performance.now(), { w } = this.g; for (const i of list) this.waves.set(i, now + Math.min(260, Math.hypot(i % w - from % w, Math.floor(i / w) - Math.floor(from / w)) * 24)); }
+  pop(i) { if (this.settings().motion) this.pops.set(i, performance.now()); }
+  paintNow(now = performance.now()) {
+    const { c, g, d, s } = this, T = this.theme(); if (!g || !this.W) return;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = T.well; c.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    const X = i => Math.round((this.x + i * s) * d), Y = i => Math.round((this.y + i * s) * d), pad = Math.round(5 * d);
+    c.fillStyle = T.edge; c.beginPath(); c.roundRect(X(0) - pad, Y(0) - pad, X(g.w) - X(0) + pad * 2, Y(g.h) - Y(0) + pad * 2, pad); c.fill();
+    const x0 = Math.max(0, Math.floor(-this.x / s)), x1 = Math.min(g.w, Math.ceil((this.W - this.x) / s)), y0 = Math.max(0, Math.floor(-this.y / s)), y1 = Math.min(g.h, Math.ceil((this.H - this.y) / s)), nb = Mines.around(g.w, g.h);
+    const down = new Set(); if (this.press >= 0 && !g.over) { if (g.state[this.press] === 1) nb[this.press].forEach(j => g.state[j] === 0 && down.add(j)); else if (g.state[this.press] === 0) down.add(this.press); }
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const i = y * g.w + x, st = g.state[i]; let k = st === 1 ? 'open' : st === 2 ? 'flag' : down.has(i) ? 'down' : 'covered', pop = 1;
+      if (st === 1) { const t = this.waves.get(i); if (t !== undefined) { if (now < t) k = 'covered'; else this.waves.delete(i); } }
+      if (g.over && g.mines) { if (i === g.hit) k = 'hit'; else if (g.mines[i] && st !== 2) k = g.over === 2 ? 'mine' : k; else if (st === 2 && !g.mines[i]) k = 'wrong'; }
+      if (st === 2) { const t = this.pops.get(i); if (t !== undefined) { const q = (now - t) / 150; if (q >= 1) this.pops.delete(i); else pop = .5 + 1.1 * q - .6 * q * q; } } else this.pops.delete(i);
+      paint(c, T, X(x), Y(y), X(x + 1) - X(x), Y(y + 1) - Y(y), k, st === 1 ? Mines.count(nb, g.mines, i) : 0, pop);
+    }
+    const ring = (i, col, w, tint) => { const x = i % g.w, y = Math.floor(i / g.w), a = X(x), b = Y(y), ww = X(x + 1) - a, hh = Y(y + 1) - b, o = w * d / 2; if (tint) { c.globalAlpha = .38; c.fillStyle = col; c.fillRect(a, b, ww, hh); c.globalAlpha = 1; } c.strokeStyle = col; c.lineWidth = w * d; c.strokeRect(a + o, b + o, ww - 2 * o, hh - 2 * o); };
+    if (this.marks) { this.marks.why?.forEach(i => ring(i, T.accent, 3)); this.marks.safe?.forEach(i => ring(i, T.good, 3, true)); this.marks.mines?.forEach(i => ring(i, T.flag, 3, true)); }
+    if (this.sel >= 0) { ring(this.sel, T.open, 5); ring(this.sel, T.ink, 3); }
+  }
+  // Fingers. A tap only counts if it starts and ends on one square, with one finger, without sliding.
+  handleEvent(e) { this[e.type]?.(e); }
+  spot(e) { const r = this.canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  cancelTap() { clearTimeout(this.hold); if (this.press >= 0) { this.press = -1; this.draw(); } }
+  pointerdown(e) {
+    if (!this.g) return; try { this.canvas.setPointerCapture(e.pointerId); } catch { /* already gone */ }
+    const p = this.spot(e); this.ptr.set(e.pointerId, p); this.tween = null; this.sel = this.keyed ? -1 : this.sel; this.keyed = false;
+    if (this.ptr.size > 1) { this.cancelTap(); this.mode = 'pinch'; return; }
+    if (e.timeStamp < this.quiet) { this.mode = 'dead'; return; }
+    this.mode = 'tap'; this.from = p; this.press = this.at(...p); this.alt = e.button === 2; this.draw();
+    if (this.press >= 0 && !this.alt && e.pointerType !== 'mouse' && this.settings().hold && this.settings().input === 'tap' && this.s >= 24) { const i = this.press; this.hold = setTimeout(() => { if (this.mode === 'tap') { this.mode = 'dead'; this.cancelTap(); this.onHold(i); } }, 270); }
+  }
+  pointermove(e) {
+    const old = this.ptr.get(e.pointerId); if (!old) return; const p = this.spot(e);
+    if (this.mode === 'pinch' && this.ptr.size >= 2) {
+      const ids = [...this.ptr.keys()].slice(0, 2), before = ids.map(k => this.ptr.get(k)); this.ptr.set(e.pointerId, p); const after = ids.map(k => this.ptr.get(k)), mid = a => [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2], len = a => Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1, m0 = mid(before), m1 = mid(after);
+      this.x += m1[0] - m0[0]; this.y += m1[1] - m0[1]; this.zoomAt(m1[0], m1[1], this.s * len(after) / len(before)); return;
+    }
+    this.ptr.set(e.pointerId, p);
+    if (this.mode === 'tap' && Math.hypot(p[0] - this.from[0], p[1] - this.from[1]) > (e.pointerType === 'mouse' ? 6 : 11)) { this.cancelTap(); this.mode = 'pan'; }
+    if (this.mode === 'pan') { this.x += p[0] - old[0]; this.y += p[1] - old[1]; this.clamp(); this.keep(); this.draw(); }
+  }
+  pointerup(e) {
+    if (!this.ptr.delete(e.pointerId)) return; const i = this.press, was = this.mode; this.cancelTap();
+    if (this.ptr.size) { this.mode = 'dead'; return; }
+    this.mode = null; if (was === 'pinch' || was === 'dead' && e.pointerType !== 'mouse') this.quiet = e.timeStamp + 140; // fingers leaving a pinch are not taps
+    if (was !== 'tap' || i < 0) return; const p = this.spot(e); if (this.at(...p) !== i) return;
+    if (this.s < 24 && !this.alt && e.pointerType !== 'mouse') { this.glide(p[0], p[1], 38); this.onZoomIn(); return; }
+    this.alt ? this.onHold(i, true) : this.onTap(i);
+  }
+  pointercancel(e) { this.ptr.delete(e.pointerId); this.cancelTap(); this.mode = this.ptr.size ? 'dead' : null; }
+  wheel(e) { e.preventDefault(); if (e.ctrlKey || !e.shiftKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) this.zoomAt(...this.spot(e), this.s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015))); else { this.x -= e.deltaX || e.deltaY; this.clamp(); this.keep(); this.draw(); } }
+  contextmenu(e) { e.preventDefault(); }
+  blur() { if (this.keyed) { this.sel = -1; this.keyed = false; this.draw(); } }
+  keydown(e) {
+    const { w, h: hh } = this.g, mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (mv) { e.preventDefault(); let i = this.sel; if (i < 0) i = Math.floor(hh / 2) * w + Math.floor(w / 2); else i = Math.min(hh - 1, Math.max(0, Math.floor(i / w) + mv[1])) * w + Math.min(w - 1, Math.max(0, i % w + mv[0])); this.sel = i; this.keyed = this.settings().input === 'tap'; this.reveal(i); this.draw(); const n = this.g.state[i]; say(`Row ${Math.floor(i / w) + 1}, column ${i % w + 1}, ${n === 1 ? Mines.count(Mines.around(w, hh), this.g.mines, i) || 'empty' : n === 2 ? 'flag' : 'covered'}`); }
+    else if ((e.key === 'Enter' || e.key === ' ') && this.sel >= 0) { e.preventDefault(); this.onHold(this.sel, false, 'dig'); } else if (e.key.toLowerCase() === 'f' && this.sel >= 0) this.onHold(this.sel, true); else if (e.key === '+' || e.key === '=') this.step(1.3); else if (e.key === '-') this.step(1 / 1.3);
+  }
+}
+</script>
+<script>
+// Minesweeper for Breezy Dot: screens, rules, saving and statistics.
+const prog = new Save('game.mines', { epoch: 0, at: 0, settings: { sound: true, haptics: true, motion: true, theme: 'auto', hand: 'right', input: 'tap', hold: true, chord: true, clock: true }, level: 'easy', custom: { w: 12, h: 18, m: 38 }, log: {}, days: {}, learned: {} });
+const live = new Save('game.mines.now', { at: 0, play: null, daily: null });
+const set = () => prog.data.settings, feel = new Feel(set), app = document.getElementById('app'), dark = matchMedia('(prefers-color-scheme:dark)');
+let theme, view = null, leave = null, wantDaily = null, lesson = null;
+const N = n => n.toLocaleString(), clock = ms => { const s = Math.floor(ms / 1000), m = Math.floor(s / 60); return m > 59 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${m}:${String(s % 60).padStart(2, '0')}`; };
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const longDay = k => toDate(k).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+const spec = id => id === 'custom' ? { name: 'Custom', tier: 3, ...prog.data.custom } : Mines.LEVELS[id], size = l => `${l.w} × ${l.h}, ${l.m} mines`;
+
+function dress() {
+  const root = document.documentElement, t = set().theme, a = root.dataset.theme; theme = THEMES[t] || THEMES[a === 'dark' || (a !== 'light' && dark.matches) ? 'night' : 'paper'];
+  for (const [k, v] of Object.entries(theme)) if (typeof v === 'string' && k !== 'name') root.style.setProperty('--' + k, v);
+  root.style.colorScheme = theme.dark ? 'dark' : 'light'; root.toggleAttribute('data-still', !set().motion); document.querySelector('meta[name=theme-color]').content = theme.bg;
+  if (native()) call('SystemBars', 'setStyle', { style: theme.dark ? 'DARK' : 'LIGHT' });
+  view?.draw(); demo.draw?.();
+}
+dark.addEventListener('change', dress); new MutationObserver(dress).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+function show(...kids) { leave?.(); leave = null; view?.destroy(); view = null; lesson = null; document.getElementById('toasts').replaceChildren(); app.replaceChildren(...kids); scrollTo(0, 0); }
+const bar = (title, right, back = home) => h('header', { class: 'top' }, h('button', { class: 'round', 'aria-label': 'Back', onclick: back }, icon('back')), h('h1', { tabindex: '-1' }, title), right || h('span'));
+const route = name => { if (location.hash !== '#' + name) { try { history.pushState(null, '', '#' + name); } catch { /* sandboxed */ } } };
+
+/* ---------- Statistics, always worked out from the list of finished games ---------- */
+const ORDER = ['easy', 'pocket', 'medium', 'hard', 'huge', 'custom', 'daily'];
+// One finished game: [level, won 1 / lost 0 / taken back -1, milliseconds, helped, clicks, hints, take backs]
+const games = lv => Object.entries(prog.data.log).filter(([, r]) => r[0] === lv && r[1] >= 0).sort((a, b) => parseInt(a[0], 36) - parseInt(b[0], 36)).map(([, r]) => r);
+function stats(lv) {
+  const l = games(lv), won = l.filter(r => r[1]), clean = won.filter(r => !r[3]); let run = 0, best = 0; for (const r of l) { if (!r[1]) run = 0; else if (!r[3]) best = Math.max(best, ++run); }
+  return { l, played: l.length, won: won.length, rate: l.length ? Math.round(won.length / l.length * 100) : 0, best: clean.length ? Math.min(...clean.map(r => r[2])) : 0, avg: clean.length ? clean.reduce((s, r) => s + r[2], 0) / clean.length : 0, run, longest: best };
+}
+function dayStreak() { let n = 0; const d = new Date(); if (!prog.data.days[dayKey(d)]?.on) d.setDate(d.getDate() - 1); while (prog.data.days[dayKey(d)]?.on) { n++; d.setDate(d.getDate() - 1); } return n; }
+const record = (g, won) => { if (g.again) return; prog.data.log[g.id] = [g.level, won, Math.round(g.t), g.help ? 1 : 0, g.clicks, g.hints || 0, g.backs || 0]; prog.touch(); };
+
+/* ---------- Home: a real game plays itself on the tilted board, one move a second ---------- */
+const demo = {
+  start(canvas, spin) {
+    let g, seed = Date.now() % 1e6, turn = -34, timer; const w = 8, c = canvas.getContext('2d'), nb = Mines.around(w, w);
+    const open = i => { const st = [i]; while (st.length) { const k = st.pop(); if (g.state[k] === 1) continue; g.state[k] = 1; if (!Mines.count(nb, g.mines, k)) st.push(...nb[k]); } };
+    const fresh = () => { const b = Mines.gen({ w, h: w, m: 11, start: 18 + seed % 28, seed: 'demo' + seed++, tier: 2 }); g = { ...b, state: new Uint8Array(w * w) }; };
+    this.draw = () => { const s = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2.5)) || 600; if (canvas.width !== s) canvas.width = canvas.height = s; const e = i => Math.round(i * s / w); for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const i = y * w + x, st = g.state[i]; paint(c, theme, e(x), e(y), e(x + 1) - e(x), e(y + 1) - e(y), st === 1 ? 'open' : st === 2 ? 'flag' : 'covered', st === 1 ? Mines.count(nb, g.mines, i) : 0); } };
+    const tick = () => { const d = Mines.hint(g); let wait = 1100; if (d) { if (d.safe.length) open(d.safe[0]); else g.state[d.mines[0]] = 2; } else { fresh(); open(g.start); turn += 90; spin.style.setProperty('--turn', turn + 'deg'); wait = 1900; } this.draw(); if (!Mines.hint(g)) wait = 2600; timer = setTimeout(tick, wait); };
+    fresh(); open(g.start); for (let k = 0; k < 9; k++) { const d = Mines.hint(g); if (!d) break; d.safe.length ? open(d.safe[0]) : d.mines.forEach(i => (g.state[i] = 2)); }
+    this.draw(); const go = () => { clearTimeout(timer); if (!document.hidden && set().motion && !matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setTimeout(tick, 1200); };
+    const ro = new ResizeObserver(() => this.draw()); ro.observe(canvas); go(); document.addEventListener('visibilitychange', go);
+    return () => { clearTimeout(timer); ro.disconnect(); document.removeEventListener('visibilitychange', go); this.draw = null; };
+  },
+};
+function home() {
+  const lv = spec(prog.data.level), saved = live.data.play, on = saved && !saved.over && saved.mines, today = dayKey(), done = prog.data.days[today], canvas = h('canvas', { 'aria-hidden': 'true' }), spin = h('div', { class: 'spin' }), st = dayStreak(), learned = Object.keys(prog.data.learned).length;
+  for (let k = 0; k < 9; k++) { const i = document.createElement('i'); i.style.transform = `translateZ(${k * 3 - 27}px)`; spin.append(i); } spin.append(canvas);
+  const row = (t, s, f) => h('li', {}, h('button', { onclick: f }, h('b', {}, t), h('span', {}, s)));
+  show(h('main', { class: 'home' }, h('button', { class: 'round corner', 'aria-label': 'Settings', onclick: () => settings() }, icon('gear')),
+    h('div', { class: 'hero' }, h('div', { class: 'stand' }, spin)),
+    h('div', { class: 'menu' }, h('h1', { tabindex: '-1' }, 'Minesweeper'),
+      on ? h('button', { class: 'main big', onclick: () => resume(saved) }, `Continue ${spec(saved.level)?.name || 'game'}, ${clock(saved.t)}`) : h('button', { class: 'main big', onclick: () => newGame(prog.data.level) }, 'Play'),
+      on ? h('button', { class: 'setup', onclick: () => levels() }, h('span', {}, 'Saved where you left it'), h('u', {}, 'New game')) : h('button', { class: 'setup', onclick: () => levels() }, h('span', {}, `${lv.name}, ${size(lv)}`), h('u', {}, 'Change')),
+      h('ul', { class: 'rows' }, row('Daily board', done ? `Done in ${clock(done.t)}` : live.data.daily?.date === today && !live.data.daily.over ? 'In progress' : st ? `${st} day streak` : 'New today', () => calendar()), row('Statistics', '', () => figures()), row('How to play', learned >= LESSONS.length ? 'All done' : learned ? `${learned} of ${LESSONS.length}` : '2 minutes', () => learn())))));
+  leave = demo.start(canvas, spin); route('home');
+}
+function levels() {
+  sheet('Choose a board', close => [h('ul', { class: 'rows tall' }, ['easy', 'pocket', 'medium', 'hard', 'huge'].map(id => { const l = Mines.LEVELS[id], b = stats(id).best; return h('li', {}, h('button', { onclick: () => { close(); begin(id); } }, h('b', {}, l.name, h('small', {}, size(l) + (id === 'pocket' ? '. Fits most phones without zooming' : ''))), h('span', {}, b ? clock(b) : ''))); }),
+    h('li', {}, h('button', { onclick: () => { close(); custom(); } }, h('b', {}, 'Custom', h('small', {}, 'Your own size and mines')), icon('next')))), h('p', {}, 'Every board can be solved without guessing.')]);
+}
+function begin(id) { // never throw away a game in progress without asking
+  const s = live.data.play; if (!s || s.over || !s.mines) return newGame(id);
+  sheet('Start a new game?', close => [h('p', {}, `Your ${spec(s.level).name} game at ${clock(s.t)} will be cleared. It won't count as a loss.`), h('div', { class: 'pair' }, h('button', { class: 'quiet', onclick: () => { close(); if (!view) resume(s); } }, 'Keep playing'), h('button', { class: 'main', onclick: () => { close(); newGame(id); } }, 'New game'))]);
+}
+function custom() {
+  const c = { ...prog.data.custom };
+  sheet('Custom board', close => {
+    const L = Mines.LIMIT, feelOf = h('p', {}), rows = {}, lim = () => [Mines.minMines(c.w, c.h), Mines.maxMines(c.w, c.h)];
+    const slide = (k, label, a, b) => { const out = h('output', { for: 'c-' + k }), inp = h('input', { type: 'range', id: 'c-' + k, min: String(a), max: String(b), step: '1' }); inp.value = c[k]; inp.oninput = () => { const share = c.m / (c.w * c.h); c[k] = +inp.value; if (k !== 'm') c.m = Math.round(share * c.w * c.h); sync(); }; rows[k] = [inp, out]; return h('div', { class: 'slide' }, h('label', { for: 'c-' + k }, label), out, inp); };
+    const sync = () => { const [a, b] = lim(); c.m = Math.min(b, Math.max(a, c.m)); rows.m[0].min = a; rows.m[0].max = b; for (const k in rows) { rows[k][0].value = c[k]; rows[k][1].textContent = c[k]; } const p = c.m / (c.w * c.h); feelOf.textContent = `${p < .125 ? 'Relaxed' : p < .165 ? 'About as dense as Medium' : p < .205 ? 'About as dense as Hard' : 'Very dense'}. ${c.w > 13 || c.h > 17 ? 'Opens zoomed in on a phone.' : 'Fits most phones without zooming.'} Always solvable without guessing.`; };
+    const body = [slide('w', 'Width', L.minW, L.maxW), slide('h', 'Height', L.minH, L.maxH), slide('m', 'Mines', 3, 99), feelOf, h('button', { class: 'main big', onclick: () => { prog.data.custom = c; prog.touch(); close(); begin('custom'); } }, 'Play this board')]; sync(); return body;
+  });
+}
+
+/* ---------- Playing ---------- */
+const newId = () => Date.now().toString(36);
+function newGame(id) { const l = spec(id); prog.data.level = id; prog.touch(); const g = { id: newId(), kind: 'play', level: id, w: l.w, h: l.h, m: l.m, tier: l.tier, start: -1, mines: null, state: Array(l.w * l.h).fill(0), t: 0, clicks: 0, help: 0, over: 0, hit: -1 }; live.data.play = g; live.touch(); play(g); }
+function resume(g) { play(g); }
+function startDaily(date) {
+  const s = live.data.daily; if (s && s.date === date && !s.over) return play(s);
+  const p = Mines.daily(date), b = Mines.gen(p), g = { id: newId(), kind: 'daily', level: 'daily', date, w: p.w, h: p.h, m: p.m, tier: p.tier, start: p.start, mines: [...b.mines], state: Array(p.w * p.h).fill(0), t: 0, clicks: 0, help: 0, over: 0, hit: -1, again: prog.data.days[date] ? 1 : 0 };
+  flood(g, p.start); live.data.daily = g; live.touch(); play(g);
+}
+function flood(g, i) { const nb = Mines.around(g.w, g.h), st = [i], out = []; while (st.length) { const k = st.pop(); if (g.state[k]) continue; g.state[k] = 1; out.push(k); if (!Mines.count(nb, g.mines, k)) st.push(...nb[k]); } return out; }
+const LEDS = { 0: 63, 1: 6, 2: 91, 3: 79, 4: 102, 5: 109, 6: 125, 7: 7, 8: 127, 9: 111, '-': 64 }; // seven-segment digits
+function led(text) { let x = 0, d = ''; const on = ['M3 1h8l-2 2.600H5z', 'M12 2v8.600l-2.600-1.300V4.500z', 'M12 13.400V22l-2.600-2.500v-4.800z', 'M3 23h8l-2-2.600H5z', 'M2 13.400V22l2.600-2.500v-4.800z', 'M2 2v8.600l2.600-1.300V4.500z', 'M3.500 12l1.500-1.300h4L10.500 12 9 13.300H5z'];
+  for (const ch of text) { if (ch === ':') { d += `<circle cx="${x + 3}" cy="8" r="1.500"/><circle cx="${x + 3}" cy="16" r="1.500"/>`; x += 7; continue; } d += `<g transform="translate(${x} 0)">${on.map((p, i) => `<path d="${p}" opacity="${LEDS[ch] >> i & 1 ? 1 : .13}"/>`).join('')}</g>`; x += 15; } return `<svg class="seg7" viewBox="0 0 ${x - 1} 24" fill="currentColor">${d}</svg>`; }
+
+function play(g, L = null) {
+  if (g.over && !L) { if (g.kind === 'daily') return startDaily(g.date); return newGame(g.level); }
+  if (L) window.Track?.start('Lesson: ' + L.name, -10); else window.Track?.start(g.kind === 'daily' ? 'Daily' : spec(g.level).name, 1 + ORDER.indexOf(g.level));
+  let mode = 'dig', tick = 0, since = 0, sheets = 0, msg = null; const nb = Mines.around(g.w, g.h), goal = g.w * g.h - g.m;
+  const canvas = h('canvas', { tabindex: '0', role: 'application', 'aria-label': `Minesweeper board, ${g.w} by ${g.h}. Arrow keys move, Enter digs, F flags.` }), under = h('div', { class: 'under' }), mEl = h('span', {}), tEl = h('span', {}), mBox = h('div', { class: 'lcd', role: 'img' }, icon('flag'), mEl), tBox = h('div', { class: 'lcd', role: 'img' }, tEl);
+  const title = L ? L.name : g.kind === 'daily' ? toDate(g.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : spec(g.level).name;
+  const main = h('main', { class: 'game' + (set().hand === 'left' ? ' left' : '') }, h('header', { class: 'top' }, h('button', { class: 'round', 'aria-label': 'Back, your game is saved', onclick: L ? learn : g.kind === 'daily' ? calendar : home }, icon('back')), mBox, h('h1', { tabindex: '-1' }, title), L ? null : tBox, h('button', { class: 'round', 'aria-label': 'Game menu', onclick: menu }, icon('gear'))), h('div', { class: 'stage' }, canvas), under);
+  show(main); lesson = L; route(L ? 'lesson' : g.kind === 'daily' ? 'daily-board' : 'play');
+  view = new BoardView(canvas, { theme: () => theme, settings: set, onTap: i => { if (g.over) return; if (set().input === 'aim') { view.sel = view.sel === i ? -1 : i; feel.buzz('light'); view.draw(); draw(); } else act(i, mode); }, onHold: (i, flag, key) => { if (g.over) return; if (key === 'dig') act(i, 'dig'); else act(i, flag || g.state[i] === 1 ? 'flag' : mode === 'dig' ? 'flag' : 'dig'); }, onZoomIn: () => { if (!prog.data.learned.zoom) { prog.data.learned.zoom = 1; prog.touch(); toast('Zoomed in so you hit the right square. Now tap it.'); } } });
+  // Time only runs while the board is actually in front of you.
+  const started = () => g.mines && g.clicks > 0, now = () => g.t + (since ? performance.now() - since : 0);
+  const stop = () => { if (since) { g.t = now(); since = 0; } clearTimeout(tick); };
+  const run = () => { if (L || since || g.over || !started() || document.hidden || sheets) return; since = performance.now(); beat(); };
+  const beat = () => { time(); clearTimeout(tick); if (since && set().clock) tick = setTimeout(beat, 1005 - now() % 1000); };
+  const time = () => { const t = clock(now()); tEl.innerHTML = led(t); tBox.setAttribute('aria-label', 'Time ' + t); tBox.style.visibility = set().clock || g.over ? '' : 'hidden'; };
+  const save = () => { if (L) return; if (since) { const n = performance.now(); g.t += n - since; since = n; } live.touch(); };
+  const vis = () => { if (document.hidden) { stop(); if (!L) { live.touch(); live.flush(); prog.flush(); } } else run(); }, out = () => { stop(); if (!L) { live.touch(); live.flush(); } };
+  document.addEventListener('visibilitychange', vis); addEventListener('pagehide', out); const saver = setInterval(() => { if (since) save(); }, 15000);
+  leave = () => { out(); clearInterval(saver); document.removeEventListener('visibilitychange', vis); removeEventListener('pagehide', out); };
+  const flags = () => g.state.reduce((n, s) => n + (s === 2), 0), openCount = () => g.state.reduce((n, s) => n + (s === 1), 0);
+
+  function act(i, how) {
+    msg = null; view.marks = null; const st = g.state[i];
+    if (st === 1) { chord(i); return; }
+    if (how === 'flag') { g.state[i] = st === 2 ? 0 : 2; if (!st) view.pop(i); feel.flag(!st); say(st ? 'Flag removed' : 'Flagged'); if (L) check(); save(); update(); return; }
+    if (st === 2) { feel.no(); msg = [h('strong', {}, 'That square is flagged. '), 'Take the flag off first if you want to dig there.']; update(); return; }
+    if (!g.mines) { // the board is made around the first square, so the first dig always opens space
+      const b = Mines.gen({ w: g.w, h: g.h, m: g.m, tier: g.tier, start: i, seed: g.id + Math.random() }); if (!b) { toast('That board could not be made. Try fewer mines.'); return; }
+      g.mines = [...b.mines]; g.start = i; for (const k in g.state) g.state[k] = 0;
+    }
+    dig([i], i);
+  }
+  function chord(i) {
+    const n = Mines.count(nb, g.mines, i), f = nb[i].filter(j => g.state[j] === 2).length, rest = nb[i].filter(j => g.state[j] === 0);
+    if (!n || !rest.length || !set().chord) return; if (f !== n) { feel.buzz('light'); return; } dig(rest, i);
+  }
+  function dig(list, from) {
+    const bad = list.find(i => g.mines[i]);
+    if (bad !== undefined && L) { feel.boom(); msg = [h('strong', {}, 'That one is a mine. '), 'No harm done here. Look at the numbers again, or tap Hint.']; update(); return; }
+    g.clicks++;
+    if (bad !== undefined) { const safe = Mines.safeNow(g).filter(i => g.state[i] === 0); stop(); g.over = 1; g.hit = bad; g.safe = safe; record(g, 0); window.Track?.fail(); feel.boom(); view.marks = { safe }; msg = null; live.touch(); live.flush(); view.reveal(bad); update(); say('You hit a mine'); return; }
+    const opened = []; for (const i of list) opened.push(...flood(g, i)); view.wave(opened, from); feel.dig(opened.length); run(); if (L) check(); else if (openCount() === goal) win(); else say(`${opened.length} opened`); save(); update();
+  }
+  function win() {
+    stop(); g.over = 2; g.mines.forEach((m, i) => { if (m) g.state[i] = 2; }); const b = stats(g.level).best; g.record = !g.help && !g.again && g.kind === 'play' && g.level !== 'custom' && (!b || g.t < b); g.was = b; record(g, 1); window.Track?.win();
+    if (g.kind === 'daily' && !prog.data.days[g.date]) prog.data.days[g.date] = { t: Math.round(g.t), help: g.help ? 1 : 0, on: g.date === dayKey() }; prog.touch(); prog.flush(); feel.win(); say('Board cleared in ' + clock(g.t));
+  }
+  function check() { const ok = L.goal === 'flag' ? g.mines.every((m, i) => (g.state[i] === 2) === !!m) : L.goal ? L.goal.every(i => g.state[i] === 1) : openCount() === goal; if (ok && !g.over) { g.over = 2; if (L.goal !== 'flag' && !L.goal) g.mines.forEach((m, i) => { if (m) g.state[i] = 2; }); prog.data.learned[L.id] = 1; prog.touch(); window.Track?.win(); feel.win(); } }
+  function takeBack() { g.state[g.hit] = 2; g.over = 0; g.hit = -1; g.help = 1; g.backs = (g.backs || 0) + 1; g.safe = null; view.marks = null; record(g, -1); msg = [h('strong', {}, 'Taken back. '), 'The mine is flagged. This game can still be won, but not as a best time.']; run(); save(); live.flush(); update(); }
+  function help() {
+    if (g.over) return; if (!g.mines) { msg = ['Dig anywhere to start. ', h('strong', {}, 'The first square is always safe.')]; return update(); }
+    const d = Mines.hint(g); if (!d) return; if (!L) { g.help = 1; g.hints = (g.hints || 0) + 1; } window.Track?.hint(); feel.hint(); view.marks = d.wrong ? { mines: d.wrong } : { why: d.why, safe: d.safe, mines: d.safe.length ? [] : d.mines }; msg = explain(g, d); const t = d.wrong?.[0] ?? d.safe[0] ?? d.mines[0]; view.reveal(t); save(); update();
+  }
+  function menu() {
+    stop(); sheets++; const back = () => { sheets--; if (view) { main.classList.toggle('left', set().hand === 'left'); time(); run(); draw(); } };
+    if (L) return settings(back);
+    let next = null; sheet('Paused', close => [h('button', { class: 'main big', onclick: () => close() }, 'Keep playing'), h('div', { class: 'pair' }, h('button', { class: 'quiet', disabled: !g.mines || !g.clicks, onclick: () => { next = again; close(); } }, 'Start this board over'), g.kind === 'play' && h('button', { class: 'quiet', onclick: () => { next = levels; close(); } }, 'New board')), h('ul', { class: 'rows' }, h('li', {}, h('button', { onclick: () => { next = 'set'; close(); } }, h('b', {}, 'Settings'), icon('next'))), h('li', {}, h('button', { onclick: () => { next = 'home'; close(); } }, h('b', {}, 'Save and leave'), icon('next'))))], () => { if (next === 'set') return settings(back); back(); if (next === 'home') home(); else next?.(); });
+  }
+  function again() { const o = { ...g, id: newId(), state: Array(g.w * g.h).fill(0), t: 0, clicks: 0, help: 0, hints: 0, backs: 0, over: 0, hit: -1, safe: null, again: g.kind === 'daily' ? g.again : 1 }; flood(o, o.start); live.data[g.kind] = o; live.touch(); play(o); }
+  const key = (cls, text, ic, f, extra) => h('button', { class: cls, onclick: f, ...extra }, icon(ic), text);
+  function draw() {
+    const left = g.m - flags(); mEl.innerHTML = led(String(left)); mBox.setAttribute('aria-label', `${left} mines left`); time(); under.replaceChildren(...foot().filter(Boolean));
+  }
+  function update() { view.draw(); draw(); }
+  function foot() {
+    if (g.over && L) { const k = LESSONS.indexOf(L), nx = LESSONS[k + 1]; return [h('p', { class: 'note done' }, h('strong', {}, L.end || 'Got it'), L.after || ''), nx ? h('button', { class: 'main big', onclick: () => teach(nx) }, 'Next: ' + nx.name) : h('button', { class: 'main big', onclick: () => begin('easy') }, 'Play an Easy board')]; }
+    if (g.over === 1) { const n = g.safe?.length || 0; return [h('p', { class: 'note done' }, h('strong', {}, 'That was a mine'), n ? `${n === 1 ? 'One square was' : `${n} squares were`} provably safe, marked in green.` : 'A flag was in the wrong place.'), h('div', { class: 'pair' }, h('button', { class: 'quiet big', onclick: takeBack }, 'Take it back'), h('button', { class: 'main big', onclick: () => g.kind === 'daily' ? again() : newGame(g.level) }, g.kind === 'daily' ? 'Try again' : 'New game')), h('div', { class: 'tools' }, g.kind === 'play' && h('button', { onclick: again }, 'Same board'), g.kind === 'play' && h('button', { onclick: levels }, 'Change level'), h('span', { class: 'gap' }), h('button', { 'aria-label': 'Fit board or zoom in', onclick: () => view.fit() }, icon('fit')))]; }
+    if (g.over === 2) {
+      const n = (v, one) => v ? `${v} ${one}${v > 1 ? 's' : ''}` : '', used = [n(g.hints, 'hint'), n(g.backs, 'take back')].filter(Boolean).join(' and ') || 'some help', timed = g.kind === 'play' && g.level !== 'custom';
+      const extra = g.again ? 'Cleared on a repeat, so not counted.' : g.help ? `Cleared with ${used}. ${!timed ? '' : g.was ? `Your best without help is ${clock(g.was)}.` : 'Clear one without help to set a best time.'}` : g.record ? (g.was ? `New best. It was ${clock(g.was)}.` : 'Your first best time.') : timed && g.was ? `Your best is ${clock(g.was)}.` : g.kind === 'daily' && g.date === dayKey() ? `${dayStreak()} day streak.` : 'Cleared without help.';
+      return [h('p', { class: 'note done' }, h('strong', {}, clock(g.t)), extra), h('div', { class: 'pair' }, g.kind === 'daily' ? h('button', { class: 'quiet big', onclick: () => navigator.clipboard?.writeText(`Breezy Dot Minesweeper, ${longDay(g.date)}: cleared in ${clock(g.t)}${g.help ? ' with help' : ''}`).then(() => toast('Result copied'), () => toast('Copying is blocked here')) }, 'Copy result') : h('button', { class: 'quiet big', onclick: levels }, 'Change level'), h('button', { class: 'main big', onclick: () => g.kind === 'daily' ? calendar() : newGame(g.level) }, g.kind === 'daily' ? 'More days' : 'New game'))];
+    }
+    const aim = set().input === 'aim', s = view.sel, st = s < 0 ? -1 : g.state[s], text = msg || (L ? L.text : !g.mines ? 'Dig anywhere. The first square is always safe.' : aim && s < 0 ? 'Tap a square to choose it, then use a button.' : null);
+    return [h('p', { class: 'note', role: 'status' }, text || ''), h('div', { class: 'tools' }, h('button', { onclick: help }, icon('hint'), 'Hint'), h('span', { class: 'gap' }), h('button', { 'aria-label': 'Zoom out', onclick: () => view.step(1 / 1.3) }, icon('minus')), h('button', { 'aria-label': 'Fit board or zoom in', onclick: () => view.fit() }, icon('fit')), h('button', { 'aria-label': 'Zoom in', onclick: () => view.step(1.3) }, icon('plus'))),
+      aim ? h('div', { class: 'keys aim' }, key('', st === 1 ? 'Open around' : 'Dig', 'dig', () => use('dig'), { disabled: s < 0 || st === 2 }), key('', st === 2 ? 'Unflag' : 'Flag', 'flag', () => use('flag'), { disabled: s < 0 || st === 1 }))
+        : h('div', { class: 'keys', role: 'group', 'aria-label': 'What a tap does' }, key('', 'Dig', 'dig', () => pick('dig'), { 'aria-pressed': String(mode === 'dig') }), key('', 'Flag', 'flag', () => pick('flag'), { 'aria-pressed': String(mode === 'flag') }))];
+  }
+  function pick(m) { mode = m; feel.buzz('light'); draw(); }
+  function use(m) { const s = view.sel; if (s < 0) return; view.sel = -1; act(s, m); draw(); }
+  if (L) g.start = -1; view.show(g); draw(); run(); document.fonts?.load('700 20px Familjen').then(() => view?.draw()).catch(() => {});
+}
+/** Say why, in words that match what is highlighted. */
+function explain(g, d) {
+  const nb = Mines.around(g.w, g.h), v = i => Mines.count(nb, g.mines, i), S = t => h('strong', {}, t), many = (l, a, b) => l.length === 1 ? a : b;
+  if (d.wrong) return [S('This flag is in the wrong place. '), 'Take it off before going on.'];
+  const res = d.safe.length ? S(many(d.safe, 'The green square is safe.', 'The green squares are safe.')) : S(many(d.mines, 'The red square is a mine.', 'The red squares are mines.'));
+  if (d.tier === 1) return [d.safe.length ? `This ${v(d.why[0])} already touches ${v(d.why[0]) === 1 ? 'its mine' : `all ${v(d.why[0])} of its mines`}. ` : `This ${v(d.why[0])} has only just enough covered squares left. `, res];
+  if (d.tier === 2) return [`Compare the ${v(d.why[0])} and the ${v(d.why[1])}. They share squares, and what is left over can go only one way. `, res];
+  if (d.tier === 4) return [d.rest === 0 ? 'Every mine is already found. ' : `Count what is left: ${d.rest} ${d.rest === 1 ? 'mine' : 'mines'}. Only one arrangement uses exactly that many. `, res];
+  return ['Try each way to place mines beside these numbers. Every way that works agrees. ', res];
+}
+
+/* ---------- How to play ---------- */
+// o open, . covered and safe, * covered mine, F flagged mine
+const LESSONS = [
+  { id: 'dig', name: 'Digging', sum: 'Open every square that is not a mine', map: ['.....', '.....', '.....', '.....', '....*'], text: 'Tap a square to dig. Empty areas open by themselves. Clear everything except the one mine.', after: 'You win by opening every safe square.' },
+  { id: 'num', name: 'Numbers', sum: 'What the numbers count', map: ['ooo..', 'ooo*.', 'ooooo', 'ooooo'], text: 'A number says how many mines touch it, corners included. Every 1 here touches the same mine. Dig the three safe squares.', after: 'If a number has one covered square left, you know what is under it.' },
+  { id: 'flag', name: 'Flags', sum: 'Mark mines so you can’t dig them', goal: 'flag', map: ['ooooo', 'o*ooo', 'ooo*o', 'ooooo'], text: 'Press Flag, then tap a mine to mark it. Or press and hold a square. Flag both mines.', after: 'A flagged square can’t be dug by accident.' },
+  { id: 'chord', name: 'Quick clear', sum: 'Open many squares with one tap', map: ['ooooo', 'oF...', 'o....', 'o....'], text: 'When a number already has all its flags, tap the number. Everything else around it opens. Try the top row.', after: 'This is the fastest way to clear a board.' },
+  { id: 'wall', name: 'The 1-1 pattern', sum: 'Two 1s beside a wall', goal: [2], map: ['.*..*', 'ooooo', 'ooooo'], text: 'The first 1 at the wall has its mine in the first two squares. The next 1 shares that mine, so the third square is safe. Dig it.', after: 'Look for two 1s starting at a wall or an open edge.' },
+  { id: 'one21', name: 'The 1-2-1 pattern', sum: 'A shape worth remembering', map: ['.*.*.', 'ooooo', 'ooooo'], text: 'With 1-2-1 along a wall, the mines are always beside the two 1s. The square above the 2 is safe. Clear the rest.', after: 'You’ll see this one in almost every game.' },
+  { id: 'count', name: 'Counting mines', sum: 'Finish a board with the mine counter', map: ['ooooo', 'ooo**', 'ooo*.'], text: 'The counter at the top says how many mines are left. Three squares must be mines, and there are only 3. So the corner is safe.', after: 'That is everything you need. No board here ever needs a guess.' },
+];
+function lessonGame(L) { const w = L.map[0].length, s = L.map.join(''), mines = [...s].map(c => +(c === '*' || c === 'F')); return { id: L.id, kind: 'lesson', w, h: L.map.length, m: mines.reduce((a, b) => a + b, 0), mines, state: [...s].map(c => c === 'o' ? 1 : c === 'F' ? 2 : 0), start: -1, t: 0, clicks: 0, help: 0, over: 0, hit: -1 }; }
+const teach = L => play(lessonGame(L), L);
+function learn() { show(h('main', { class: 'page' }, bar('How to play'), h('p', { class: 'lead' }, 'Seven tiny boards. You can’t lose any of them.'), h('ul', { class: 'rows' }, LESSONS.map(L => h('li', {}, h('button', { onclick: () => teach(L) }, h('b', {}, L.name, h('small', {}, L.sum)), prog.data.learned[L.id] ? icon('check') : icon('next'))))), h('p', { class: 'dim' }, 'Stuck in a real game? Hint shows the next safe step and explains why.'))); route('learn'); }
+
+/* ---------- Daily boards ---------- */
+function calendar(at) {
+  const now = new Date(), m = at instanceof Date ? at : new Date(now.getFullYear(), now.getMonth(), 1), today = dayKey(), first = new Date(m.getFullYear(), m.getMonth(), 1).getDay(), n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), days = prog.data.days, d = Mines.daily(today), cur = live.data.daily, going = cur && !cur.over && cur.date === today;
+  const move = k => calendar(new Date(m.getFullYear(), m.getMonth() + k, 1)), isNow = m.getFullYear() === now.getFullYear() && m.getMonth() === now.getMonth(), oldest = m.getFullYear() === 2026 && m.getMonth() === 0;
+  show(h('main', { class: 'page' }, bar('Daily board'), h('div', { class: 'nums' }, h('div', {}, h('b', {}, dayStreak()), h('span', {}, 'day streak')), h('div', {}, h('b', {}, Object.keys(days).length), h('span', {}, 'boards done')), h('div', {}, h('b', {}, days[today] ? clock(days[today].t) : 'Open'), h('span', {}, 'today'))),
+    h('button', { class: 'main big', onclick: () => startDaily(today) }, days[today] ? 'Play today again' : going ? 'Continue today' : `Play today, ${size(d)}`),
+    h('section', {}, h('div', { class: 'month' }, h('button', { class: 'round', 'aria-label': 'Earlier month', disabled: oldest, onclick: () => move(-1) }, icon('back')), h('h2', {}, m.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })), h('button', { class: 'round', 'aria-label': 'Later month', disabled: isNow, onclick: () => move(1) }, icon('next'))),
+      h('div', { class: 'week', 'aria-hidden': 'true' }, [...'SMTWTFS'].map(c => h('span', {}, c))),
+      h('div', { class: 'days' }, Array.from({ length: first }, () => h('span')), Array.from({ length: n }, (_, i) => { const k = dayKey(new Date(m.getFullYear(), m.getMonth(), i + 1)), r = days[k]; return h('button', { class: `${r ? r.on ? 'won' : 'late' : ''} ${k === today ? 'today' : ''}`, disabled: k > today, 'aria-label': `${longDay(k)}${r ? ', done' : ''}`, onclick: () => startDaily(k) }, i + 1); }))),
+    h('p', { class: 'dim' }, 'Everyone gets the same board. Mondays are small and Sundays are big. Missed days stay open but don’t add to the streak.'))); route('daily');
+}
+
+/* ---------- Statistics ---------- */
+function figures(lv = prog.data.level) {
+  const s = stats(lv), name = id => id === 'daily' ? 'Daily' : spec(id).name, last = s.l.slice(-24), max = Math.max(1, ...last.filter(r => r[1]).map(r => r[2])), all = ORDER.map(games).flat();
+  const fig = (v, t) => h('div', {}, h('b', {}, v), h('span', {}, t));
+  show(h('main', { class: 'page' }, bar('Statistics'), h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Level', style: 'flex-wrap:wrap' }, ORDER.map(id => h('label', {}, h('input', { type: 'radio', name: 'lv', id: 'lv-' + id, checked: id === lv, onchange: () => { figures(id); document.getElementById('lv-' + id)?.focus(); } }), h('span', {}, name(id))))),
+    s.played ? h('div', { class: 'nums' }, fig(s.best ? clock(s.best) : 'None', 'best time'), fig(s.avg ? clock(s.avg) : 'None', 'average time'), fig(s.rate + '%', 'games won'), fig(N(s.won), `won of ${N(s.played)}`), fig(s.run, 'wins in a row'), fig(s.longest, 'longest run')) : h('p', { class: 'lead' }, `No finished ${name(lv)} games yet. Your times and streaks will show here.`),
+    s.played > 1 && h('section', {}, h('h2', {}, 'Recent games'), h('div', { class: 'runs', role: 'img', 'aria-label': `Last ${last.length} games, ${last.filter(r => r[1]).length} won` }, last.map(r => h('i', { class: r[1] ? r[2] === s.best && !r[3] ? 'b' : '' : 'l', style: `height:${r[1] ? Math.max(8, r[2] / max * 100) : 8}%` }))), h('p', { class: 'dim', style: 'font-size:15px;margin-top:6px' }, 'Bar height is the time taken. Shorter is faster, yellow is your best, and an outline is a loss.')),
+    all.length > 0 && h('p', { class: 'dim' }, `${N(all.length)} games finished in total, ${clock(all.reduce((a, r) => a + r[2], 0))} played.`))); route('stats');
+}
+
+/* ---------- Settings ---------- */
+function settings(onclose) {
+  const s = set(), sw = (k, t, sub, off) => h('label', { class: 'switch' }, h('span', {}, h('b', {}, t), sub && h('small', {}, sub)), h('input', { type: 'checkbox', id: 's-' + k, checked: s[k] && !off, disabled: off, onchange: e => { s[k] = e.target.checked; prog.touch(); dress(); if (k === 'haptics') feel.buzz('heavy'); if (k === 'sound') feel.dig(6); } }));
+  const pick = (k, label, opts) => h('div', { class: 'slide', style: 'gap:6px' }, h('span', { id: 'l-' + k }, label), h('div', { class: 'seg', role: 'radiogroup', 'aria-labelledby': 'l-' + k, style: 'grid-column:1/-1' }, opts.map(([v, t]) => h('label', {}, h('input', { type: 'radio', name: k, id: `s-${k}-${v}`, checked: s[k] === v, onchange: () => { s[k] = v; prog.touch(); feel.buzz('light'); if (view) view.sel = -1; } }), h('span', {}, t)))));
+  const swatch = id => { const c = h('canvas', { width: '180', height: '120' }), T = THEMES[id], x = c.getContext('2d'); [['covered'], ['open', 1], ['flag'], ['open', 2], ['covered'], ['open', 3]].forEach(([k, n], i) => paint(x, T, (i % 3) * 60, Math.floor(i / 3) * 60, 60, 60, k, n)); return h('label', {}, h('input', { type: 'radio', name: 'theme', id: 's-theme-' + id, checked: s.theme === id, onchange: () => { s.theme = id; prog.touch(); dress(); auto.checked = false; } }), c, T.name); };
+  const auto = h('input', { type: 'checkbox', id: 's-auto', checked: s.theme === 'auto', onchange: e => { s.theme = e.target.checked ? 'auto' : Object.keys(THEMES).find(k => THEMES[k] === theme); prog.touch(); dress(); document.querySelectorAll('[name=theme]').forEach(i => (i.checked = i.id === 's-theme-' + s.theme)); } });
+  const code = h('input', { id: 'code', inputmode: 'numeric', maxlength: '7', placeholder: '000 000', autocomplete: 'off' });
+  const maker = h('div', { class: 'maker', role: 'img', 'aria-label': 'Made by breezydot' }); maker.innerHTML = document.getElementById('logo').innerHTML;
+  sheet('Settings', close => {
+    // Common switches here, everything else on a page named for what it holds. Same layout in every Breezy Dot game.
+    const body = h('div', { class: 'stack' }); let from = '';
+    const turn = (title, items, sub) => {
+      body.replaceChildren(...items.filter(Boolean)); const head = body.closest('.sheet-in')?.querySelector('header'); if (!head) return;
+      head.querySelector('.back')?.remove(); head.querySelector('h2').textContent = title; if (sub) head.prepend(h('button', { class: 'round back', 'aria-label': 'Back to settings', onclick: () => main() }, icon('back')));
+      body.closest('dialog').scrollTop = 0; sub ? head.querySelector('.back').focus() : document.getElementById(from)?.focus();
+    };
+    const open = (id, title, items, note) => h('li', {}, h('button', { id, onclick: () => { from = id; turn(title, items(), true); } }, h('b', {}, title), note ? h('span', {}, note) : icon('next')));
+    const main = () => turn('Settings', [sw('sound', 'Sound'), sw('haptics', 'Vibration', canBuzz() ? '' : 'This browser can’t vibrate', !canBuzz()), sw('clock', 'Show the timer'), window.Track?.on && h('label', { class: 'switch' }, h('span', {}, h('b', {}, 'Share play data'), h('small', {}, 'Anonymous. It shows us which levels are too hard')), h('input', { type: 'checkbox', id: 's-track', checked: window.Track.agreed, onchange: e => window.Track.agree(e.target.checked) })),
+      h('ul', { class: 'rows links' }, h('li', {}, h('button', { onclick: () => { close(); setTimeout(learn, 60); } }, h('b', {}, 'How to play'), icon('next'))), open('to-theme', 'Theme', themes, s.theme === 'auto' ? 'Automatic' : THEMES[s.theme].name), open('to-controls', 'Controls', controls), open('to-access', 'Accessibility', access), open('to-progress', 'Progress', progress), open('to-privacy', 'Privacy policy', privacy)), maker]);
+    const themes = () => { auto.checked = s.theme === 'auto'; return [h('div', { class: 'looks' }, Object.keys(THEMES).map(swatch)), h('label', { class: 'switch' }, h('b', {}, 'Match my phone’s light or dark mode'), auto)]; };
+    const controls = () => [pick('input', 'When I tap a square', [['tap', 'Act right away'], ['aim', 'Choose, then act']]), pick('hand', 'Playing hand', [['left', 'Left'], ['right', 'Right']]), sw('hold', 'Press and hold to flag'), sw('chord', 'Tap a number to open around it', 'Only when all its flags are placed')];
+    const access = () => [sw('motion', 'Animation', 'Turn off for a still screen'), h('p', {}, 'There is a high contrast look on the Theme page.')];
+    const privacy = () => { const d = document.createElement('div'); d.className = 'policy'; d.style.cssText = 'text-align:left;line-height:1.5;user-select:text;-webkit-user-select:text'; d.innerHTML = "<p>Effective December 29, 2026. Published by Breezydot.<\/p><p>Breezy Dot Minesweeper has no accounts and no ads. It sends us anonymous play data so we can see which levels are too hard and fix what breaks. We never sell it, and you can turn it off.<\/p><h3>The play data we collect<\/h3><p>When you play, the game may send us:<\/p><ul><li>what you played, and whether you finished it, with the number of tries, hints and stars and the minutes played<\/li><li>how often you come back, and how often you use a share button<\/li><li>the kind of device (phone, tablet or computer), its language and the version of the game<\/li><li>whether you play in the app or on a website, and which link or site brought you to the website<\/li><li>a short message about what went wrong, if the game has an error<\/li><li>a random number made up on your device, so we can tell that two visits came from the same player<\/li><\/ul><p>It does not include your name, email address, contacts, location or anything you type. We use it only to understand and improve our games. We do not use it for ads, and we do not follow you across other apps or websites.<\/p><h3>Turning it off<\/h3><p>Open Settings in the game and switch off Share play data. The game then stops sending play data and deletes the random number from your device. If your device is set to a time zone in Europe, Share play data is off until you switch it on.<\/p><h3>Who handles it<\/h3><p>We keep play data in a private Google Sheet, so Google stores it for us. As with any internet connection, Google receives your internet (IP) address when data is sent. We do not see it or keep it.<\/p><h3>How long we keep it<\/h3><p>We keep play data for as long as it helps us improve our games. Because it has no name attached, we usually cannot tell which plays are yours. If you have a question about it, email us.<\/p><h3>What stays with you<\/h3><p>Your settings, unfinished boards, times and results are stored on your device. They may be included in the device backups you make through Apple. We cannot see them.<\/p><h3>If you play inside Claude<\/h3><p>Versions opened inside Claude do not send play data. They may save a private copy of your progress to your Claude account. If you make a code to move your progress, a copy is kept online under that code, and anyone who enters the code gets a copy.<\/p><h3>Deleting your progress<\/h3><p>Open Settings in the game, then Progress, then Erase progress. Deleting the app also deletes its data from the device.<\/p><h3>Children<\/h3><p>The game never asks for a child’s name, age or contact details. Play data from children is the same anonymous data described above, and a parent can turn it off in Settings.<\/p><h3>If you email us<\/h3><p>We see your email address and what you write, and use them only to reply to you.<\/p><h3>Changes<\/h3><p>If a later version changes any of this, we will update this page before that version is released.<\/p><h3>Contact<\/h3><p><a href=\"mailto:breezydotgames@gmail.com\">breezydotgames@gmail.com<\/a><\/p>"; d.querySelectorAll('h3').forEach(e => (e.style.margin = '20px 0 4px')); d.querySelectorAll('p,ul').forEach(e => (e.style.margin = '0 0 10px')); d.querySelectorAll('ul').forEach(e => (e.style.cssText += 'padding-left:20px;list-style:disc')); d.querySelectorAll('li').forEach(e => (e.style.cssText = 'display:list-item;margin:0 0 6px')); return [d]; };
+    const progress = () => [h('p', {}, store.temporary || prog.failed ? 'This browser isn’t letting the game save on this device.' : 'Saved on this device after every move.'),
+      ...(codes.ready() ? [h('h3', {}, 'Move it to another phone'), h('label', { class: 'field' }, h('span', {}, 'Enter a code'), code), (() => { const p = h('p', { class: 'mycode', 'aria-live': 'polite' }); codes.help(p); return p; })(),
+      h('button', { class: 'quiet', id: 'add-code', onclick: async e => { const b = e.currentTarget; b.disabled = true; try { unpack(await codes.take(code.value)); close(); toast('Progress added to this device.'); if (!view) home(); } catch (x) { toast(x.message || 'That did not work. Try again.'); } b.disabled = false; } }, 'Add progress')] : []),
+      h('button', { class: 'warn erase', onclick: e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to erase everything'; return; } codes.forget(); const k = prog.data.epoch + 1; prog.data = fill({ v: 1, epoch: k, at: Date.now(), settings: s }, prog.defaults); live.data = fill({ v: 1, at: Date.now() }, live.defaults); leave = null; prog.flush(); live.flush(); view?.destroy(); view = null; close(); home(); toast('Progress erased.'); } }, 'Erase progress')];
+    main(); return body;
+  }, () => { onclose?.(); if (!view && document.querySelector('.home')) home(); });
+}
+/* ---------- Moving and merging progress ---------- */
+const pack = () => btoa(unescape(encodeURIComponent(JSON.stringify({ p: prog.data, l: live.data }))));
+const codes = deviceCodes('minesweeper', pack);
+function unpack(code) { const o = JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if (!isObj(o?.p) || o.p.v !== 1) throw 0; o.p.epoch = prog.data.epoch; merge(o); }
+function merge(o) { // joins two copies, so games finished on either one are kept
+  const a = prog.data, b = fill(o.p, prog.defaults), nb = b.at > a.at, hi = nb ? b : a, lo = nb ? a : b;
+  if (b.epoch > a.epoch) prog.data = b; else if (b.epoch === a.epoch) { prog.data = { ...hi, log: { ...lo.log, ...hi.log }, days: { ...lo.days, ...hi.days }, learned: { ...lo.learned, ...hi.learned } }; }
+  if (b.epoch < a.epoch) return; if (isObj(o.l)) { const l = fill(o.l, live.defaults); for (const k of ['play', 'daily']) if (l[k]?.state && !l[k].over && !(prog.data.log[l[k].id]?.[1] >= 0) && (!live.data[k] || l.at > live.data.at)) live.data[k] = l[k]; }
+  prog.flush(); live.flush(); dress();
+}
+/** On claude.ai a private copy follows the signed-in person. Anywhere else this does nothing. */
+async function cloud() {
+  try {
+    const c = window.claude; if (!c?.use) return; const [db, user] = await Promise.all([c.use('db'), c.use('user')]), me = db && user && await user.id(); if (!me) return;
+    const doc = db.doc(`data/users/${me}/mines`), snap = await doc.get(); if (snap.metadata?.fromCache) return; let last = '', busy = false, timer = 0;
+    if (snap.exists) { last = snap.data().save; const o = JSON.parse(last), before = JSON.stringify(prog.data.log) + JSON.stringify(prog.data.days) + !!live.data.play; if (view) o.l = null; merge(o); if (document.querySelector('.home') && !document.querySelector('dialog') && before !== JSON.stringify(prog.data.log) + JSON.stringify(prog.data.days) + !!live.data.play) home(); }
+    const push = async () => { clearTimeout(timer); timer = 0; const next = JSON.stringify({ p: prog.data, l: live.data }); if (busy || next === last) return; busy = true; try { await doc.set({ save: next, at: Date.now() }); last = next; } catch { /* the copy on this device is safe */ } busy = false; };
+    const later = () => { timer ||= setTimeout(push, 20000); }; prog.watchers.add(later); live.watchers.add(later); later(); document.addEventListener('visibilitychange', () => { if (document.hidden) push(); });
+  } catch { /* play on without it */ }
+}
+/* ---------- Start ---------- */
+const go = () => { const r = location.hash.slice(1), p = live.data.play, d = live.data.daily; document.querySelectorAll('dialog').forEach(x => x.close()); if (r === 'play' && p && !p.over) resume(p); else if (r === 'daily-board' && d && !d.over) play(d); else if (r === 'daily') calendar(); else if (r === 'stats') figures(); else if (r === 'learn' || r === 'lesson') learn(); else home(); };
+addEventListener('popstate', go); addEventListener('hashchange', () => { /* popstate already handled it */ });
+addEventListener('error', () => { try { live.flush(); prog.flush(); } catch { /* nothing more to do */ } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { prog.flush(); live.flush(); } }); addEventListener('pagehide', () => { prog.flush(); live.flush(); });
+function boot(kept) {
+  if (kept?.p && (store.temporary || !prog.data.at)) { try { prog.data = fill(kept.p, prog.defaults); live.data = fill(kept.l, live.defaults); } catch { /* start from what is stored */ } }
+  dress(); go(); cloud(); try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch { /* optional */ }
+}
+const hot = window.claude?.hot; try { hot?.snapshot(() => ({ p: prog.data, l: live.data })); } catch { /* optional */ }
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 import os,html
 R='/home/claude/breezydotgames.github.io/'
 S='Coming soon to iPhone and iPad'
+T='Six free games from Breezydot you can play right here: Dots and Boxes, Minesweeper, Too Many Birds, Almost Across, Lights Apart and Quiet After Ten. Nothing to install, no ads and no account.'
 G=[
  dict(id='dots',d='dotsandboxes',n='Dots and Boxes',ph=('play','home'),root=1,ink='#2B2130',sky='#C4DCCB',
   one='The pen and paper classic. Draw a line, close a box, go again.',
@@ -46,18 +47,18 @@ def head(t,desc,up='',og='img/share.jpg',extra=''):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(t)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://breezydotgames.github.io/{og}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{up}icon.svg"><link rel="apple-touch-icon" href="{up}icon-180.png"><link rel="preload" href="{up}familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}site.css">{extra}</head>'''
 def join(up,page,line):
-    return f'''<section class="signup" data-join="{e(page)}"><div><h2>{line}</h2><p>Leave your email and we will write when it comes out. Nothing else.</p></div>
+    return f'''<section class="signup" data-join="{e(page)}"><div><h2>{line}</h2><p>Leave your email and we will write when the app comes out. Nothing else.</p></div>
 <form class="join" novalidate><label for="em">Email address</label><div class="ask"><input id="em" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="200" required><button type="submit">Tell me</button></div><input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="fine">Under 16? Ask a parent first. <a href="{up}privacy.html">How we use your email</a></p><p role="status"></p></form></section>
 <script type="module" src="{up}waitlist.js"></script>
 '''
-panels=''.join(f'''<a class="panel" href="{g['d']}/" data-w="{g['id']}" style="--ink:{g['ink']};--sky:{g['sky']};view-transition-name:w-{g['id']}"><img src="img/world-{g['id']}.webp" width="1600" height="1000" alt="{e(g['alt'])}"><span class="say"><h2>{g['n']}</h2><span class="one">{e(g['one'])}</span></span></a>
+panels=''.join(f'''<a class="panel" href="{g['d']}/play/" data-w="{g['id']}" style="--ink:{g['ink']};--sky:{g['sky']};view-transition-name:w-{g['id']}"><img src="img/world-{g['id']}.webp" width="1600" height="1000" alt="{e(g['alt'])}"><span class="say"><h2>{g['n']}</h2><span class="one">{e(g['one'])}</span><span class="go">Play</span></span></a>
 ''' for g in G)
 priv=''.join(f'<li><a href="{g["d"]}/privacy.html">{g["n"]}</a></li>' for g in G)
-open(R+'index.html','w').write(head('Breezydot: games for iPhone and iPad','Six small games from Breezydot: Dots and Boxes, Minesweeper, Too Many Birds, Almost Across, Lights Apart and Quiet After Ten. Coming soon to iPhone and iPad.')+f'''<body class="home">
-<header class="bar"><a class="logo" href="./"><img src="logo.svg" width="176" height="38" alt="Breezydot"></a><h1>Games for iPhone and iPad, coming soon</h1></header>
+open(R+'index.html','w').write(head('Breezydot: free games to play in your browser',T)+f'''<body class="home">
+<header class="bar"><a class="logo" href="./"><img src="logo.svg" width="176" height="38" alt="Breezydot"></a><h1>Six free games. Pick one and play.</h1></header>
 <main class="show"><canvas aria-hidden="true"></canvas>
 {panels}</main>
-{join('','Home page','Want to know when they are ready?')}<footer class="foot"><div><h2>Privacy policies</h2><ul>{priv}<li><a href="privacy.html">Website and waitlist</a></li></ul></div><div><h2>Say hello</h2><p><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></p></div></footer>
+{join('','Home page','Want them on your phone?')}<footer class="foot"><div><h2>Privacy policies</h2><ul>{priv}<li><a href="privacy.html">Website and waitlist</a></li></ul></div><div><h2>Say hello</h2><p><a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></p></div></footer>
 <script type="module">
 const show=document.querySelector('.show'),P=[...show.querySelectorAll('.panel')],touch=matchMedia('(max-width:860px), (hover:none)');
 await document.fonts?.load?.('700 20px Familjen');
@@ -83,15 +84,30 @@ for i,g in enumerate(G):
 <main>
 <section class="hero" style="view-transition-name:w-{g['id']}"><img class="still" src="../img/world-{g['id']}.webp" width="1600" height="1000" alt="{e(g['alt'])}"><canvas aria-hidden="true"></canvas>
 <a class="back" href="../">All games</a>
-<div class="title"><h1>{g['n']}</h1><p>{e(g['lead'])}</p><p class="soon">{S}</p></div></section>
+<div class="title"><h1>{g['n']}</h1><p>{e(g['lead'])}</p><a class="go" href="play/">Play now</a><p class="soon">{S}</p></div></section>
 <section class="about"><div class="wrap"><div class="phones"><img src="{im(0)}" width="640" height="1284" alt="{e(g['a'][0])}"><img src="{im(1)}" width="640" height="1284" alt="{e(g['a'][1])}"></div><dl>{facts}</dl></div></section>
 <a class="next" href="../{nx['d']}/" style="--ink:{nx['ink']};--sky:{nx['sky']}"><img src="../img/world-{nx['id']}.webp" width="1600" height="1000" alt="" loading="lazy"><span>Next game<b>{nx['n']}</b></span></a>
 </main>
-{join('../',g['n'],'Want to know when it is ready?')}<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="{g['n']}"><a href="privacy.html">Privacy policy</a>{sup}<a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
+{join('../',g['n'],'Want it on your phone?')}<footer class="foot line"><a class="logo" href="../"><img src="../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><nav aria-label="{g['n']}"><a href="privacy.html">Privacy policy</a>{sup}<a href="mailto:breezydotgames@gmail.com">breezydotgames@gmail.com</a></nav></footer>
 <script type="module">
 const el=document.querySelector('.hero');await document.fonts?.load?.('700 20px Familjen');
 const {{start}}=await import('../worlds.js'),w=start(el.querySelector('canvas'),[{{el,id:'{g['id']}',shift:.23,low:{dict(quiet='3.35',birds='3.6').get(g['id'],'3.05')}}}]);
 if(w){{el.classList.add('live');let on={'0' if g['id']=='quiet' else '1'};setTimeout(()=>w.play(0,on),500);el.addEventListener('click',e=>{{if(!e.target.closest('a'))w.play(0,on=on?0:1)}});{"el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')w.play(0,on=1)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')w.play(0,on=0)});" if g['id']=='quiet' else ''}}}
+</script>
+</body></html>
+''')
+# the page each game is played on: a slim bar, the game, and the other games underneath on a big screen
+for g in G:
+    o=G[G.index(g)+1:]+G[:G.index(g)]
+    more=''.join(f'<a href="../../{x["d"]}/play/" style="--ink:{x["ink"]};--sky:{x["sky"]}"><img src="../../img/world-{x["id"]}.webp" width="1600" height="1000" alt="" loading="lazy"><b>{x["n"]}</b></a>' for x in o)
+    os.makedirs(R+g['d']+'/play',exist_ok=True)
+    open(R+g['d']+'/play/index.html','w').write(head(f"Play {g['n']} free, by Breezydot",g['lead'],'../../',f"img/world-{g['id']}.webp")+f'''<body class="play">
+<header><a class="logo" href="../../"><img src="../../logo.svg" width="176" height="38" alt="Breezydot, all games"></a><h1>{g['n']}</h1><nav><a href="../">About</a><a class="all" href="../../">All games</a><button type="button" id="full" hidden>Full screen</button></nav></header>
+<main><iframe src="../app/" title="{g['n']}" allow="fullscreen; autoplay; vibrate; web-share; clipboard-write"></iframe></main>
+<section class="more"><h2>More games</h2><div>{more}</div></section>
+<script>
+const f=document.querySelector('iframe'),b=document.getElementById('full');f.addEventListener('load',()=>f.contentWindow.focus());
+if(document.fullscreenEnabled&&matchMedia('(min-width:861px)').matches){{b.hidden=false;b.onclick=()=>f.requestFullscreen().then(()=>f.contentWindow.focus()).catch(()=>{{}})}}
 </script>
 </body></html>
 ''')
@@ -156,5 +172,18 @@ open(R+'site.css','w').write(css[:k]+'''/* showcase */
 .pop{border:0;margin:auto 0 0;width:100%;max-width:none;padding:34px 20px max(20px,env(safe-area-inset-bottom));background:#f4eee2;color:#17130f;clip-path:polygon(0 14px,31% 3px,67% 12px,100% 0,100% 100%,0 100%)}.pop::backdrop{background:rgba(23,19,15,.6)}
 .pop h2{font-size:34px;line-height:1;letter-spacing:-.04em;margin:0 0 8px}.pop>p{margin:0 0 16px}.pop .no{display:block;width:100%;min-height:48px;font:700 18px/1 Familjen,system-ui,sans-serif;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:860px){.signup{grid-template-columns:minmax(0,1fr);padding:48px 20px}}
+/* playing */
+.go{display:inline-block;background:var(--ink,#17130f);color:var(--sky,#f4eee2);font-weight:700;font-size:19px;line-height:1;padding:15px 24px;text-decoration:none;margin-top:18px}
+@media(min-width:861px) and (hover:hover){.panel .say{display:flex;flex-direction:column;align-items:flex-start}.panel .say h2{min-height:1.96em}.panel .go{order:1;margin:0 0 18px}.panel .one{order:2}}
+.title .go{background:#E8A62E;color:#17130f;font-size:24px;padding:20px 36px;margin:10px 0 22px}.title .go:hover{background:#f4bb4c}
+.play{height:100vh;height:100dvh;background:#17130f;color:#f4eee2;display:flex;flex-direction:column}
+.play header{flex:none;width:100%;max-width:none;margin:0;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px}.play .logo img{width:128px;filter:brightness(0) invert(.95)}
+.play h1{font-size:19px;font-weight:500;margin:0;white-space:nowrap}.play nav{margin-left:auto;display:flex;align-items:center;gap:22px;white-space:nowrap}.play nav a{padding:12px 0}
+.play button{font:700 17px/1 Familjen,system-ui,sans-serif;background:#E8A62E;color:#17130f;border:0;padding:12px 18px;cursor:pointer}.play :is(a,button):focus-visible{outline:3px solid #E8A62E;outline-offset:3px}
+.play main{flex:1 0 auto;height:calc(100dvh - 60px)}.play iframe{display:block;width:100%;height:100%;border:0;background:#f4eee2}
+.more{padding:36px 24px 48px}.more h2{font-size:27px;letter-spacing:-.025em;margin:0 0 16px}.more div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.more a{position:relative;display:block;aspect-ratio:8/5;overflow:hidden;background:var(--sky);color:var(--ink);text-decoration:none}.more img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.more b{position:absolute;left:14px;top:11px;font-size:20px;line-height:1.05;letter-spacing:-.02em}.more a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+@media(min-width:861px){.play main{height:calc(100dvh - 130px)}.play{display:block}}
+@media(max-width:860px){.play{overflow:hidden;position:fixed;inset:0}.title .soon{display:none}.play header{height:48px;padding:0 14px;gap:14px}.play .logo,.play nav a:not(.all),.more{display:none}.play main{flex:1;height:auto;min-height:0}.play nav a{padding:10px 0;font-weight:700}}
 @media(prefers-reduced-motion:reduce){.panel,.one{transition:none!important}@view-transition{navigation:none}}
 ''')

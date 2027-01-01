@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Too Many Birds</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Londrina;font-weight:400;src:url(fonts/londrina-400.woff2) format('woff2');font-display:block}
+@font-face{font-family:Londrina;font-weight:900;src:url(fonts/londrina-900.woff2) format('woff2');font-display:block}
+:root{--st:env(safe-area-inset-top,0px);color-scheme:light;--ink:#2B2130;--cream:#F6EDDA;--sand:#E6DABF;--coral:#CF5B45}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--ink);font:400 20px/1.25 Londrina,'Arial Narrow',Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+h1,h2,h3,p,dl,dd{margin:0}[hidden]{display:none!important}
+#app{position:relative;height:100%;overflow:hidden;background:#A9D3CF;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.b{display:block;width:100%;min-height:58px;padding:8px 14px;font-weight:900;font-size:26px;background:linear-gradient(176deg,#fffaee 34%,var(--cream) 34.4% 72%,#e4d9bd 72.4%);clip-path:polygon(0 7%,3% 0,96% 4%,100% 12%,98.5% 92%,96% 100%,4% 97%,.8% 90%)}
+.b.go{min-height:84px;font-size:46px;color:#fff;background:linear-gradient(172deg,#DB705B 38%,var(--coral) 38.4% 72%,#BD4E39 72.4%)}
+.b.go.sm{min-height:62px;font-size:30px;margin-top:16px}.b:active,.row:active{transform:translateY(2px)}
+#menu{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(22px + var(--st)) 24px max(24px,calc(env(safe-area-inset-bottom) + 8px));pointer-events:none}#menu>*{pointer-events:auto}
+#menu h1,#mb,#score,#best,#nx,#tip{color:var(--hud,var(--ink))}
+.b small{margin-left:8px;font-weight:400;font-size:20px}.pl{width:19px;height:19px;display:inline-block;vertical-align:-3px}
+@keyframes kick{0%{transform:scale(1)}30%{transform:scale(1.13)}100%{transform:scale(1)}}.kick{animation:kick .28s ease-out;transform-origin:0 70%}
+#menu h1{font-size:clamp(46px,15.4vw,92px);white-space:nowrap;font-weight:900;line-height:.92}
+#mb{font-size:21px;margin-top:6px}
+.btns{margin-top:auto;width:100%;max-width:520px;margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.btns .go,.pick{grid-column:1/-1}.pick{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;background:#2B2130d9;color:var(--cream);text-align:center;clip-path:polygon(0 5%,99% 0,100% 96%,1% 100%)}.pick button{height:60px;display:grid;place-items:center}.pick svg{width:32px;height:32px}.pick :disabled{opacity:.25;cursor:default}.pick b{display:block;font-weight:900;font-size:25px;line-height:1.1}.pick small{font-size:17px;margin:0}
+#hud{position:absolute;inset:calc(14px + var(--st)) 16px auto;display:flex;gap:14px;align-items:flex-start;pointer-events:none}
+#mul{font-weight:900;font-size:30px;color:#fff;background:var(--coral);padding:0 9px;clip-path:polygon(0 8%,96% 0,100% 94%,5% 100%)}#mul:empty{display:none}.sc{display:flex;align-items:baseline;gap:8px}
+#score{font-weight:900;font-size:50px;line-height:.9;font-variant-numeric:tabular-nums}#best{font-size:19px;margin-top:4px}
+#nx{pointer-events:auto;padding:0 4px;margin-left:auto;text-align:center;font-size:18px;line-height:1}#nx canvas{display:block;width:54px;height:54px}
+#home{pointer-events:auto;width:48px;height:48px;padding:11px;background:var(--cream);clip-path:polygon(4% 8%,92% 0,100% 90%,10% 100%)}#home svg{display:block;width:100%;height:100%}
+#hud,#row,#menu{transition:opacity .35s}.cut #hud,.cut #row,.cut #menu,.cut #tip{opacity:0;pointer-events:none}.cut #hud *,.cut #menu *{pointer-events:none!important}
+#row{position:absolute;left:0;right:0;bottom:0;height:98px;box-sizing:border-box;display:flex;gap:10px;align-items:flex-start;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;background:#2B213038;padding:2px 12px 30px}#row::-webkit-scrollbar{display:none}
+#row button{flex:0 0 auto;width:64px;height:64px;padding:0;position:relative;touch-action:pan-x;display:grid;place-items:center}#row canvas{width:72px;max-width:none;aspect-ratio:1;margin:-4px;pointer-events:none}#row .out{opacity:.5}
+#row .star::after{content:'';position:absolute;top:4px;right:2px;width:15px;height:15px;background:#F2C230;clip-path:polygon(50% 0,63% 36%,100% 38%,71% 60%,81% 97%,50% 75%,19% 97%,29% 60%,0 38%,37% 36%)}
+@keyframes quake{0%{transform:scale(1.03) translate(0,0)}12%{transform:scale(1.03) translate(var(--q),calc(var(--q)*-.7)) rotate(.35deg)}26%{transform:scale(1.03) translate(calc(var(--q)*-.95),calc(var(--q)*.6)) rotate(-.35deg)}40%{transform:scale(1.025) translate(calc(var(--q)*.7),calc(var(--q)*.6)) rotate(.25deg)}56%{transform:scale(1.02) translate(calc(var(--q)*-.5),calc(var(--q)*-.45)) rotate(-.15deg)}74%{transform:scale(1.01) translate(calc(var(--q)*.25),calc(var(--q)*.2))}100%{transform:none}}#app.quake{animation:quake var(--qt) linear}@keyframes lure{50%{transform:scale(1.16)}}#row .lure{animation:lure 1s infinite}
+#tip{position:absolute;left:24px;right:24px;top:46%;text-align:center;font-weight:900;font-size:27px;pointer-events:none}
+dialog{border:0;color:var(--ink);background:var(--cream);width:min(100%,480px);max-width:none;max-height:90%;margin:auto auto 0;padding:0;overflow:auto;overscroll-behavior:contain;clip-path:polygon(0 13px,31% 3px,67% 11px,100% 0,100% 100%,0 100%)}
+dialog:focus{outline:0}dialog .grab{position:sticky;top:0;z-index:2;height:0;pointer-events:none}dialog .grab::before{content:'';display:block;width:52px;height:6px;margin:0 auto;transform:translateY(17px);background:var(--ink);opacity:.28;clip-path:polygon(0 12%,97% 0,100% 88%,3% 100%)}dialog.back{transition:transform .22s ease-out}dialog.back::backdrop{transition:opacity .22s}dialog::backdrop{background:#2b213099}
+.in{padding:28px 18px max(28px,calc(env(safe-area-inset-bottom) + 12px))}
+.in h2{font-weight:900;font-size:42px;line-height:1}.in h3{font-weight:900;font-size:24px;margin:20px 0 6px}.in>p{margin:8px 0 14px}
+.set{display:grid;gap:8px;margin:14px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:6px 16px;background:var(--sand);text-align:left;font-size:23px;clip-path:polygon(0 4%,99.3% 0,100% 95%,.7% 100%)}
+.row small{display:block;font-size:17px}.row i{flex:none;width:58px;height:32px;padding:4px;background:#A99C84;transition:background .15s}.row i::before{content:'';display:block;width:24px;height:24px;background:var(--cream);transition:transform .15s}.row[aria-checked=true] i{background:#4F7B45}.row[aria-checked=true] i::before{transform:translateX(26px)}
+.row.mid{justify-content:center;margin-top:10px}.erase{color:#A43A26}
+.in ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}.in b{font-weight:900}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.book h3{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 0}.book h3 small{font-weight:400;font-size:17px}.book button{padding:4px 2px 8px;background:var(--sand);line-height:1.1;display:grid;justify-items:center;align-content:start;min-height:122px}.book canvas{width:76px;height:76px}.book b{font-size:18px}.book small{font-size:16px}.book :disabled{opacity:.55;cursor:default}
+.book em{display:flex;gap:1px}.book em svg{width:16px;height:16px}
+.goals{display:grid;gap:10px}.goals>div{background:var(--sand);padding:10px 14px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}.goals i{flex:0 0 100%;height:10px;background:#CDBF9F;margin-top:6px}.goals u{display:block;height:100%;background:var(--coral)}.goals .done u{background:#4F7B45}.in .ft{margin:12px 0}
+.lucky,.fin{display:flex;align-items:center;gap:12px;background:var(--sand);padding:6px 14px 6px 6px}.lucky canvas,.fin canvas{width:84px;height:84px;flex:none}
+.end{text-align:center;margin:10px 0 16px}.end b{display:block;font-size:84px;line-height:1}.end p{font-size:24px}.end canvas{width:120px;height:120px;margin:4px 0 -4px}
+.fin{margin-bottom:10px}
+.looks canvas{width:120px}.looks em{display:flex}.looks em svg{width:16px;height:16px}.one{display:block;width:190px;height:190px;margin:0 auto}.big{display:block;width:auto;max-width:100%;max-height:56vh;height:auto;margin-inline:auto!important;margin:14px 0 6px}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scenes button{padding:0 0 8px;background:var(--sand);display:grid;justify-items:center;line-height:1.15}.scenes canvas{width:100%;height:auto;display:block}.scenes b{font-size:21px;margin-top:6px}.scenes small{font-size:17px}.scenes [aria-pressed=true]{outline:3px solid var(--ink)}.scenes :disabled{cursor:default}.scenes :disabled canvas{opacity:.55}
+dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px solid var(--sand)}dd{font-weight:900;font-variant-numeric:tabular-nums}
+.code{display:grid;gap:4px}.code input{font:inherit;font-size:24px;letter-spacing:.08em;width:100%;min-height:54px;padding:4px 14px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}.my{font-size:18px;margin:6px 0 0}.my b{white-space:nowrap}
+.pol{margin-top:12px;font-size:19px;line-height:1.4;user-select:text;-webkit-user-select:text}.pol p{margin:0 0 10px}.in .pol ul{list-style:disc;padding-left:22px;margin:0 0 10px;gap:6px}.pol a{color:inherit}
+.maker{width:112px;margin:24px auto 0}.maker svg{display:block;width:100%;height:auto;overflow:visible}
+/* sideways */
+.wide #menu{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:24px;padding:calc(20px + var(--st)) max(28px,env(safe-area-inset-right)) 20px max(28px,env(safe-area-inset-left))}.wide #menu h1{font-size:clamp(40px,min(17vh,7.8vw),110px)}.wide .btns{grid-column:2;grid-row:1/3;margin:auto 0;justify-self:end;max-width:440px}
+.wide #hud{inset:calc(14px + var(--st)) max(18px,env(safe-area-inset-right)) auto max(22px,env(safe-area-inset-left))}
+.wide #row{left:auto;right:0;top:calc(84px + var(--st));bottom:0;width:calc(80px + env(safe-area-inset-right));height:auto;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;padding:8px calc(8px + env(safe-area-inset-right)) 28px 8px}.wide #row button{touch-action:pan-y}
+.wide #tip{left:max(22px,env(safe-area-inset-left));right:auto;top:auto;bottom:28px;width:min(210px,24vw);text-align:left;font-size:23px}
+@media(max-height:620px){.b.go{min-height:62px;font-size:34px}.b{min-height:48px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="native.js"></script>
+<script src="tracker.js" data-game="Fat Bird" data-version="1.0" data-url="https://script.google.com/macros/s/AKfycbxlB9jVepMy61F93aCY6yXSj6T6vWUcJ5dFgEASbfflu6K3TxTB6r2UubEfLgEcrSyaRw/exec"></script>
+</head>
+<body>
+<main id="app">
+<canvas id="cv" aria-label="Birds on a wire. Drag toward a spot and let go to throw. Arrow keys and space also work."></canvas>
+<div id="hud" hidden><div><div class="sc"><div id="score">0</div><div id="mul"></div></div><div id="best"></div></div><button id="nx" aria-label="Swap with the next bird">Next<canvas id="nxc" width="108" height="108"></canvas></button>
+<button id="home" aria-label="Pause"><svg viewBox="0 0 24 24" fill="#2B2130"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button></div>
+<div id="row" hidden aria-label="All the birds"></div>
+<p id="tip" hidden>Slide to aim. Let go to drop.</p>
+<section id="menu"><h1>Too Many Birds</h1><p id="mb"></p>
+<div class="btns"><button class="b go" id="play">Play</button><button class="b" id="td">Today<small id="tdn"></small></button><button class="b" id="sc">Scenes<small><svg class="pl" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 3C11 3 5 8 5 15l-2 6 2 .5L7 17c8 0 13-5 13-14z" fill="#CF5B45"/></svg><span id="purse"></span></small></button><button class="b" id="birds">Birds</button><button class="b" id="sett">Settings</button></div></section>
+</main>
+<dialog id="dlg" tabindex="-1"></dialog>
+<script src="models.js"></script>
+<script src="birds.js"></script>
+<script src="scenes.js"></script>
+<script src="shared.js"></script>
+<script src="voice.js"></script>
+<script src="audio.js"></script>
+<script>Native.restore("fatbird2").then(()=>{const s=document.createElement("script");s.src="game.js";document.body.append(s)})</script>
+</body>
+</html>
